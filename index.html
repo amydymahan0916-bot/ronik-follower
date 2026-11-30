@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d0b">
+  <meta name="description" content="رونیک فالوور؛ ارائه خدمات شبکه‌های اجتماعی">
+  <title>رونیک فالوور | خدمات شبکه‌های اجتماعی</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">RONIK<span> FOLLOWER</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="navigation">
+      <a href="#home">خانه</a>
+      <a href="#services">خدمات</a>
+      <a href="#orders">سفارش‌های من</a>
+      <a href="#profile">پروفایل من</a>
+      <a href="#announcements">اعلانات</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#login" class="login-btn">ورود / ثبت‌نام</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-label">RONIK FOLLOWER</span>
+        <h1>قدرت بیشتر در<br><span>دنیای مجازی</span></h1>
+        <p>خدمات شبکه‌های اجتماعی با سفارش آسان، پیگیری سفارش و پشتیبانی.</p>
+        <a href="#services" class="primary-btn">مشاهده خدمات ←</a>
+      </div>
+      <div class="hero-decoration">
+        <div class="hero-circle">R</div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature"><span>⚡</span><h3>ثبت سفارش آسان</h3><p>سریع و ساده سفارش بده</p></div>
+      <div class="feature"><span>🛡️</span><h3>حساب کاربری</h3><p>مدیریت سفارش‌ها و کیف پول</p></div>
+      <div class="feature"><span>📦</span><h3>پیگیری سفارش</h3><p>مشاهده وضعیت سفارش‌ها</p></div>
+      <div class="feature"><span>🎧</span><h3>پشتیبانی</h3><p>ارتباط با پشتیبانی</p></div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">OUR SERVICES</span>
+          <h2>خدمات ما</h2>
+        </div>
+      </div>
+
+      <div class="price-notice">
+        <span>ⓘ</span>
+        تمام قیمت‌ها به تومان و بر اساس هر ۱۰۰۰ عدد محاسبه می‌شوند.
+      </div>
+
+      <div class="categories" id="categories">
+        <button class="category active" data-category="all">همه خدمات</button>
+      </div>
+
+      <div class="services-grid" id="servicesList">
+        <div class="empty-state">در حال دریافت خدمات...</div>
+      </div>
+    </section>
+
+    <section class="section account-section" id="profile">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">MY ACCOUNT</span>
+          <h2>پروفایل من</h2>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-avatar">👤</div>
+        <div>
+          <h3 id="profileName">کاربر رونیک</h3>
+          <p id="profilePhone">برای مشاهده اطلاعات وارد حساب شوید</p>
+        </div>
+        <div class="wallet">
+          <span>موجودی کیف پول</span>
+          <strong id="walletBalance">۰ تومان</strong>
+        </div>
+      </div>
+
+      <div class="account-links">
+        <a href="#orders">📦 سفارش‌های من</a>
+        <a href="#transactions">💳 تراکنش‌های کیف پول</a>
+        <a href="#announcements">🔔 اعلان‌های من</a>
+        <a href="#login">⚙️ اطلاعات حساب</a>
+        <button id="logoutBtn" class="logout-btn">خروج از حساب</button>
+      </div>
+    </section>
+
+    <section class="section" id="orders">
+      <div class="section-heading"><h2>سفارش‌های من</h2></div>
+      <div id="ordersList" class="panel-card">برای مشاهده سفارش‌ها وارد حساب شوید.</div>
+    </section>
+
+    <section class="section" id="transactions">
+      <div class="section-heading"><h2>تراکنش‌های کیف پول</h2></div>
+      <div id="transactionsList" class="panel-card">برای مشاهده تراکنش‌ها وارد حساب شوید.</div>
+    </section>
+
+    <section class="section" id="announcements">
+      <div class="section-heading"><h2>اعلانات رونیک فالوور</h2></div>
+      <div id="announcementsList" class="panel-card">اعلانی برای نمایش وجود ندارد.</div>
+    </section>
+
+    <section class="section" id="login">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">USER ACCOUNT</span>
+          <h2>ورود به حساب کاربری</h2>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="loginForm">ورود</button>
+          <button class="auth-tab" data-tab="registerForm">ثبت‌نام</button>
+        </div>
+
+        <form id="loginForm">
+          <label for="loginPhone">شماره موبایل</label>
+          <input id="loginPhone" type="tel" placeholder="09xxxxxxxxx" required>
+          <label for="loginPassword">رمز عبور</label>
+          <input id="loginPassword" type="password" placeholder="رمز عبور" required>
+          <button type="submit" class="primary-btn full-btn">ورود به حساب</button>
+        </form>
+
+        <form id="registerForm" hidden>
+          <label for="registerName">نام و نام خانوادگی</label>
+          <input id="registerName" type="text" placeholder="نام شما" required>
+          <label for="registerPhone">شماره موبایل</label>
+          <input id="registerPhone" type="tel" placeholder="09xxxxxxxxx" required>
+          <label for="registerPassword">رمز عبور</label>
+          <input id="registerPassword" type="password" minlength="10" placeholder="حداقل ۱۰ کاراکتر" required>
+          <label for="confirmPassword">تکرار رمز عبور</label>
+          <input id="confirmPassword" type="password" minlength="10" placeholder="تکرار رمز عبور" required>
+          <button type="submit" class="primary-btn full-btn">ایجاد حساب کاربری</button>
+        </form>
+        <p id="authMessage" class="auth-message"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#" class="logo">RONIK<span> FOLLOWER</span></a>
+    <p>رونیک فالوور؛ همراه شما در دنیای خدمات مجازی</p>
+    <p>© تمامی حقوق متعلق به رونیک فالوور است.</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
