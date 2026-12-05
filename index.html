@@ -1,803 +1,448 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0d12">
-<title>رونیک فالوور | پنل خدمات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d12">
+<title>رونیک فالوور | پنل اختصاصی</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
 :root{
- --bg:#0a0d12;
- --panel:#10151d;
- --panel2:#141b25;
- --panel3:#192330;
- --line:#242e3b;
- --text:#edf2f7;
- --muted:#8290a0;
- --green:#55d6a5;
- --green2:#2ebc8d;
- --purple:#a78bfa;
- --pink:#e98bb8;
- --cyan:#62c9dc;
- --gold:#e8b85d;
- --red:#e77d86;
- --radius:15px;
+  --bg:#090d12;
+  --surface:#101720;
+  --surface2:#141e29;
+  --surface3:#192532;
+  --border:#263341;
+  --text:#f1f5f9;
+  --muted:#8493a4;
+  --green:#55d6a5;
+  --green-dark:#173b30;
+  --purple:#aa91f5;
+  --pink:#ed8bb9;
+  --cyan:#61c9df;
+  --gold:#e9bd6b;
+  --red:#f08089;
+  --radius:15px;
 }
-
 *{box-sizing:border-box}
 body{
- margin:0;
- min-height:100vh;
- background:var(--bg);
- color:var(--text);
- font-family:'Vazirmatn',Tahoma,sans-serif;
- font-size:14px;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Vazirmatn',Tahoma,sans-serif;font-size:13px;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
-a{color:inherit;text-decoration:none}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
- outline:2px solid var(--green);
- outline-offset:2px;
-}
-.container{max-width:1180px;margin:auto;padding:0 22px}
+svg{display:block}
+.container{width:min(1200px,100%);margin:auto;padding:0 24px}
 .muted{color:var(--muted)}
-.small{font-size:11px}
-.english{direction:ltr;text-align:left}
-
-/* Authentication */
-
-.auth{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:22px;
- background:
- radial-gradient(ellipse at 50% 0%,#1c59452b,transparent 42%),
- #090c11;
+.small{font-size:10px}
+.primary{
+  background:var(--green);color:#08251b;border:0;border-radius:9px;
+  padding:10px 17px;font-weight:800;font-size:12px;transition:.2s;
 }
-.auth-box{
- width:100%;
- max-width:390px;
+.primary:hover{background:#70e5ba;transform:translateY(-1px)}
+.secondary{
+  background:#18232e;color:#dce6ee;border:1px solid var(--border);
+  border-radius:9px;padding:10px 15px;font-size:12px;
 }
-.auth-brand{
- text-align:center;
- margin-bottom:28px;
+.danger{
+  background:#301b22;color:#f39ba3;border:1px solid #63343d;
+  border-radius:9px;padding:10px 14px;font-size:12px;
 }
-.logo{
- width:48px;
- height:48px;
- border-radius:15px;
- display:grid;
- place-items:center;
- margin:0 auto 12px;
- background:linear-gradient(145deg,#70e5bb,#279d79);
- color:#062219;
- font-weight:900;
- font-size:25px;
- box-shadow:0 8px 30px #39c99a25;
-}
-.brand-title{
- font-size:23px;
- font-weight:800;
- letter-spacing:-.5px;
-}
-.brand-title span{color:var(--green)}
-.brand-sub{
- color:var(--muted);
- font-size:12px;
- margin-top:5px;
-}
-.auth-card{
- background:#10161f;
- border:1px solid #273440;
- border-radius:19px;
- padding:25px;
- box-shadow:0 25px 80px #0006;
-}
-.auth-heading{
- font-size:19px;
- font-weight:700;
- margin:0 0 5px;
-}
-.auth-description{
- font-size:12px;
- color:var(--muted);
- line-height:1.9;
- margin:0 0 22px;
-}
-.auth-tabs{
- display:grid;
- grid-template-columns:1fr 1fr;
- background:#0a1017;
- border:1px solid var(--line);
- border-radius:10px;
- padding:3px;
- margin-bottom:19px;
-}
-.auth-tab{
- border:0;
- padding:9px;
- color:var(--muted);
- background:transparent;
- border-radius:8px;
- font-size:12px;
-}
-.auth-tab.active{
- color:var(--green);
- background:#1b302c;
- font-weight:700;
-}
-.field{margin-bottom:14px}
-.field label{
- display:block;
- font-size:12px;
- color:#b8c4d0;
- margin-bottom:7px;
-}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:11px;color:#b8c5d1;margin-bottom:7px}
 .field input,.field select,.field textarea{
- width:100%;
- min-width:0;
- border:1px solid #2a3745;
- border-radius:10px;
- background:#0b1118;
- color:var(--text);
- padding:11px 12px;
- font-size:13px;
- outline:none;
- transition:.2s;
+  width:100%;background:#0b1118;border:1px solid #2b3948;
+  color:var(--text);border-radius:9px;padding:11px 12px;
+  font-size:12px;outline:none;transition:.2s;
 }
 .field input:focus,.field select:focus,.field textarea:focus{
- border-color:#51cda0;
- box-shadow:0 0 0 3px #51cda015;
+  border-color:var(--green);box-shadow:0 0 0 3px #55d6a518;
 }
 .field textarea{min-height:100px;resize:vertical}
-.primary{
- border:1px solid transparent;
- background:var(--green);
- color:#062219;
- font-weight:800;
- padding:11px 17px;
- border-radius:10px;
- font-size:12px;
- transition:.2s;
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--green);outline-offset:2px;
 }
-.primary:hover{background:#6ce3b8}
-.primary.full{width:100%}
-.secondary{
- border:1px solid #354252;
- background:#17212c;
- color:#dce5ed;
- border-radius:10px;
- padding:10px 14px;
- font-size:12px;
+
+/* SVG icon system */
+.icon{width:19px;height:19px;flex-shrink:0}
+.icon-sm{width:16px;height:16px}
+.icon-lg{width:24px;height:24px}
+.icon-box{
+  width:39px;height:39px;border-radius:11px;
+  display:grid;place-items:center;background:#1b2935;
 }
-.error{
- color:#f18b95;
- font-size:11px;
- min-height:18px;
- margin:8px 0;
+.brand-logo{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(145deg,#69e4b8,#2ca77f);
+  display:grid;place-items:center;color:#09251b;
+  font-size:21px;font-weight:900;
+  box-shadow:0 5px 20px #45ca9a25;
 }
-.auth-footer{
- text-align:center;
- color:#687789;
- font-size:10px;
- margin-top:17px;
+.logo-word{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.logo-word span{color:var(--green)}
+
+/* Auth */
+.auth-screen{
+  min-height:100vh;display:grid;place-items:center;padding:22px;
+  background:radial-gradient(ellipse at 50% 0%,#1b634a25,transparent 45%),#090d12;
 }
+.auth-wrap{width:100%;max-width:390px}
+.auth-brand{text-align:center;margin-bottom:25px}
+.auth-brand .brand-logo{margin:0 auto 12px;width:49px;height:49px}
+.auth-brand .logo-word{font-size:22px}
+.auth-subtitle{font-size:11px;color:var(--muted);margin-top:5px}
+.auth-card{
+  padding:25px;background:#111923;border:1px solid #2a3947;
+  border-radius:18px;box-shadow:0 25px 90px #0008;
+}
+.auth-card h1{font-size:19px;margin:0 0 5px}
+.auth-card>p{font-size:11px;color:var(--muted);line-height:1.9;margin:0 0 20px}
+.auth-tabs{
+  display:grid;grid-template-columns:1fr 1fr;background:#0b1118;
+  padding:4px;border:1px solid var(--border);border-radius:10px;margin-bottom:19px;
+}
+.auth-tab{border:0;background:none;color:var(--muted);padding:9px;border-radius:7px;font-size:12px}
+.auth-tab.active{background:#1a352c;color:var(--green);font-weight:800}
+.auth-error{font-size:11px;color:var(--red);min-height:19px}
+.auth-submit{width:100%;margin-top:5px}
+.auth-foot{text-align:center;color:#637284;font-size:10px;margin-top:17px}
 
 /* Header */
-
 .header{
- height:68px;
- position:sticky;
- top:0;
- z-index:30;
- background:#0a0d12ed;
- backdrop-filter:blur(16px);
- border-bottom:1px solid var(--line);
+  height:67px;position:sticky;top:0;z-index:30;
+  background:#090e14ed;backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
-.header-inner{
- height:100%;
- display:flex;
- align-items:center;
- justify-content:space-between;
+.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.header-actions{display:flex;align-items:center;gap:9px}
+.header-btn{
+  border:1px solid var(--border);background:#131c26;color:#dce5ed;
+  border-radius:9px;padding:8px 12px;font-size:11px;
 }
-.brand{
- display:flex;
- align-items:center;
- gap:10px;
-}
-.brand-icon{
- width:36px;
- height:36px;
- display:grid;
- place-items:center;
- border-radius:11px;
- background:#19382f;
- color:var(--green);
- font-weight:900;
- font-size:18px;
-}
-.brand-name{font-size:16px;font-weight:800}
-.brand-name span{color:var(--green)}
-.header-actions{display:flex;align-items:center;gap:10px}
-.header-button{
- background:#121923;
- border:1px solid var(--line);
- color:#d9e2eb;
- border-radius:9px;
- padding:8px 11px;
- font-size:11px;
-}
-.user-button{
- display:flex;
- align-items:center;
- gap:8px;
- border:1px solid var(--line);
- background:#121923;
- color:var(--text);
- padding:5px 10px 5px 6px;
- border-radius:10px;
- font-size:11px;
+.user-btn{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--border);
+  background:#131c26;color:var(--text);border-radius:10px;padding:5px 9px;
+  font-size:11px;
 }
 .avatar{
- width:29px;
- height:29px;
- border-radius:9px;
- display:grid;
- place-items:center;
- background:#24453b;
- color:var(--green);
- font-weight:800;
- overflow:hidden;
- object-fit:cover;
+  width:30px;height:30px;border-radius:9px;object-fit:cover;
+  display:grid;place-items:center;background:#1e4436;color:var(--green);
+  font-weight:800;overflow:hidden;
 }
 
-/* Main layout */
-
+/* Layout */
 .layout{
- display:grid;
- grid-template-columns:215px minmax(0,1fr);
- gap:24px;
- padding-top:23px;
- padding-bottom:55px;
+  display:grid;grid-template-columns:218px minmax(0,1fr);
+  gap:23px;padding-top:23px;padding-bottom:60px;
 }
 .sidebar{
- position:sticky;
- top:89px;
- align-self:start;
- background:#0e131a;
- border:1px solid var(--line);
- border-radius:14px;
- padding:10px;
+  align-self:start;position:sticky;top:88px;
+  background:#0e141c;border:1px solid var(--border);
+  border-radius:14px;padding:10px;
 }
-.nav-label{
- font-size:10px;
- color:#667587;
- padding:12px 10px 6px;
-}
+.nav-caption{font-size:10px;color:#647487;padding:12px 10px 6px}
 .nav-item{
- width:100%;
- display:flex;
- align-items:center;
- gap:10px;
- padding:9px 10px;
- border:0;
- background:transparent;
- color:#9ba9b8;
- text-align:right;
- border-radius:9px;
- font-size:12px;
- margin:2px 0;
+  width:100%;display:flex;align-items:center;gap:11px;
+  border:0;background:transparent;color:#9baaba;
+  padding:10px;border-radius:9px;text-align:right;
+  font-size:11px;margin:2px 0;transition:.15s;
 }
-.nav-item:hover{background:#18212c;color:#fff}
-.nav-item.active{
- background:#19352d;
- color:#69dfb4;
- font-weight:700;
-}
-.nav-icon{
- width:24px;
- height:24px;
- border-radius:7px;
- background:#1b2530;
- display:grid;
- place-items:center;
- font-size:13px;
-}
-.nav-item.active .nav-icon{background:#24483d}
+.nav-item:hover{background:#18232e;color:white}
+.nav-item.active{background:#18372e;color:#70e2b8;font-weight:700}
+.nav-item.active .nav-icon{color:var(--green)}
+.nav-icon{width:23px;height:23px;display:grid;place-items:center;color:#8797a8}
+.nav-icon svg{width:18px;height:18px}
 .main{min-width:0}
-.page{display:none;animation:appear .2s ease}
+.page{display:none;animation:pageIn .2s ease}
 .page.active{display:block}
-@keyframes appear{
- from{opacity:.3;transform:translateY(4px)}
- to{opacity:1;transform:translateY(0)}
+@keyframes pageIn{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:3px 0 19px;
 }
-.page-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- margin:3px 0 19px;
-}
-.page-heading h1{font-size:20px;margin:0;font-weight:700}
-.page-heading p{font-size:11px;color:var(--muted);margin:5px 0 0}
-
-/* Home */
-
-.welcome{
- padding:25px;
- border:1px solid #285345;
- border-radius:15px;
- background:
- radial-gradient(circle at 90% 0%,#49c99a1c,transparent 45%),
- linear-gradient(110deg,#14231f,#111821);
-}
-.welcome-label{
- color:var(--green);
- font-size:10px;
- font-weight:700;
- letter-spacing:.3px;
-}
-.welcome h1{
- font-size:25px;
- margin:9px 0 7px;
- font-weight:800;
-}
-.welcome h1 span{color:var(--green)}
-.welcome p{
- color:#a5b3c0;
- font-size:12px;
- line-height:2;
- max-width:510px;
- margin:0 0 17px;
-}
-.welcome-actions{display:flex;gap:8px;flex-wrap:wrap}
-.welcome-actions button{min-width:110px}
-.home-balance{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- background:#111922;
- border:1px solid var(--line);
- border-radius:13px;
- padding:15px 17px;
- margin-top:14px;
-}
-.home-balance-label{font-size:11px;color:var(--muted)}
-.home-balance-value{font-size:18px;font-weight:800;margin-top:4px}
-.balance-icon{
- width:40px;
- height:40px;
- border-radius:12px;
- display:grid;
- place-items:center;
- color:var(--gold);
- background:#3b3020;
- font-size:19px;
+.page-head h1{font-size:20px;margin:0;font-weight:700}
+.page-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.divider{height:1px;background:var(--border);margin:18px 0}
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:13px;padding:17px;
 }
 .section-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin:25px 0 12px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin:24px 0 12px;
 }
-.section-head h2{font-size:14px;margin:0}
-.section-head button{
- background:none;
- border:0;
- color:var(--green);
- font-size:11px;
+.section-head h2{font-size:13px;margin:0}
+.text-link{border:0;background:none;color:var(--green);font-size:11px}
+
+/* Home */
+.hero{
+  border:1px solid #315c4d;border-radius:15px;padding:26px;
+  background:radial-gradient(circle at 90% 0%,#4ed6a51c,transparent 45%),
+  linear-gradient(115deg,#142820,#121a23 75%);
 }
-.home-services{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:11px;
+.hero-label{color:var(--green);font-size:10px;font-weight:700;letter-spacing:1px}
+.hero h1{font-size:25px;margin:10px 0 7px}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:11px;color:#a9b8c5;line-height:2;max-width:500px;margin:0 0 16px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.balance-strip{
+  margin-top:13px;padding:14px 17px;border:1px solid var(--border);
+  background:#111922;border-radius:12px;display:flex;
+  align-items:center;justify-content:space-between;
 }
-.home-service{
- border:1px solid var(--line);
- border-radius:13px;
- padding:15px;
- background:#111821;
- cursor:pointer;
- transition:.2s;
+.balance-strip small{font-size:10px;color:var(--muted)}
+.balance-strip strong{display:block;font-size:18px;margin-top:4px}
+.balance-symbol{
+  width:39px;height:39px;display:grid;place-items:center;
+  border-radius:11px;background:#3b3020;color:var(--gold);
 }
-.home-service:hover{
- border-color:#536d68;
- transform:translateY(-2px);
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.service-card{
+  border:1px solid var(--border);background:#111922;border-radius:13px;
+  padding:15px;cursor:pointer;transition:.2s;
 }
-.home-service-icon{
- width:34px;
- height:34px;
- border-radius:10px;
- display:grid;
- place-items:center;
- margin-bottom:12px;
- font-size:17px;
+.service-card:hover{transform:translateY(-2px);border-color:#526b68}
+.service-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.service-logo{
+  width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
 }
-.home-service h3{font-size:12px;margin:0 0 5px}
-.home-service p{font-size:10px;color:var(--muted);margin:0;line-height:1.8}
-.home-service.ig .home-service-icon{background:#382235;color:#f39ac6}
-.home-service.ru .home-service-icon{background:#302743;color:#bda5ff}
-.home-service.mb .home-service-icon{background:#1c343c;color:#6bd2e2}
-.home-footnote{
- font-size:10px;
- color:#788798;
- line-height:2;
- margin-top:17px;
- padding:11px 13px;
- border-right:2px solid #b88c42;
- background:#171b20;
- border-radius:5px;
+.service-card h3{font-size:12px;margin:0 0 5px}
+.service-card p{font-size:10px;color:var(--muted);line-height:1.8;margin:0}
+.service-arrow{color:#728398}
+.service-card.ig .service-logo{background:#2b1e30}
+.service-card.ru .service-logo{background:#211e39}
+.service-card.members .service-logo{background:#15303a}
+.service-card.ig .service-logo svg{width:23px;height:23px}
+.service-card.ru .service-logo svg{width:24px;height:24px}
+.service-card.members .service-logo{color:var(--cyan)}
+.home-note{
+  margin-top:17px;padding:11px 13px;background:#171d22;
+  border-right:2px solid var(--gold);border-radius:5px;
+  font-size:10px;color:#a6b2bd;line-height:2;
 }
 
-/* Shop */
+/* Store */
+.store-intro{
+  padding:18px;background:#121b25;border:1px solid var(--border);
+  border-radius:13px;margin-bottom:14px;
+}
+.store-intro h2{font-size:15px;margin:0 0 5px}
+.store-intro p{font-size:11px;color:var(--muted);margin:0;line-height:1.9}
+.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.store-card{
+  border:1px solid var(--border);background:#111922;border-radius:13px;
+  padding:16px;cursor:pointer;transition:.2s;
+}
+.store-card:hover{transform:translateY(-3px);border-color:#566c70}
+.store-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.store-card-logo{width:43px;height:43px;border-radius:12px;display:grid;place-items:center}
+.store-card h3{font-size:13px;margin:0 0 5px}
+.store-card p{font-size:10px;color:var(--muted);line-height:1.9;margin:0}
+.store-card-footer{
+  border-top:1px solid var(--border);padding-top:10px;margin-top:13px;
+  display:flex;align-items:center;justify-content:space-between;
+  color:#8e9cac;font-size:9px;
+}
+.store-card.ig .store-card-logo{background:#302033}
+.store-card.ru .store-card-logo{background:#28213d}
+.store-card.members .store-card-logo{background:#17323b}
 
-.shop-intro{
- padding:19px;
- background:#111a23;
- border:1px solid var(--line);
- border-radius:14px;
- margin-bottom:15px;
-}
-.shop-intro h2{font-size:16px;margin:0 0 5px}
-.shop-intro p{font-size:11px;color:var(--muted);margin:0;line-height:1.9}
-.shop-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:12px;
-}
-.shop-card{
- position:relative;
- background:#111821;
- border:1px solid var(--line);
- border-radius:14px;
- padding:16px;
- min-height:150px;
- transition:.2s;
- cursor:pointer;
- overflow:hidden;
-}
-.shop-card:hover{transform:translateY(-3px);border-color:#536c68}
-.shop-card-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:17px;
-}
-.shop-card-icon{
- width:39px;
- height:39px;
- display:grid;
- place-items:center;
- border-radius:11px;
- font-size:19px;
-}
-.shop-card.ig .shop-card-icon{background:#382235;color:#f39ac6}
-.shop-card.ru .shop-card-icon{background:#302743;color:#bda5ff}
-.shop-card.mb .shop-card-icon{background:#1c343c;color:#6bd2e2}
-.shop-card-arrow{color:#708194}
-.shop-card h3{font-size:13px;margin:0 0 5px}
-.shop-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.8}
-.shop-unit{
- margin-top:15px;
- padding-top:10px;
- border-top:1px solid #26313e;
- color:#91a1b1;
- font-size:9px;
-}
-
-/* Order form */
-
+/* Order forms */
 .form-card{
- background:#111821;
- border:1px solid var(--line);
- border-radius:14px;
- padding:20px;
- max-width:720px;
+  max-width:720px;background:#111922;border:1px solid var(--border);
+  border-radius:13px;padding:20px;
 }
-.form-section-title{
- font-size:13px;
- font-weight:700;
- margin:0 0 17px;
-}
-.form-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:13px;
-}
-.field-row{margin-bottom:14px}
-.field-row label{
- display:block;
- font-size:11px;
- color:#b9c5d1;
- margin-bottom:7px;
-}
-.field-row input,.field-row select,.field-row textarea{
- width:100%;
- border:1px solid #2a3745;
- border-radius:9px;
- padding:10px 11px;
- background:#0b1118;
- color:var(--text);
- font-size:12px;
- outline:none;
-}
-.field-row input:focus,.field-row select:focus,.field-row textarea:focus{border-color:var(--green)}
+.form-title{font-size:13px;font-weight:700;margin:0 0 17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .info-box{
- padding:12px 14px;
- background:#19231f;
- border:1px solid #344a3f;
- border-radius:10px;
- color:#aebdb5;
- font-size:10px;
- line-height:2;
- margin:14px 0;
+  border:1px solid #345348;background:#17251f;border-radius:9px;
+  padding:12px 14px;color:#aab9b1;font-size:10px;line-height:2;margin:15px 0;
 }
 .info-box strong{color:var(--green)}
 .form-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-/* Cards and tables */
-
-.card{
- background:#111821;
- border:1px solid var(--line);
- border-radius:14px;
- padding:17px;
-}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px}
-table{border-collapse:collapse;width:100%;min-width:480px}
-th,td{
- text-align:right;
- padding:12px;
- border-bottom:1px solid #26313c;
- font-size:10px;
- white-space:nowrap;
-}
-th{color:#8999aa;background:#151e28;font-weight:600}
-td{color:#d5dfe8}
-tr:last-child td{border-bottom:0}
-.status{
- display:inline-block;
- border-radius:20px;
- background:#24372f;
- color:#75dfb6;
- padding:4px 8px;
- font-size:9px;
-}
-.empty{
- padding:36px 15px;
- text-align:center;
- color:var(--muted);
- font-size:11px;
-}
-.empty-icon{
- width:42px;
- height:42px;
- margin:0 auto 10px;
- display:grid;
- place-items:center;
- border-radius:13px;
- background:#1a2631;
- font-size:18px;
-}
-
 /* Profile */
-
-.profile-grid{
- display:grid;
- grid-template-columns:230px minmax(0,1fr);
- gap:13px;
-}
+.profile-grid{display:grid;grid-template-columns:230px 1fr;gap:13px}
 .profile-summary{text-align:center}
-.profile-picture{
- width:68px;
- height:68px;
- margin:0 auto 12px;
- border-radius:20px;
- background:#1c3b31;
- color:var(--green);
- display:grid;
- place-items:center;
- font-size:24px;
- font-weight:800;
- object-fit:cover;
+.profile-photo{
+  width:70px;height:70px;border-radius:20px;background:#1d3d32;
+  color:var(--green);display:grid;place-items:center;
+  margin:0 auto 12px;font-size:24px;font-weight:800;object-fit:cover;
 }
-.profile-summary h3{font-size:14px;margin:0}
+.profile-summary h3{font-size:13px;margin:0}
 .profile-summary p{font-size:10px;color:var(--muted)}
-.profile-balance{
- border-top:1px solid var(--line);
- margin-top:15px;
- padding-top:14px;
-}
-.profile-balance span{font-size:10px;color:var(--muted)}
-.profile-balance strong{display:block;color:var(--gold);font-size:18px;margin-top:4px}
+.profile-money{border-top:1px solid var(--border);margin-top:15px;padding-top:13px}
+.profile-money small{color:var(--muted);font-size:10px}
+.profile-money strong{display:block;color:var(--gold);font-size:18px;margin-top:5px}
 .data-row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- padding:12px 0;
- border-bottom:1px solid #26313c;
- font-size:11px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:11px;
 }
 .data-row:last-child{border:0}
 .data-row span{color:var(--muted)}
-.profile-actions{margin-top:17px;display:flex;gap:8px;flex-wrap:wrap}
+.profile-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
 
 /* Wallet */
-
-.wallet-card{
- max-width:650px;
- background:linear-gradient(130deg,#272319,#171c21 70%);
- border:1px solid #5a4930;
- border-radius:15px;
- padding:22px;
+.wallet-visual{
+  max-width:650px;padding:22px;border-radius:15px;
+  border:1px solid #635136;
+  background:radial-gradient(circle at 90% 0%,#f0c46b1b,transparent 50%),#201d17;
 }
-.wallet-card .label{font-size:11px;color:#b6a98e}
-.wallet-card .amount{font-size:27px;font-weight:800;color:#f1c879;margin:8px 0}
-.wallet-card .caption{font-size:10px;color:#a69b87}
-.wallet-form{
- max-width:650px;
- margin-top:14px;
+.wallet-visual small{font-size:10px;color:#c2b18f}
+.wallet-visual strong{display:block;font-size:27px;color:#f0c775;margin:9px 0}
+.wallet-visual p{font-size:10px;color:#a99d86;margin:0}
+.wallet-form{margin-top:14px}
+
+/* Lists */
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:right;padding:12px;border-bottom:1px solid var(--border);font-size:10px;white-space:nowrap}
+th{background:#17212c;color:#93a2b2;font-weight:600}
+td{color:#d6e0e9}
+tr:last-child td{border:0}
+.status{
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  background:#20382f;color:#72ddb5;font-size:9px;
 }
-
-/* Notices and rules */
-
+.empty{text-align:center;padding:34px 15px;color:var(--muted);font-size:11px}
+.empty svg{width:30px;height:30px;margin:0 auto 10px;color:#607286}
 .notice{
- background:#111821;
- border:1px solid var(--line);
- border-radius:12px;
- padding:15px;
- margin-bottom:10px;
+  background:#111922;border:1px solid var(--border);
+  border-radius:12px;padding:15px;margin-bottom:10px;
 }
-.notice h3{font-size:12px;margin:0 0 6px}
+.notice h3{font-size:12px;margin:0 0 7px}
 .notice p{font-size:11px;color:var(--muted);line-height:2;margin:0}
-.rule-row{
- padding:14px 0;
- border-bottom:1px solid var(--line);
-}
-.rule-row:last-child{border:0}
-.rule-row strong{font-size:12px}
-.rule-row p{font-size:11px;color:var(--muted);line-height:1.9;margin:5px 0 0}
+.rule{padding:14px 0;border-bottom:1px solid var(--border)}
+.rule:last-child{border:0}
+.rule strong{font-size:12px}
+.rule p{font-size:11px;color:var(--muted);line-height:2;margin:5px 0 0}
 
 /* Mobile */
-
-.mobile-nav{
- display:none;
-}
+.mobile-nav{display:none}
 .toast{
- position:fixed;
- z-index:90;
- bottom:20px;
- left:18px;
- background:#172820;
- border:1px solid #376c54;
- color:#d8f7e8;
- padding:11px 15px;
- border-radius:10px;
- font-size:11px;
- box-shadow:0 12px 35px #0007;
- max-width:calc(100% - 36px);
+  position:fixed;bottom:20px;left:18px;z-index:100;
+  background:#172820;border:1px solid #376c54;color:#e0f9ed;
+  border-radius:10px;padding:11px 15px;font-size:11px;
+  box-shadow:0 12px 35px #0008;max-width:calc(100% - 36px);
 }
-
 @media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .sidebar{display:none}
- .mobile-nav{
-  display:flex;
-  position:fixed;
-  z-index:40;
-  bottom:0;
-  left:0;
-  right:0;
-  background:#0e141cf5;
-  border-top:1px solid var(--line);
-  justify-content:space-around;
-  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
-  backdrop-filter:blur(14px);
- }
- .mobile-nav button{
-  background:transparent;
-  border:0;
-  color:#8493a3;
-  display:grid;
-  gap:3px;
-  justify-items:center;
-  font-size:9px;
-  min-width:52px;
- }
- .mobile-nav button span{font-size:17px}
- .mobile-nav button.active{color:var(--green)}
- .layout{padding-bottom:100px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;
+    justify-content:space-around;background:#0d141cf5;
+    border-top:1px solid var(--border);backdrop-filter:blur(16px);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav button{
+    display:grid;justify-items:center;gap:4px;min-width:54px;
+    border:0;background:none;color:#8292a3;font-size:9px;
+  }
+  .mobile-nav button svg{width:19px;height:19px}
+  .mobile-nav button.active{color:var(--green)}
+  .layout{padding-bottom:100px}
 }
 @media(max-width:600px){
- .container{padding:0 14px}
- .header{height:61px}
- .brand-name{font-size:14px}
- .header-button{display:none}
- .layout{padding-top:16px}
- .welcome{padding:20px}
- .welcome h1{font-size:21px}
- .home-services{grid-template-columns:repeat(2,minmax(0,1fr))}
- .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .shop-card{min-height:145px;padding:13px}
- .profile-grid{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr;gap:0}
- .form-card{padding:15px}
- .page-heading h1{font-size:18px}
- .home-balance{padding:13px}
- .auth-card{padding:21px}
+  .container{padding:0 14px}
+  .header{height:60px}
+  .header-btn{display:none}
+  .logo-word{font-size:14px}
+  .layout{padding-top:16px}
+  .hero{padding:20px}
+  .hero h1{font-size:21px}
+  .service-grid,.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-card,.store-card{padding:13px}
+  .form-card{padding:15px}
+  .form-grid{grid-template-columns:1fr;gap:0}
+  .profile-grid{grid-template-columns:1fr}
+  .page-head h1{font-size:18px}
+  .auth-card{padding:21px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- ورود و ثبت‌نام -->
-<section class="auth" id="authScreen">
- <div class="auth-box">
+<!-- SVG icons and service logos -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+ <defs>
+  <linearGradient id="igGradient" x1="0" y1="1" x2="1" y2="0">
+   <stop offset="0" stop-color="#ffb34f"/>
+   <stop offset=".48" stop-color="#ed4b83"/>
+   <stop offset="1" stop-color="#9254d8"/>
+  </linearGradient>
+ </defs>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+ <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9V20h16V9M3 4h18l-1.5 5H4.5zM9 20v-6h6v6M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M16 14h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6 5V3h12v2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+ <symbol id="i-orders" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-support" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2zM20 13h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2zM17 20c-1 1-2.5 1-4 1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-rules" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4m4-4H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-empty" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h8M8 13h8M8 17h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+ <symbol id="i-members" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 20c.3-3.5 2.5-5.5 6.5-5.5s6.2 2 6.5 5.5M16 5a3.5 3.5 0 0 1 0 7m1 3c2.6.5 4 2.2 4.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#igGradient)" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#igGradient)" stroke-width="2.2"/><circle cx="17.5" cy="6.8" r="1.2" fill="#f5a0b6"/></symbol>
+ <symbol id="i-rubika" viewBox="0 0 24 24"><path d="M12 2.5 21 7.2v9.6L12 21.5 3 16.8V7.2z" fill="#8b65e8"/><path d="M7.2 8.2h9.6v2.1l-4.5 5.5H9.7l4.4-5.5H7.2z" fill="#fff"/></symbol>
+</svg>
+
+<!-- Authentication -->
+<section id="authScreen" class="auth-screen">
+ <div class="auth-wrap">
   <div class="auth-brand">
-   <div class="logo">R</div>
-   <div class="brand-title">رونیک <span>فالوور</span></div>
-   <div class="brand-sub">خدمات حرفه‌ای شبکه‌های اجتماعی</div>
+   <div class="brand-logo">R</div>
+   <div class="logo-word">رونیک <span>فالوور</span></div>
+   <div class="auth-subtitle">سامانه اختصاصی خدمات شبکه‌های اجتماعی</div>
   </div>
-
   <div class="auth-card">
-   <h1 class="auth-heading" id="authHeading">ورود به حساب</h1>
-   <p class="auth-description" id="authDescription">برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.</p>
-
+   <h1 id="authTitle">ورود به حساب کاربری</h1>
+   <p id="authDescription">برای ورود به پنل، اطلاعات حساب خود را وارد کنید.</p>
    <div class="auth-tabs">
-    <button class="auth-tab active" id="loginTab" onclick="setMode('login')">ورود</button>
-    <button class="auth-tab" id="registerTab" onclick="setMode('register')">ثبت‌نام</button>
+    <button id="loginTab" class="auth-tab active" onclick="setMode('login')">ورود</button>
+    <button id="registerTab" class="auth-tab" onclick="setMode('register')">ثبت‌نام</button>
    </div>
-
    <form onsubmit="authenticate(event)">
-    <div class="field hidden" id="nameGroup">
+    <div class="field hidden" id="nameField">
      <label>نام و نام خانوادگی</label>
      <input id="registerName" type="text" placeholder="نام شما">
     </div>
-
     <div class="field">
      <label>شماره موبایل</label>
      <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09123456789" required>
     </div>
-
     <div class="field">
      <label>رمز عبور</label>
      <input id="password" type="password" inputmode="numeric" minlength="4" placeholder="حداقل ۴ رقم" required>
     </div>
-
-    <div class="error" id="authError"></div>
-    <button class="primary full" id="authSubmit">ورود به حساب</button>
+    <div class="auth-error" id="authError"></div>
+    <button class="primary auth-submit" id="authSubmit">ورود به حساب</button>
    </form>
   </div>
-
-  <div class="auth-footer">RONIK FOLLOWER · پنل خدمات</div>
+  <div class="auth-foot">RONIK FOLLOWER · PRIVATE USER PANEL</div>
  </div>
 </section>
 
-<!-- برنامه اصلی -->
-<div id="application" class="hidden">
-
+<!-- Main application -->
+<div id="app" class="hidden">
 <header class="header">
  <div class="container header-inner">
-  <a class="brand" href="#" onclick="navigate('home');return false">
-   <div class="brand-icon">R</div>
-   <div class="brand-name">رونیک <span>فالوور</span></div>
-  </a>
-
+  <div class="brand">
+   <div class="brand-logo">R</div>
+   <div class="logo-word">رونیک <span>فالوور</span></div>
+  </div>
   <div class="header-actions">
-   <button class="header-button" onclick="navigate('wallet')">کیف پول</button>
-   <button class="user-button" onclick="navigate('profile')">
+   <button class="header-btn" onclick="navigate('wallet')">افزایش موجودی</button>
+   <button class="user-btn" onclick="navigate('profile')">
     <span id="headerAvatar" class="avatar">ر</span>
-    <img id="headerImage" class="avatar hidden" alt="پروفایل">
+    <img id="headerPhoto" class="avatar hidden" alt="پروفایل">
     <span id="headerName">کاربر</span>
    </button>
   </div>
@@ -805,377 +450,217 @@ tr:last-child td{border-bottom:0}
 </header>
 
 <div class="container layout">
-
 <aside class="sidebar">
- <div class="nav-label">داشبورد</div>
- <button class="nav-item active" data-page="home" onclick="navigate('home')"><span class="nav-icon">⌂</span> صفحه اصلی</button>
- <button class="nav-item" data-page="shop" onclick="navigate('shop')"><span class="nav-icon">▦</span> فروشگاه خدمات</button>
-
- <div class="nav-label">خدمات</div>
- <button class="nav-item" data-page="instagram" onclick="navigate('instagram')"><span class="nav-icon">◎</span> اینستاگرام</button>
- <button class="nav-item" data-page="rubika" onclick="navigate('rubika')"><span class="nav-icon">◉</span> روبیکا</button>
- <button class="nav-item" data-page="members" onclick="navigate('members')"><span class="nav-icon">♧</span> اعضای روبیکا</button>
-
- <div class="nav-label">حساب کاربری</div>
- <button class="nav-item" data-page="profile" onclick="navigate('profile')"><span class="nav-icon">♙</span> پروفایل من</button>
- <button class="nav-item" data-page="wallet" onclick="navigate('wallet')"><span class="nav-icon">◈</span> کیف پول</button>
- <button class="nav-item" data-page="orders" onclick="navigate('orders')"><span class="nav-icon">▤</span> سفارش‌ها</button>
- <button class="nav-item" data-page="transactions" onclick="navigate('transactions')"><span class="nav-icon">⇄</span> تراکنش‌ها</button>
- <button class="nav-item" data-page="notices" onclick="navigate('notices')"><span class="nav-icon">♢</span> اطلاعیه‌ها</button>
-
- <div class="nav-label">راهنما</div>
- <button class="nav-item" data-page="rules" onclick="navigate('rules')"><span class="nav-icon">☷</span> قوانین</button>
- <button class="nav-item" data-page="support" onclick="navigate('support')"><span class="nav-icon">✆</span> پشتیبانی</button>
- <button class="nav-item" onclick="logout()"><span class="nav-icon">↪</span> خروج از حساب</button>
+ <div class="nav-caption">فضای کاربری</div>
+ <button class="nav-item active" data-page="home" onclick="navigate('home')"><span class="nav-icon"><svg><use href="#i-home"/></svg></span>داشبورد</button>
+ <button class="nav-item" data-page="shop" onclick="navigate('shop')"><span class="nav-icon"><svg><use href="#i-store"/></svg></span>فروشگاه خدمات</button>
+ <div class="nav-caption">سرویس‌ها</div>
+ <button class="nav-item" data-page="instagram" onclick="navigate('instagram')"><span class="nav-icon"><svg><use href="#i-instagram"/></svg></span>اینستاگرام</button>
+ <button class="nav-item" data-page="rubika" onclick="navigate('rubika')"><span class="nav-icon"><svg><use href="#i-rubika"/></svg></span>روبیکا</button>
+ <button class="nav-item" data-page="members" onclick="navigate('members')"><span class="nav-icon"><svg><use href="#i-members"/></svg></span>اعضای روبیکا</button>
+ <div class="nav-caption">مدیریت حساب</div>
+ <button class="nav-item" data-page="profile" onclick="navigate('profile')"><span class="nav-icon"><svg><use href="#i-user"/></svg></span>پروفایل من</button>
+ <button class="nav-item" data-page="wallet" onclick="navigate('wallet')"><span class="nav-icon"><svg><use href="#i-wallet"/></svg></span>کیف پول</button>
+ <button class="nav-item" data-page="orders" onclick="navigate('orders')"><span class="nav-icon"><svg><use href="#i-orders"/></svg></span>سفارش‌های من</button>
+ <button class="nav-item" data-page="transactions" onclick="navigate('transactions')"><span class="nav-icon"><svg><use href="#i-transfer"/></svg></span>تراکنش‌ها</button>
+ <button class="nav-item" data-page="notices" onclick="navigate('notices')"><span class="nav-icon"><svg><use href="#i-bell"/></svg></span>اطلاعیه‌ها</button>
+ <div class="nav-caption">راهنما و ارتباط</div>
+ <button class="nav-item" data-page="rules" onclick="navigate('rules')"><span class="nav-icon"><svg><use href="#i-rules"/></svg></span>قوانین</button>
+ <button class="nav-item" data-page="support" onclick="navigate('support')"><span class="nav-icon"><svg><use href="#i-support"/></svg></span>پشتیبانی</button>
+ <button class="nav-item" onclick="logout()"><span class="nav-icon"><svg><use href="#i-logout"/></svg></span>خروج از حساب</button>
 </aside>
 
 <main class="main">
 
-<!-- HOME -->
 <section class="page active" id="page-home">
- <div class="page-heading">
-  <div>
-   <h1>داشبورد</h1>
-   <p>نمای کلی حساب کاربری شما در رونیک فالوور</p>
+ <div class="page-head">
+  <div><h1>داشبورد</h1><p>نمای کلی حساب کاربری شما</p></div>
+ </div>
+ <div class="hero">
+  <div class="hero-label">RONIK FOLLOWER</div>
+  <h1>خدمات حرفه‌ای، <span>تجربه‌ای ساده</span></h1>
+  <p>به پنل اختصاصی رونیک فالوور خوش آمدید. خدمات موردنیاز خود را انتخاب کنید و سفارش‌هایتان را از حساب کاربری پیگیری کنید.</p>
+  <div class="hero-actions">
+   <button class="primary" onclick="navigate('shop')">ورود به فروشگاه</button>
+   <button class="secondary" onclick="navigate('orders')">پیگیری سفارش‌ها</button>
   </div>
  </div>
-
- <div class="welcome">
-  <div class="welcome-label">RONIK FOLLOWER</div>
-  <h1>خوش آمدید به <span>رونیک فالوور</span></h1>
-  <p>خدمات شبکه‌های اجتماعی، با ثبت سفارش آسان و پیگیری از طریق حساب کاربری شما.</p>
-  <div class="welcome-actions">
-   <button class="primary" onclick="navigate('shop')">مشاهده فروشگاه</button>
-   <button class="secondary" onclick="navigate('orders')">سفارش‌های من</button>
-  </div>
+ <div class="balance-strip">
+  <div><small>موجودی کیف پول</small><strong id="homeBalance">۰ تومان</strong></div>
+  <div class="balance-symbol"><svg class="icon-lg"><use href="#i-wallet"/></svg></div>
  </div>
-
- <div class="home-balance">
-  <div>
-   <div class="home-balance-label">موجودی کیف پول</div>
-   <div class="home-balance-value" id="homeBalance">۰ تومان</div>
-  </div>
-  <div class="balance-icon">◈</div>
- </div>
-
  <div class="section-head">
   <h2>دسته‌بندی خدمات</h2>
-  <button onclick="navigate('shop')">مشاهده همه ←</button>
+  <button class="text-link" onclick="navigate('shop')">همه خدمات ←</button>
  </div>
-
- <div class="home-services">
-  <div class="home-service ig" onclick="navigate('instagram')">
-   <div class="home-service-icon">◎</div>
-   <h3>اینستاگرام</h3>
-   <p>خدمات صفحه و محتوا</p>
+ <div class="service-grid">
+  <div class="service-card ig" onclick="navigate('instagram')">
+   <div class="service-top">
+    <div class="service-logo"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg></div>
+    <span class="service-arrow"><svg class="icon-sm"><use href="#i-arrow"/></svg></span>
+   </div>
+   <h3>خدمات اینستاگرام</h3><p>خدمات صفحه و محتوای اینستاگرام</p>
   </div>
-  <div class="home-service ru" onclick="navigate('rubika')">
-   <div class="home-service-icon">◉</div>
-   <h3>روبیکا</h3>
-   <p>خدمات حساب و محتوا</p>
+  <div class="service-card ru" onclick="navigate('rubika')">
+   <div class="service-top">
+    <div class="service-logo"><svg viewBox="0 0 24 24"><use href="#i-rubika"/></svg></div>
+    <span class="service-arrow"><svg class="icon-sm"><use href="#i-arrow"/></svg></span>
+   </div>
+   <h3>خدمات روبیکا</h3><p>خدمات حساب و محتوای روبیکا</p>
   </div>
-  <div class="home-service mb" onclick="navigate('members')">
-   <div class="home-service-icon">♧</div>
-   <h3>اعضای روبیکا</h3>
-   <p>افزایش اعضای کانال</p>
+  <div class="service-card members" onclick="navigate('members')">
+   <div class="service-top">
+    <div class="service-logo"><svg class="icon-lg"><use href="#i-members"/></svg></div>
+    <span class="service-arrow"><svg class="icon-sm"><use href="#i-arrow"/></svg></span>
+   </div>
+   <h3>اعضای روبیکا</h3><p>افزایش اعضای کانال روبیکا</p>
   </div>
  </div>
-
- <div class="home-footnote">
-  تمام قیمت‌های فروشگاه بر اساس تومان و به‌ازای هر ۱۰۰۰ عدد محاسبه می‌شوند.
- </div>
+ <div class="home-note">تمام تعرفه‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد محاسبه می‌شوند.</div>
 </section>
 
-<!-- SHOP -->
 <section class="page" id="page-shop">
- <div class="page-heading">
-  <div>
-   <h1>فروشگاه خدمات</h1>
-   <p>خدمات موردنظر خود را انتخاب کنید.</p>
-  </div>
- </div>
-
- <div class="shop-intro">
+ <div class="page-head"><div><h1>فروشگاه خدمات</h1><p>انتخاب سرویس موردنظر</p></div></div>
+ <div class="store-intro">
   <h2>خدمات رونیک فالوور</h2>
-  <p>دسته‌بندی موردنظر را انتخاب کنید تا جزئیات و فرم ثبت سفارش برای شما نمایش داده شود.</p>
+  <p>دسته‌بندی موردنظر را انتخاب کنید. جزئیات سفارش و تعرفه در صفحه اختصاصی همان سرویس قرار دارد.</p>
  </div>
-
- <div class="shop-grid">
-  <div class="shop-card ig" onclick="navigate('instagram')">
-   <div class="shop-card-top">
-    <div class="shop-card-icon">◎</div>
-    <span class="shop-card-arrow">←</span>
+ <div class="store-grid">
+  <div class="store-card ig" onclick="navigate('instagram')">
+   <div class="store-card-head">
+    <div class="store-card-logo"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#i-instagram"/></svg></div>
+    <svg class="icon-sm muted"><use href="#i-arrow"/></svg>
    </div>
-   <h3>خدمات اینستاگرام</h3>
-   <p>فالوور، لایک، بازدید و خدمات دیگر</p>
-   <div class="shop-unit">قیمت‌گذاری به‌ازای ۱۰۰۰ عدد</div>
+   <h3>اینستاگرام</h3><p>فالوور، لایک، بازدید و سایر خدمات</p>
+   <div class="store-card-footer"><span>مشاهده خدمات</span><span>۰۱</span></div>
   </div>
-
-  <div class="shop-card ru" onclick="navigate('rubika')">
-   <div class="shop-card-top">
-    <div class="shop-card-icon">◉</div>
-    <span class="shop-card-arrow">←</span>
+  <div class="store-card ru" onclick="navigate('rubika')">
+   <div class="store-card-head">
+    <div class="store-card-logo"><svg viewBox="0 0 24 24" width="27" height="27"><use href="#i-rubika"/></svg></div>
+    <svg class="icon-sm muted"><use href="#i-arrow"/></svg>
    </div>
-   <h3>خدمات روبیکا</h3>
-   <p>خدمات حساب و محتوای روبیکا</p>
-   <div class="shop-unit">قیمت‌گذاری به‌ازای ۱۰۰۰ عدد</div>
+   <h3>روبیکا</h3><p>خدمات صفحه و محتوای روبیکا</p>
+   <div class="store-card-footer"><span>مشاهده خدمات</span><span>۰۲</span></div>
   </div>
-
-  <div class="shop-card mb" onclick="navigate('members')">
-   <div class="shop-card-top">
-    <div class="shop-card-icon">♧</div>
-    <span class="shop-card-arrow">←</span>
+  <div class="store-card members" onclick="navigate('members')">
+   <div class="store-card-head">
+    <div class="store-card-logo" style="color:var(--cyan)"><svg class="icon-lg"><use href="#i-members"/></svg></div>
+    <svg class="icon-sm muted"><use href="#i-arrow"/></svg>
    </div>
-   <h3>اعضای روبیکا</h3>
-   <p>خدمات افزایش اعضای کانال</p>
-   <div class="shop-unit">قیمت‌گذاری به‌ازای ۱۰۰۰ عدد</div>
+   <h3>اعضای روبیکا</h3><p>افزایش اعضای کانال روبیکا</p>
+   <div class="store-card-footer"><span>مشاهده خدمات</span><span>۰۳</span></div>
   </div>
  </div>
-
- <div class="home-footnote">تعرفه‌های دقیق باید از پنل مدیریت دریافت شوند. قیمت غیرواقعی در این نسخه نمایش داده نمی‌شود.</div>
+ <div class="home-note">قیمت‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند. تعرفه واقعی باید از سرور دریافت شود.</div>
 </section>
 
-<!-- INSTAGRAM -->
 <section class="page" id="page-instagram">
- <div class="page-heading">
-  <div><h1>خدمات اینستاگرام</h1><p>ثبت درخواست خدمات اینستاگرام</p></div>
- </div>
-
+ <div class="page-head"><div><h1>خدمات اینستاگرام</h1><p>فرم ثبت سفارش اینستاگرام</p></div></div>
  <div class="form-card">
-  <h3 class="form-section-title">مشخصات سفارش</h3>
+  <h3 class="form-title">اطلاعات سفارش</h3>
   <div class="form-grid">
-   <div class="field-row">
-    <label>نوع خدمت</label>
-    <select id="igType">
-     <option>فالوور اینستاگرام</option>
-     <option>لایک اینستاگرام</option>
-     <option>بازدید اینستاگرام</option>
-     <option>کامنت اینستاگرام</option>
-    </select>
-   </div>
-   <div class="field-row">
-    <label>تعداد</label>
-    <input id="igCount" type="number" min="100" placeholder="مثلاً ۱۰۰۰">
-   </div>
+   <div class="field"><label>نوع خدمت</label><select id="igType"><option>فالوور اینستاگرام</option><option>لایک اینستاگرام</option><option>بازدید اینستاگرام</option><option>کامنت اینستاگرام</option></select></div>
+   <div class="field"><label>تعداد</label><input id="igCount" type="number" min="100" placeholder="مثلاً ۱۰۰۰"></div>
   </div>
-  <div class="field-row">
-   <label>لینک صفحه یا پست</label>
-   <input id="igLink" type="url" placeholder="https://instagram.com/...">
-  </div>
-  <div class="info-box">
-   واحد قیمت‌گذاری: <strong>تومان به‌ازای هر ۱۰۰۰ عدد</strong><br>
-   تعرفه نهایی پس از اتصال سیستم قیمت‌گذاری نمایش داده می‌شود.
-  </div>
-  <div class="form-actions">
-   <button class="primary" onclick="submitOrder('instagram')">ثبت سفارش</button>
-   <button class="secondary" onclick="navigate('shop')">بازگشت به فروشگاه</button>
-  </div>
+  <div class="field"><label>لینک صفحه یا پست</label><input id="igLink" type="url" placeholder="https://instagram.com/..."></div>
+  <div class="info-box">واحد قیمت‌گذاری: <strong>تومان به‌ازای هر ۱۰۰۰ عدد</strong><br>قیمت نهایی پس از دریافت تعرفه از سرور نمایش داده می‌شود.</div>
+  <div class="form-actions"><button class="primary" onclick="submitOrder('instagram')">ثبت سفارش</button><button class="secondary" onclick="navigate('shop')">بازگشت</button></div>
  </div>
 </section>
 
-<!-- RUBIKA -->
 <section class="page" id="page-rubika">
- <div class="page-heading">
-  <div><h1>خدمات روبیکا</h1><p>ثبت درخواست خدمات روبیکا</p></div>
- </div>
-
+ <div class="page-head"><div><h1>خدمات روبیکا</h1><p>فرم ثبت سفارش روبیکا</p></div></div>
  <div class="form-card">
-  <h3 class="form-section-title">مشخصات سفارش</h3>
+  <h3 class="form-title">اطلاعات سفارش</h3>
   <div class="form-grid">
-   <div class="field-row">
-    <label>نوع خدمت</label>
-    <select id="ruType">
-     <option>لایک روبیکا</option>
-     <option>بازدید روبیکا</option>
-     <option>دنبال‌کننده روبیکا</option>
-    </select>
-   </div>
-   <div class="field-row">
-    <label>تعداد</label>
-    <input id="ruCount" type="number" min="100" placeholder="مثلاً ۱۰۰۰">
-   </div>
+   <div class="field"><label>نوع خدمت</label><select id="ruType"><option>لایک روبیکا</option><option>بازدید روبیکا</option><option>دنبال‌کننده روبیکا</option></select></div>
+   <div class="field"><label>تعداد</label><input id="ruCount" type="number" min="100" placeholder="مثلاً ۱۰۰۰"></div>
   </div>
-  <div class="field-row">
-   <label>لینک مقصد</label>
-   <input id="ruLink" type="url" placeholder="لینک صفحه یا پست">
-  </div>
-  <div class="info-box">
-   واحد قیمت‌گذاری: <strong>تومان به‌ازای هر ۱۰۰۰ عدد</strong><br>
-   تعرفه نهایی پس از اتصال سیستم قیمت‌گذاری نمایش داده می‌شود.
-  </div>
-  <div class="form-actions">
-   <button class="primary" onclick="submitOrder('rubika')">ثبت سفارش</button>
-   <button class="secondary" onclick="navigate('shop')">بازگشت به فروشگاه</button>
-  </div>
+  <div class="field"><label>لینک مقصد</label><input id="ruLink" type="url" placeholder="لینک صفحه یا پست روبیکا"></div>
+  <div class="info-box">واحد قیمت‌گذاری: <strong>تومان به‌ازای هر ۱۰۰۰ عدد</strong><br>قیمت نهایی پس از دریافت تعرفه از سرور نمایش داده می‌شود.</div>
+  <div class="form-actions"><button class="primary" onclick="submitOrder('rubika')">ثبت سفارش</button><button class="secondary" onclick="navigate('shop')">بازگشت</button></div>
  </div>
 </section>
 
-<!-- MEMBERS -->
 <section class="page" id="page-members">
- <div class="page-heading">
-  <div><h1>اعضای روبیکا</h1><p>ثبت درخواست افزایش اعضای کانال</p></div>
- </div>
-
+ <div class="page-head"><div><h1>اعضای روبیکا</h1><p>افزایش اعضای کانال</p></div></div>
  <div class="form-card">
-  <h3 class="form-section-title">مشخصات سفارش</h3>
-  <div class="field-row">
-   <label>تعداد اعضای موردنیاز</label>
-   <input id="memberCount" type="number" min="100" placeholder="مثلاً ۱۰۰۰">
-  </div>
-  <div class="field-row">
-   <label>لینک کانال روبیکا</label>
-   <input id="memberLink" type="url" placeholder="لینک کانال">
-  </div>
-  <div class="info-box">
-   واحد قیمت‌گذاری: <strong>تومان به‌ازای هر ۱۰۰۰ عدد</strong><br>
-   تعرفه نهایی پس از اتصال سیستم قیمت‌گذاری نمایش داده می‌شود.
-  </div>
-  <div class="form-actions">
-   <button class="primary" onclick="submitOrder('members')">ثبت سفارش</button>
-   <button class="secondary" onclick="navigate('shop')">بازگشت به فروشگاه</button>
-  </div>
+  <h3 class="form-title">اطلاعات سفارش</h3>
+  <div class="field"><label>تعداد اعضای موردنیاز</label><input id="memberCount" type="number" min="100" placeholder="مثلاً ۱۰۰۰"></div>
+  <div class="field"><label>لینک کانال</label><input id="memberLink" type="url" placeholder="لینک کانال روبیکا"></div>
+  <div class="info-box">واحد قیمت‌گذاری: <strong>تومان به‌ازای هر ۱۰۰۰ عدد</strong><br>قیمت نهایی پس از دریافت تعرفه از سرور نمایش داده می‌شود.</div>
+  <div class="form-actions"><button class="primary" onclick="submitOrder('members')">ثبت سفارش</button><button class="secondary" onclick="navigate('shop')">بازگشت</button></div>
  </div>
 </section>
 
-<!-- PROFILE -->
 <section class="page" id="page-profile">
- <div class="page-heading">
-  <div><h1>پروفایل من</h1><p>مدیریت اطلاعات حساب کاربری</p></div>
- </div>
-
+ <div class="page-head"><div><h1>پروفایل من</h1><p>مدیریت مشخصات حساب</p></div></div>
  <div class="profile-grid">
   <div class="card profile-summary">
-   <div id="profileAvatar" class="profile-picture">ر</div>
-   <img id="profileImage" class="profile-picture hidden" alt="تصویر پروفایل">
-   <h3 id="profileName">کاربر</h3>
-   <p id="profilePhone">09xxxxxxxxx</p>
-   <label class="secondary" style="display:inline-block;cursor:pointer">
-    تغییر تصویر
-    <input type="file" accept="image/*" onchange="uploadAvatar(event)" hidden>
-   </label>
-   <div class="profile-balance">
-    <span>موجودی کیف پول</span>
-    <strong id="profileBalance">۰ تومان</strong>
-   </div>
+   <div id="profileAvatar" class="profile-photo">ر</div>
+   <img id="profilePhoto" class="profile-photo hidden" alt="عکس پروفایل">
+   <h3 id="profileName">کاربر</h3><p id="profilePhone">09xxxxxxxxx</p>
+   <label class="secondary" style="display:inline-block;cursor:pointer">تغییر عکس<input type="file" accept="image/*" onchange="uploadAvatar(event)" hidden></label>
+   <div class="profile-money"><small>موجودی کیف پول</small><strong id="profileBalance">۰ تومان</strong></div>
   </div>
-
   <div class="card">
-   <h3 style="font-size:13px;margin:0 0 17px">اطلاعات حساب</h3>
-   <div class="field-row">
-    <label>نام و نام خانوادگی</label>
-    <input id="editName" placeholder="نام شما">
-   </div>
-   <div class="field-row">
-    <label>رمز عبور جدید</label>
-    <input id="editPassword" type="password" inputmode="numeric" placeholder="برای تغییر رمز وارد کنید">
-   </div>
+   <h3 class="form-title">اطلاعات حساب کاربری</h3>
+   <div class="field"><label>نام و نام خانوادگی</label><input id="editName" placeholder="نام شما"></div>
+   <div class="field"><label>رمز عبور جدید</label><input id="editPassword" type="password" inputmode="numeric" placeholder="برای تغییر رمز وارد کنید"></div>
    <div class="data-row"><strong>شماره موبایل</strong><span id="accountPhone">-</span></div>
    <div class="data-row"><strong>وضعیت حساب</strong><span style="color:var(--green)">فعال</span></div>
-   <div class="profile-actions">
-    <button class="primary" onclick="saveProfile()">ذخیره تغییرات</button>
-    <button class="secondary" onclick="logout()">خروج از حساب</button>
-   </div>
+   <div class="profile-actions"><button class="primary" onclick="saveProfile()">ذخیره تغییرات</button><button class="danger" onclick="logout()">خروج از حساب</button></div>
   </div>
  </div>
 </section>
 
-<!-- WALLET -->
 <section class="page" id="page-wallet">
- <div class="page-heading">
-  <div><h1>کیف پول</h1><p>مدیریت موجودی و درخواست شارژ</p></div>
+ <div class="page-head"><div><h1>کیف پول</h1><p>مدیریت موجودی حساب</p></div></div>
+ <div class="wallet-visual">
+  <small>موجودی قابل استفاده</small>
+  <strong id="walletBalance">۰ تومان</strong>
+  <p>RONIK FOLLOWER · WALLET</p>
  </div>
-
- <div class="wallet-card">
-  <div class="label">موجودی قابل استفاده</div>
-  <div class="amount" id="walletBalance">۰ تومان</div>
-  <div class="caption">موجودی حساب کاربری رونیک فالوور</div>
- </div>
-
  <div class="form-card wallet-form">
-  <h3 class="form-section-title">درخواست افزایش موجودی</h3>
-  <div class="field-row">
-   <label>مبلغ شارژ به تومان</label>
-   <input id="chargeAmount" type="number" min="10000" placeholder="مثلاً ۱۰۰۰۰۰">
-  </div>
-  <div class="info-box">
-   روش پرداخت نسخه اول: <strong>کارت‌به‌کارت</strong><br>
-   شارژ حساب پس از بررسی پرداخت و تأیید مدیر انجام خواهد شد.
-  </div>
+  <h3 class="form-title">درخواست شارژ کیف پول</h3>
+  <div class="field"><label>مبلغ شارژ به تومان</label><input id="chargeAmount" type="number" min="10000" placeholder="مثلاً ۱۰۰۰۰۰"></div>
+  <div class="info-box">روش پرداخت نسخه اول: <strong>کارت‌به‌کارت</strong><br>افزایش موجودی پس از بررسی و تأیید مدیر انجام می‌شود.</div>
   <button class="primary" onclick="chargeRequest()">ثبت درخواست شارژ</button>
  </div>
 </section>
 
-<!-- ORDERS -->
 <section class="page" id="page-orders">
- <div class="page-heading">
-  <div><h1>سفارش‌های من</h1><p>پیگیری درخواست‌های ثبت‌شده</p></div>
-  <button class="primary" onclick="navigate('shop')">سفارش جدید</button>
- </div>
+ <div class="page-head"><div><h1>سفارش‌های من</h1><p>پیگیری وضعیت سفارش‌ها</p></div><button class="primary" onclick="navigate('shop')">سفارش جدید</button></div>
  <div class="card" id="ordersContainer"></div>
 </section>
 
-<!-- TRANSACTIONS -->
 <section class="page" id="page-transactions">
- <div class="page-heading">
-  <div><h1>تراکنش‌ها</h1><p>تاریخچه فعالیت‌های مالی حساب</p></div>
- </div>
+ <div class="page-head"><div><h1>تراکنش‌ها</h1><p>تاریخچه فعالیت‌های مالی</p></div></div>
  <div class="card" id="transactionsContainer"></div>
 </section>
 
-<!-- NOTICES -->
 <section class="page" id="page-notices">
- <div class="page-heading">
-  <div><h1>اطلاعیه‌ها</h1><p>آخرین اخبار و پیام‌های فروشگاه</p></div>
- </div>
- <div id="noticesContainer">
-  <div class="card empty">در حال حاضر اطلاعیه‌ای وجود ندارد.</div>
- </div>
+ <div class="page-head"><div><h1>اطلاعیه‌ها</h1><p>اطلاعیه‌های رسمی فروشگاه</p></div></div>
+ <div id="noticesContainer"></div>
 </section>
 
-<!-- RULES -->
 <section class="page" id="page-rules">
- <div class="page-heading">
-  <div><h1>قوانین فروشگاه</h1><p>شرایط استفاده از خدمات رونیک فالوور</p></div>
- </div>
+ <div class="page-head"><div><h1>قوانین فروشگاه</h1><p>شرایط استفاده از خدمات</p></div></div>
  <div class="card">
-  <div class="rule-row">
-   <strong>۱. قیمت‌گذاری خدمات</strong>
-   <p>تمام تعرفه‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد محاسبه می‌شوند.</p>
-  </div>
-  <div class="rule-row">
-   <strong>۲. ثبت سفارش</strong>
-   <p>کاربر موظف است لینک مقصد و تعداد موردنیاز را به‌درستی وارد کند.</p>
-  </div>
-  <div class="rule-row">
-   <strong>۳. پردازش سفارش</strong>
-   <p>سفارش‌ها پس از ثبت، توسط مدیریت بررسی و به‌صورت دستی پردازش می‌شوند.</p>
-  </div>
-  <div class="rule-row">
-   <strong>۴. شارژ کیف پول</strong>
-   <p>موجودی پس از تأیید پرداخت توسط مدیر به کیف پول اضافه می‌شود.</p>
-  </div>
-  <div class="rule-row">
-   <strong>۵. حساب کاربری</strong>
-   <p>هر شماره موبایل فقط می‌تواند برای یک حساب کاربری استفاده شود.</p>
-  </div>
+  <div class="rule"><strong>۱. قیمت‌گذاری</strong><p>تمام قیمت‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد محاسبه می‌شوند.</p></div>
+  <div class="rule"><strong>۲. اطلاعات سفارش</strong><p>کاربر باید لینک مقصد و تعداد را به‌درستی وارد کند.</p></div>
+  <div class="rule"><strong>۳. پردازش سفارش</strong><p>سفارش‌ها پس از ثبت توسط مدیر بررسی و به‌صورت دستی پردازش می‌شوند.</p></div>
+  <div class="rule"><strong>۴. پرداخت و شارژ</strong><p>شارژ کیف پول پس از تأیید پرداخت توسط مدیر انجام می‌شود.</p></div>
+  <div class="rule"><strong>۵. حساب کاربری</strong><p>هر شماره موبایل فقط برای یک حساب قابل استفاده است.</p></div>
  </div>
 </section>
 
-<!-- SUPPORT -->
 <section class="page" id="page-support">
- <div class="page-heading">
-  <div><h1>پشتیبانی</h1><p>ارتباط با تیم پشتیبانی رونیک فالوور</p></div>
- </div>
+ <div class="page-head"><div><h1>پشتیبانی</h1><p>ارتباط با تیم پشتیبانی</p></div></div>
  <div class="form-card">
-  <h3 class="form-section-title">ارسال درخواست پشتیبانی</h3>
-  <div class="field-row">
-   <label>موضوع درخواست</label>
-   <input id="supportSubject" placeholder="موضوع پیام">
-  </div>
-  <div class="field-row">
-   <label>توضیحات</label>
-   <textarea id="supportMessage" placeholder="متن پیام خود را بنویسید..."></textarea>
-  </div>
+  <h3 class="form-title">ارسال درخواست پشتیبانی</h3>
+  <div class="field"><label>موضوع</label><input id="supportSubject" placeholder="موضوع درخواست"></div>
+  <div class="field"><label>متن پیام</label><textarea id="supportMessage" placeholder="توضیحات خود را بنویسید..."></textarea></div>
   <button class="primary" onclick="sendSupport()">ثبت درخواست</button>
  </div>
 </section>
@@ -1184,67 +669,59 @@ tr:last-child td{border-bottom:0}
 </div>
 </div>
 
-<nav class="mobile-nav" id="mobileNav">
- <button class="active" data-page="home" onclick="navigate('home')"><span>⌂</span>خانه</button>
- <button data-page="shop" onclick="navigate('shop')"><span>▦</span>فروشگاه</button>
- <button data-page="orders" onclick="navigate('orders')"><span>▤</span>سفارش‌ها</button>
- <button data-page="wallet" onclick="navigate('wallet')"><span>◈</span>کیف پول</button>
- <button data-page="profile" onclick="navigate('profile')"><span>♙</span>حساب</button>
+<nav class="mobile-nav hidden" id="mobileNav">
+ <button class="active" data-page="home" onclick="navigate('home')"><svg><use href="#i-home"/></svg>خانه</button>
+ <button data-page="shop" onclick="navigate('shop')"><svg><use href="#i-store"/></svg>فروشگاه</button>
+ <button data-page="orders" onclick="navigate('orders')"><svg><use href="#i-orders"/></svg>سفارش‌ها</button>
+ <button data-page="wallet" onclick="navigate('wallet')"><svg><use href="#i-wallet"/></svg>کیف پول</button>
+ <button data-page="profile" onclick="navigate('profile')"><svg><use href="#i-user"/></svg>پروفایل</button>
 </nav>
 
-<div class="toast hidden" id="toast"></div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
 const $=id=>document.getElementById(id);
-const USERS='ronik_users_demo';
-const SESSION='ronik_session_demo';
-
+const USERS_KEY='ronik_users_demo_v2';
+const SESSION_KEY='ronik_session_demo_v2';
 let currentUser=null;
 let authMode='login';
-let toastTimeout=null;
+let toastTimer;
 
-function getUsers(){
- try{return JSON.parse(localStorage.getItem(USERS)||'{}')}
+function readUsers(){
+ try{return JSON.parse(localStorage.getItem(USERS_KEY)||'{}')}
  catch{return {}}
 }
-function saveUsers(data){
- localStorage.setItem(USERS,JSON.stringify(data));
-}
+function writeUsers(users){localStorage.setItem(USERS_KEY,JSON.stringify(users))}
 function saveUser(){
- const users=getUsers();
+ const users=readUsers();
  users[currentUser.phone]=currentUser;
- saveUsers(users);
+ writeUsers(users);
  render();
 }
-function numberFa(n){
- return Number(n||0).toLocaleString('fa-IR');
-}
+function fa(value){return Number(value||0).toLocaleString('fa-IR')}
 function safe(value){
  return String(value??'').replace(/[&<>"']/g,c=>({
  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
-
 function setMode(mode){
  authMode=mode;
  $('loginTab').classList.toggle('active',mode==='login');
  $('registerTab').classList.toggle('active',mode==='register');
- $('nameGroup').classList.toggle('hidden',mode!=='register');
- $('authHeading').textContent=mode==='login'?'ورود به حساب':'ساخت حساب کاربری';
+ $('nameField').classList.toggle('hidden',mode!=='register');
+ $('authTitle').textContent=mode==='login'?'ورود به حساب کاربری':'ایجاد حساب کاربری';
  $('authDescription').textContent=mode==='login'
- ?'برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.'
- :'اطلاعات خود را وارد کنید تا حساب کاربری شما ساخته شود.';
- $('authSubmit').textContent=mode==='login'?'ورود به حساب':'ایجاد حساب';
+ ?'برای ورود به پنل، اطلاعات حساب خود را وارد کنید.'
+ :'اطلاعات خود را وارد کنید تا حساب اختصاصی شما ساخته شود.';
+ $('authSubmit').textContent=mode==='login'?'ورود به حساب':'ثبت‌نام';
  $('authError').textContent='';
 }
-
-function authenticate(event){
- event.preventDefault();
+function authenticate(e){
+ e.preventDefault();
  const phone=$('phone').value.trim();
  const password=$('password').value.trim();
  const name=$('registerName').value.trim();
  $('authError').textContent='';
-
  if(!/^09\d{9}$/.test(phone)){
   $('authError').textContent='شماره موبایل معتبر نیست.';
   return;
@@ -1253,250 +730,154 @@ function authenticate(event){
   $('authError').textContent='رمز عبور باید حداقل ۴ رقم باشد.';
   return;
  }
-
- const users=getUsers();
-
+ const users=readUsers();
  if(authMode==='register'){
   if(users[phone]){
-   $('authError').textContent='این شماره قبلاً ثبت‌نام کرده است.';
+   $('authError').textContent='این شماره قبلاً ثبت شده است.';
    return;
   }
-  currentUser={
-   phone,
-   password,
-   name:name||'کاربر رونیک',
-   balance:0,
-   avatar:'',
-   orders:[],
-   transactions:[],
-   notices:[],
-   support:[]
-  };
+  currentUser={phone,password,name:name||'کاربر رونیک',balance:0,avatar:'',orders:[],transactions:[],notices:[],support:[]};
   users[phone]=currentUser;
-  saveUsers(users);
+  writeUsers(users);
  }else{
-  const found=users[phone];
-  if(!found||found.password!==password){
+  if(!users[phone]||users[phone].password!==password){
    $('authError').textContent='شماره موبایل یا رمز عبور اشتباه است.';
    return;
   }
-  currentUser=found;
+  currentUser=users[phone];
  }
-
- localStorage.setItem(SESSION,phone);
- showApplication();
+ localStorage.setItem(SESSION_KEY,phone);
+ showApp();
 }
-
-function showApplication(){
- if(!currentUser)return;
+function showApp(){
  $('authScreen').classList.add('hidden');
- $('application').classList.remove('hidden');
+ $('app').classList.remove('hidden');
  $('mobileNav').classList.remove('hidden');
  render();
  navigate('home');
 }
-
 function logout(){
- localStorage.removeItem(SESSION);
+ localStorage.removeItem(SESSION_KEY);
  currentUser=null;
- $('application').classList.add('hidden');
+ $('app').classList.add('hidden');
  $('mobileNav').classList.add('hidden');
  $('authScreen').classList.remove('hidden');
- $('phone').value='';
  $('password').value='';
+ $('phone').value='';
  setMode('login');
 }
-
 function navigate(page){
  if(!currentUser)return;
-
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  const target=$('page-'+page);
  if(target)target.classList.add('active');
-
  document.querySelectorAll('[data-page]').forEach(x=>{
   x.classList.toggle('active',x.dataset.page===page);
  });
-
  window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function render(){
  if(!currentUser)return;
-
  const u=currentUser;
- const name=u.name||'کاربر';
-
- $('headerName').textContent=name;
- $('profileName').textContent=name;
+ $('headerName').textContent=u.name;
+ $('profileName').textContent=u.name;
  $('profilePhone').textContent=u.phone;
  $('accountPhone').textContent=u.phone;
- $('editName').value=name;
-
- $('homeBalance').textContent=numberFa(u.balance)+' تومان';
- $('walletBalance').textContent=numberFa(u.balance)+' تومان';
- $('profileBalance').textContent=numberFa(u.balance)+' تومان';
-
- $('headerAvatar').textContent=name.charAt(0);
- $('profileAvatar').textContent=name.charAt(0);
-
+ $('editName').value=u.name;
+ $('homeBalance').textContent=fa(u.balance)+' تومان';
+ $('walletBalance').textContent=fa(u.balance)+' تومان';
+ $('profileBalance').textContent=fa(u.balance)+' تومان';
+ $('headerAvatar').textContent=(u.name||'ر').charAt(0);
+ $('profileAvatar').textContent=(u.name||'ر').charAt(0);
  if(u.avatar){
-  $('headerImage').src=u.avatar;
-  $('headerImage').classList.remove('hidden');
+  $('headerPhoto').src=u.avatar;
+  $('headerPhoto').classList.remove('hidden');
   $('headerAvatar').classList.add('hidden');
-  $('profileImage').src=u.avatar;
-  $('profileImage').classList.remove('hidden');
+  $('profilePhoto').src=u.avatar;
+  $('profilePhoto').classList.remove('hidden');
   $('profileAvatar').classList.add('hidden');
  }else{
-  $('headerImage').classList.add('hidden');
+  $('headerPhoto').classList.add('hidden');
   $('headerAvatar').classList.remove('hidden');
-  $('profileImage').classList.add('hidden');
+  $('profilePhoto').classList.add('hidden');
   $('profileAvatar').classList.remove('hidden');
  }
-
  renderOrders();
  renderTransactions();
  renderNotices();
 }
-
 function submitOrder(type){
  let service,count,link;
-
  if(type==='instagram'){
-  service=$('igType').value;
-  count=Number($('igCount').value);
-  link=$('igLink').value.trim();
+  service=$('igType').value;count=Number($('igCount').value);link=$('igLink').value.trim();
+ }else if(type==='rubika'){
+  service=$('ruType').value;count=Number($('ruCount').value);link=$('ruLink').value.trim();
+ }else{
+  service='اعضای روبیکا';count=Number($('memberCount').value);link=$('memberLink').value.trim();
  }
- if(type==='rubika'){
-  service=$('ruType').value;
-  count=Number($('ruCount').value);
-  link=$('ruLink').value.trim();
- }
- if(type==='members'){
-  service='اعضای روبیکا';
-  count=Number($('memberCount').value);
-  link=$('memberLink').value.trim();
- }
-
  if(!Number.isInteger(count)||count<100||count>10000000){
-  notify('تعداد باید حداقل ۱۰۰ و یک عدد صحیح باشد.');
-  return;
+  notify('تعداد باید حداقل ۱۰۰ و عدد صحیح باشد.');return;
  }
  if(!/^https?:\/\//i.test(link)){
-  notify('لینک معتبر را وارد کنید.');
-  return;
+  notify('لطفاً لینک معتبر وارد کنید.');return;
  }
-
  currentUser.orders.unshift({
-  id:'RF-'+Date.now(),
-  service,
-  count,
-  link,
+  id:'RF-'+Date.now(),service,count,link,
   status:'در انتظار بررسی',
   date:new Date().toLocaleDateString('fa-IR')
  });
-
  saveUser();
- notify('درخواست سفارش در نسخه نمایشی ثبت شد.');
+ notify('درخواست در نسخه نمایشی ثبت شد.');
  navigate('orders');
 }
-
 function renderOrders(){
  const list=currentUser.orders||[];
- const el=$('ordersContainer');
-
  if(!list.length){
-  el.innerHTML='<div class="empty"><div class="empty-icon">▤</div>هنوز سفارشی ثبت نکرده‌اید.</div>';
-  return;
+  $('ordersContainer').innerHTML='<div class="empty"><svg><use href="#i-empty"/></svg>هنوز سفارشی ثبت نکرده‌اید.</div>';return;
  }
-
- el.innerHTML='<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>خدمت</th><th>تعداد</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody>'+
- list.map(o=>`
- <tr>
- <td>${safe(o.id)}</td>
- <td>${safe(o.service)}</td>
- <td>${numberFa(o.count)}</td>
- <td>${safe(o.date)}</td>
- <td><span class="status">${safe(o.status)}</span></td>
- </tr>`).join('')+
+ $('ordersContainer').innerHTML='<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>خدمت</th><th>تعداد</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody>'+
+ list.map(o=>`<tr><td>${safe(o.id)}</td><td>${safe(o.service)}</td><td>${fa(o.count)}</td><td>${safe(o.date)}</td><td><span class="status">${safe(o.status)}</span></td></tr>`).join('')+
  '</tbody></table></div>';
 }
-
 function chargeRequest(){
  const amount=Number($('chargeAmount').value);
- if(!Number.isInteger(amount)||amount<10000){
-  notify('حداقل مبلغ شارژ ۱۰٬۰۰۰ تومان است.');
-  return;
- }
-
- const extra=Math.floor(Math.random()*9)+1;
- const payable=amount+extra;
-
+ if(!Number.isInteger(amount)||amount<10000){notify('حداقل مبلغ شارژ ۱۰٬۰۰۰ تومان است.');return}
+ const payable=amount+Math.floor(Math.random()*9)+1;
  currentUser.transactions.unshift({
-  title:'درخواست شارژ کیف پول',
-  amount:payable,
-  status:'در انتظار تأیید',
-  date:new Date().toLocaleDateString('fa-IR')
+  title:'درخواست شارژ کیف پول',amount:payable,
+  status:'در انتظار تأیید',date:new Date().toLocaleDateString('fa-IR')
  });
-
  saveUser();
  $('chargeAmount').value='';
- notify('مبلغ اختصاصی پرداخت: '+numberFa(payable)+' تومان');
+ notify('مبلغ اختصاصی پرداخت: '+fa(payable)+' تومان');
  navigate('transactions');
 }
-
 function renderTransactions(){
  const list=currentUser.transactions||[];
- const el=$('transactionsContainer');
-
  if(!list.length){
-  el.innerHTML='<div class="empty"><div class="empty-icon">⇄</div>هنوز تراکنشی ثبت نشده است.</div>';
-  return;
+  $('transactionsContainer').innerHTML='<div class="empty"><svg><use href="#i-transfer"/></svg>تراکنشی برای نمایش وجود ندارد.</div>';return;
  }
-
- el.innerHTML='<div class="table-wrap"><table><thead><tr><th>شرح</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody>'+
- list.map(t=>`
- <tr>
- <td>${safe(t.title)}</td>
- <td>${numberFa(t.amount)} تومان</td>
- <td>${safe(t.date)}</td>
- <td><span class="status">${safe(t.status)}</span></td>
- </tr>`).join('')+
+ $('transactionsContainer').innerHTML='<div class="table-wrap"><table><thead><tr><th>شرح</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody>'+
+ list.map(t=>`<tr><td>${safe(t.title)}</td><td>${fa(t.amount)} تومان</td><td>${safe(t.date)}</td><td><span class="status">${safe(t.status)}</span></td></tr>`).join('')+
  '</tbody></table></div>';
 }
-
 function saveProfile(){
  const name=$('editName').value.trim();
- const password=$('editPassword').value.trim();
-
+ const pass=$('editPassword').value.trim();
  if(name)currentUser.name=name;
-
- if(password){
-  if(!/^\d{4,32}$/.test(password)){
-   notify('رمز جدید باید حداقل ۴ رقم باشد.');
-   return;
-  }
-  currentUser.password=password;
+ if(pass){
+  if(!/^\d{4,32}$/.test(pass)){notify('رمز باید حداقل ۴ رقم باشد.');return}
+  currentUser.password=pass;
  }
-
  $('editPassword').value='';
  saveUser();
  notify('اطلاعات حساب ذخیره شد.');
 }
-
-function uploadAvatar(event){
- const file=event.target.files?.[0];
+function uploadAvatar(e){
+ const file=e.target.files?.[0];
  if(!file)return;
-
- if(!file.type.startsWith('image/')){
-  notify('فایل انتخاب‌شده تصویر نیست.');
-  return;
- }
- if(file.size>1000000){
-  notify('حجم تصویر باید کمتر از ۱ مگابایت باشد.');
-  return;
- }
-
+ if(!file.type.startsWith('image/')){notify('فایل باید تصویر باشد.');return}
+ if(file.size>1000000){notify('حجم تصویر باید کمتر از ۱ مگابایت باشد.');return}
  const reader=new FileReader();
  reader.onload=()=>{
   currentUser.avatar=reader.result;
@@ -1505,67 +886,43 @@ function uploadAvatar(event){
  };
  reader.readAsDataURL(file);
 }
-
 function sendSupport(){
  const subject=$('supportSubject').value.trim();
  const message=$('supportMessage').value.trim();
-
- if(!subject||!message){
-  notify('موضوع و متن پیام را وارد کنید.');
-  return;
- }
-
+ if(!subject||!message){notify('موضوع و متن پیام را وارد کنید.');return}
  currentUser.support=currentUser.support||[];
- currentUser.support.unshift({
-  subject,
-  message,
-  date:new Date().toLocaleDateString('fa-IR')
- });
-
+ currentUser.support.unshift({subject,message,date:new Date().toLocaleDateString('fa-IR')});
  saveUser();
  $('supportSubject').value='';
  $('supportMessage').value='';
- notify('درخواست در نسخه نمایشی ذخیره شد.');
+ notify('پیام در نسخه نمایشی ذخیره شد.');
 }
-
 function renderNotices(){
  const list=currentUser.notices||[];
- const el=$('noticesContainer');
-
- if(!list.length){
-  el.innerHTML='<div class="card empty"><div class="empty-icon">♢</div>در حال حاضر اطلاعیه‌ای وجود ندارد.</div>';
-  return;
- }
-
- el.innerHTML=list.map(n=>`
- <div class="notice">
- <h3>${safe(n.title||'اطلاعیه رونیک فالوور')}</h3>
- <p>${safe(n.message||'')}</p>
- </div>`).join('');
+ $('noticesContainer').innerHTML=list.length?list.map(n=>`
+ <div class="notice"><h3>${safe(n.title||'اطلاعیه رونیک فالوور')}</h3><p>${safe(n.message||'')}</p></div>
+ `).join(''):'<div class="card empty"><svg><use href="#i-bell"/></svg>در حال حاضر اطلاعیه‌ای وجود ندارد.</div>';
 }
-
 function notify(message){
  const el=$('toast');
  el.textContent=message;
  el.classList.remove('hidden');
- clearTimeout(toastTimeout);
- toastTimeout=setTimeout(()=>el.classList.add('hidden'),3200);
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.add('hidden'),3200);
 }
-
 (function init(){
- const phone=localStorage.getItem(SESSION);
- const users=getUsers();
-
+ const phone=localStorage.getItem(SESSION_KEY);
+ const users=readUsers();
  if(phone&&users[phone]){
   currentUser=users[phone];
-  showApplication();
+  showApp();
  }else{
-  localStorage.removeItem(SESSION);
+  localStorage.removeItem(SESSION_KEY);
   $('authScreen').classList.remove('hidden');
-  $('application').classList.add('hidden');
+  $('app').classList.add('hidden');
   $('mobileNav').classList.add('hidden');
  }
 })();
 </script>
 </body>
- </html>
+</html>
