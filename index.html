@@ -13,6 +13,33 @@
 .shop-back{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--purple);font-size:12px;font-weight:900;background:none;border:0;padding:5px 0}.shop-crumb{font-size:11px;color:var(--muted);margin:0 0 12px}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.category-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;text-align:right}.category-card b{font-size:12px}.category-card small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.product-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 11px;box-shadow:var(--shadow)}.product-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.product-name{font-size:13px;font-weight:900}.product-price{font-size:13px;color:#078653;font-weight:900;white-space:nowrap}.product-meta{font-size:10px;color:var(--muted);margin:6px 0 12px}.product-card .field{margin:9px 0}.product-card .field input{padding:10px}.product-total{font-size:11px;color:#5148bb;font-weight:900;margin:9px 0}.product-card .btn{width:100%}.hidden{display:none!important}.demo-tag{display:inline-block;background:#fff4d9;color:#946411;border-radius:20px;padding:5px 9px;font-size:9px;margin-bottom:10px}
 @media(max-width:850px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.app{padding:0 13px}.layout{display:block;margin-top:5px}.sidebar{display:none}.mobile-nav{display:flex;position:fixed;z-index:1000;bottom:0;left:0;right:0;min-height:65px;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around;align-items:center;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{flex:1;min-width:0;border:0;background:transparent;color:#818795;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:800;padding:3px 0}.mobile-nav button.active{color:var(--purple)}}
 @media(max-width:560px){header{height:66px}.brand{font-size:17px;gap:6px}.logo{width:38px;height:38px}.header-name{display:none}.hero{border-radius:18px;padding:20px 17px}.hero h1{font-size:23px}.hero p{font-size:11px}.btn{font-size:11px;padding:11px 13px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .btn{width:100%;padding:11px 7px}.section-head{margin:19px 0 11px}.section-head h2{font-size:14px}.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform{padding:11px 8px;gap:8px;border-radius:14px}.platform-icon{width:37px;height:37px;border-radius:11px}.platform strong{font-size:10px}.platform small{font-size:8px}.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:14px}.card{padding:14px}.support-grid{grid-template-columns:1fr}.contact-card{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;padding:11px}.contact-card strong{margin:0}.bank-card{padding:16px}.bank-number{font-size:clamp(16px,5vw,21px)}.category-grid{grid-template-columns:1fr}.product-top{flex-wrap:wrap}}
+
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes rotateBorder{to{--angle:360deg}}
+.platform:before,.stat:before,.card:before,.category-card:before,.product-card:before,.contact-card:before,.auth-box:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+ background:conic-gradient(from var(--angle),#e54855,#17191e,#12a76b,#e54855);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ pointer-events:none;opacity:.72;animation:rotateBorder 7s linear infinite
+}
+.platform,.stat,.card,.category-card,.product-card,.contact-card,.auth-box{position:relative;isolation:isolate}
+.card:before,.stat:before{opacity:.55}
+.platform:before{opacity:.8}
+.category-card,.product-card{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--angle),#e54855,#17191e,#12a76b,#e54855) border-box}
+.category-card:hover,.product-card:hover{box-shadow:0 12px 26px #252a3b15}
+.btn-primary,.btn-soft,.btn-green,.btn-red{position:relative;isolation:isolate}
+.btn-primary:after,.btn-soft:after,.btn-green:after,.btn-red:after{
+ content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;
+ background:conic-gradient(from var(--angle),#e54855,#17191e,#12a76b,#e54855);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8;
+ animation:rotateBorder 5s linear infinite
+}
+.product-order-form{margin-top:13px;padding-top:10px;border-top:1px solid var(--line)}
+.product-order-form .field{margin:10px 0}
+.product-order-form .product-total{margin:10px 0}
+
 </style>
 </head>
 <body>
@@ -86,12 +113,21 @@ function renderShop(){
  if(!groups){root.innerHTML=`<button class="shop-back" onclick="backShop()">‹ بازگشت به شبکه‌ها</button><div class="card empty">فعلاً محصولی برای ${esc(p.name)} ثبت نشده است.</div>`;return}
  if(!shopState.category){root.innerHTML=`<button class="shop-back" onclick="backShop()">‹ بازگشت به شبکه‌ها</button><div class="shop-crumb">${p.name} / دسته‌بندی خدمات</div><div class="category-grid">${groups.map((g,i)=>`<div class="category-card" onclick="chooseCategory(${i})"><div class="platform-icon" style="background:${p.bg};color:${p.color}">${icon(p.icon)}</div><div><b>${esc(g.name)}</b><small>${g.items.length.toLocaleString('fa-IR')} سرویس قابل انتخاب</small></div></div>`).join('')}</div>`;return}
  const g=groups[shopState.category];
- root.innerHTML=`<button class="shop-back" onclick="backCategory()">‹ بازگشت به دسته‌بندی‌ها</button><div class="shop-crumb">${p.name} / ${esc(g.name)}</div><div class="notice">قیمت‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند. تعداد و لینک یا آیدی هدف را وارد کنید.</div>${g.items.map((it,i)=>{let id=`q-${shopState.platform}-${shopState.category}-${i}`;return `<div class="product-card"><div class="product-top"><div class="product-name">${esc(it[0])}</div><div class="product-price">${money(it[1])}</div></div><div class="product-meta">قیمت به‌ازای هر ۱۰۰۰ عدد</div><div class="field"><label for="${id}">تعداد</label><input id="${id}" type="number" min="1" step="1" value="1000" oninput="updateTotal('${id}',${it[1]},'total-${id}')"></div><div class="field"><label for="target-${id}">لینک یا آیدی هدف</label><input id="target-${id}" type="text" placeholder="لینک کانال، لینک پست، نام کاربری یا آیدی"></div><div class="product-total" id="total-${id}">مبلغ نهایی: ${money(it[1])}</div><button class="btn btn-primary" onclick="placeOrder('${shopState.platform}',${shopState.category},${i},'${id}')">ثبت سفارش</button></div>`}).join('')}`;
+ root.innerHTML=`<button class="shop-back" onclick="backCategory()">‹ بازگشت به دسته‌بندی‌ها</button><div class="shop-crumb">${p.name} / ${esc(g.name)}</div><div class="notice">قیمت‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند.</div>${g.items.map((it,i)=>{let id=`q-${shopState.platform}-${shopState.category}-${i}`;return `<div class="product-card"><div class="product-top"><div class="product-name">${esc(it[0])}</div><div class="product-price">${money(it[1])}</div></div><div class="product-meta">به‌ازای هر ۱۰۰۰ عدد</div><button class="btn btn-primary" type="button" onclick="toggleOrderForm('${id}')">سفارش این محصول</button><div class="product-order-form hidden" id="form-${id}"><div class="field"><label for="${id}">تعداد موردنیاز</label><input id="${id}" type="number" min="1" step="1" value="1000" oninput="updateTotal('${id}',${it[1]},'total-${id}')"></div><div class="field"><label for="target-${id}">لینک یا آیدی هدف</label><input id="target-${id}" type="text" placeholder="لینک کانال، لینک پست، نام کاربری یا آیدی پیج"></div><div class="product-total" id="total-${id}">مبلغ نهایی: ${money(it[1])}</div><button class="btn btn-green" type="button" onclick="placeOrder('${shopState.platform}',${shopState.category},${i},'${id}')">تأیید و ثبت سفارش</button></div></div>`}).join('')}`;
 }
 function choosePlatform(id){shopState={platform:id,category:null};renderShop()}
 function chooseCategory(i){shopState.category=i;renderShop();window.scrollTo({top:0,behavior:'smooth'})}
 function backShop(){shopState={platform:null,category:null};renderShop()}
 function backCategory(){shopState.category=null;renderShop()}
+function toggleOrderForm(id){
+ const form=document.getElementById('form-'+id);
+ if(!form)return;
+ form.classList.toggle('hidden');
+ if(!form.classList.contains('hidden')){
+  const target=document.getElementById('target-'+id);
+  if(target)target.focus({preventScroll:true});
+ }
+}
 function updateTotal(inputId,price,outId){let q=Number(document.getElementById(inputId).value);let total=price*q/1000;document.getElementById(outId).textContent='مبلغ نهایی: '+(q>0&&Number.isFinite(total)?money(total):'—')}
 function placeOrder(pid,ci,ii,id){
  const u=current(),group=catalog[pid][ci],it=group.items[ii],q=Number(document.getElementById(id).value),target=document.getElementById('target-'+id).value.trim(),total=it[1]*q/1000;
