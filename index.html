@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -8,394 +7,40 @@
 <title>رونیک فالوور</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#f4f5f9;--white:#fff;--ink:#191c24;--muted:#777f8e;
- --green:#119b65;--red:#e54855;--purple:#685ed1;
- --line:#e6e8ef;--shadow:0 9px 28px #2026380d;
-}
-*{box-sizing:border-box}
-html{width:100%;min-height:100%;overflow-x:hidden;scroll-behavior:smooth}
-body{margin:0;width:100%;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;padding-bottom:90px}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-svg{display:block}
-.app{width:100%;max-width:1180px;margin:auto;padding:0 18px}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;white-space:nowrap}
-.logo{width:43px;height:43px;flex-shrink:0}
-.brand-name{background:linear-gradient(90deg,#181b23,#139c66,#e54855);background-clip:text;-webkit-background-clip:text;color:transparent}
-.header-user{display:flex;align-items:center;gap:9px;cursor:pointer;min-width:0}
-.avatar{width:39px;height:39px;border-radius:13px;background:#eceaff;color:var(--purple);display:grid;place-items:center;font-weight:900;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.header-name{font-size:12px;font-weight:800;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;margin-top:8px;align-items:start}
-.sidebar{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;position:sticky;top:12px;box-shadow:var(--shadow)}
-.nav-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:right;background:transparent;border:0;border-radius:13px;padding:12px 10px;margin:3px 0;color:#626a78;font-size:12px;font-weight:800;transition:.2s}
-.nav-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
-.nav-btn.active,.nav-btn:hover{background:#f0efff;color:var(--purple)}
-main{min-width:0;width:100%}
-.page{display:none;min-width:0;animation:appear .2s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-.ring{position:relative;isolation:isolate;border:1.5px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--angle),#e54855,#16191f,#12a76b,#e54855) border-box!important;animation:rotateBorder 5s linear infinite}
-.ring:after{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--angle),#e54855,#16191f,#12a76b,#e54855);filter:blur(8px);opacity:.13}
-@keyframes rotateBorder{to{--angle:360deg}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 17px;font-size:12px;font-weight:900;transition:.2s;max-width:100%}
-.btn:hover{transform:translateY(-2px)}
-.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-.btn-primary{color:#fff;background:linear-gradient(110deg,#655bd0,#8872df);box-shadow:0 7px 17px #756bd52b}
-.btn-primary.ring{background:linear-gradient(110deg,#655bd0,#8872df) padding-box,conic-gradient(from var(--angle),#e54855,#16191f,#12a76b,#e54855) border-box!important}
-.btn-soft{background:#fff;color:#313744;border:1px solid var(--line)}
-.btn-green{background:#e8f8f0;color:#078653;border:1px solid #bcebd5}
-.btn-red{background:#fff0f1;color:#d83d4c;border:1px solid #ffd1d5}
-.btn-dark{background:#202631;color:#fff}
-.hero{background:linear-gradient(120deg,#fff 5%,#f0efff 65%,#eafff3);border:1px solid #e6e2ff;border-radius:23px;padding:clamp(20px,4vw,34px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"";position:absolute;width:170px;height:170px;left:-65px;top:-80px;border:1px solid #8e85e844;border-radius:50%;box-shadow:0 0 0 22px #8e85e80b,0 0 0 45px #8e85e807;pointer-events:none}
-.eyebrow{font-size:10px;font-weight:900;color:var(--purple);letter-spacing:.5px}
-.hero h1{font-size:clamp(22px,3.5vw,34px);line-height:1.6;margin:9px 0;font-weight:900}
-.hero p{font-size:13px;color:#666e7b;line-height:2.1;margin:0 0 18px;max-width:650px}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 13px}
-.section-head h2{font-size:16px;margin:0;font-weight:900}
-.section-head small{font-size:10px;color:var(--muted)}
-.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.platform{min-width:0;display:flex;align-items:center;gap:11px;background:#fff;border:1px solid transparent;border-radius:17px;padding:15px 12px;box-shadow:var(--shadow);position:relative;transition:.2s;overflow:hidden}
-.platform:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--angle),#e54855,#17191e,#12a76b,#e54855);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.75;animation:rotateBorder 7s linear infinite}
-.platform:hover{transform:translateY(-3px);box-shadow:0 12px 26px #252a3b15}
-.platform-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
-.platform-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9}
-.platform-info{min-width:0}
-.platform strong{display:block;font-size:12px;font-weight:900;white-space:nowrap}
-.platform small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-.platform-arrow{margin-right:auto;color:#9298a5;flex-shrink:0}
-.platform-arrow svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
-.stat,.card{background:#fff;border:1px solid transparent;border-radius:17px;padding:17px;box-shadow:var(--shadow);position:relative;min-width:0}
-.card:before,.stat:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--angle),#e54855,#17191e,#12a76b,#e54855);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.4;animation:rotateBorder 8s linear infinite}
-.stat small{font-size:10px;color:var(--muted)}
-.stat strong{display:block;font-size:clamp(15px,2vw,21px);margin-top:7px;overflow-wrap:anywhere}
-.card{margin-bottom:14px}
-.card h3{font-size:15px;margin:0 0 13px;font-weight:900}
-.muted{font-size:11px;color:var(--muted);line-height:2}
-.field{margin:13px 0}
-.field label{display:block;font-size:11px;font-weight:900;margin-bottom:7px}
-.field input,.field textarea{width:100%;max-width:100%;min-width:0;border:1px solid #e3e5ed;background:#fafbfe;padding:12px 13px;border-radius:12px;outline:none;color:var(--ink);font-size:13px}
-.field input:focus,.field textarea:focus{border-color:#887de0;box-shadow:0 0 0 3px #887de01b}
-.field textarea{min-height:90px;resize:vertical}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1;min-width:0}
-.balance{border-radius:18px;padding:21px;background:linear-gradient(120deg,#202a3a,#3a4058);color:white;position:relative;overflow:hidden;margin-bottom:14px}
-.balance:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff25;border-radius:50%;left:-55px;top:-75px;box-shadow:0 0 0 22px #ffffff08}
-.balance small{color:#cbd0dc;font-size:11px}
-.balance strong{display:block;font-size:27px;margin:8px 0 13px}
-.balance button{position:relative;z-index:1}
-.notice{padding:12px;border-radius:12px;background:#fff6e6;color:#805d1d;font-size:11px;line-height:2;margin:12px 0}
-.bank-card{position:relative;overflow:hidden;border-radius:19px;padding:20px;color:#fff;background:linear-gradient(125deg,#075b3b,#078451 52%,#0b6445);box-shadow:0 12px 27px #075b3b25;min-height:190px}
-.bank-card:before,.bank-card:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;pointer-events:none}
-.bank-card:before{width:230px;height:230px;left:-90px;top:-135px;box-shadow:0 0 0 20px #ffffff08,0 0 0 42px #ffffff06}
-.bank-card:after{width:120px;height:120px;right:35%;bottom:-95px}
-.bank-head{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
-.bank-brand{display:flex;align-items:center;gap:10px}
-.bank-logo{width:43px;height:43px;border-radius:12px;background:#fff;display:grid;place-items:center;padding:5px}
-.bank-logo svg{width:100%;height:100%}
-.bank-title strong{display:block;font-size:14px;font-weight:900}
-.bank-title small{display:block;font-size:9px;color:#d2f3df;margin-top:3px}
-.bank-chip{width:37px;height:27px;border-radius:6px;background:linear-gradient(135deg,#d9d4b0,#f6edca);border:1px solid #c9c19a;position:relative;z-index:1}
-.bank-number{direction:ltr;text-align:center;position:relative;z-index:1;font-size:clamp(17px,4vw,24px);font-weight:900;letter-spacing:1px;margin:23px 0 19px;text-shadow:0 2px 3px #003d2b55;white-space:nowrap}
-.bank-bottom{display:flex;align-items:end;justify-content:space-between;position:relative;z-index:1;gap:10px}
-.bank-bottom small{display:block;color:#c9ead8;font-size:9px;margin-bottom:4px}
-.bank-bottom strong{font-size:12px}
-.amount-box{margin-top:13px;padding:15px;background:#f0efff;border:1px solid #dcd8ff;border-radius:15px}
-.amount-box strong{display:block;font-size:22px;color:#5148bb;margin:6px 0 10px}
-.copy-row{display:flex;gap:8px;flex-wrap:wrap}
-.copy-row .btn{padding:9px 12px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-.item:last-child{border:0}
-.status{background:#fff3dc;color:#a46b0b;border-radius:30px;padding:5px 9px;font-size:10px;white-space:nowrap}
-.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:12px}
-.profile-top{display:flex;align-items:center;gap:13px;margin-bottom:15px}
-.profile-photo{width:70px;height:70px;border-radius:20px;background:#eeedff;color:var(--purple);display:grid;place-items:center;font-size:25px;font-weight:900;overflow:hidden}
-.profile-photo img{width:100%;height:100%;object-fit:cover}
-.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.contact-card{min-width:0;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 8px;box-shadow:var(--shadow)}
-.contact-icon{width:39px;height:39px;margin:0 auto 8px;border-radius:13px;background:#e8f8f0;color:#078653;display:grid;place-items:center}
-.contact-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2}
-.contact-card strong{display:block;direction:ltr;font-size:12px;margin:8px 0 10px}
-.mobile-nav{display:none}
-footer{text-align:center;color:#9298a5;font-size:10px;padding:22px 0}
-.auth-screen{position:fixed;inset:0;z-index:9999;background:#f4f5f9;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.auth-screen.show{display:flex}
-.auth-box{width:100%;max-width:410px;background:white;border:1px solid var(--line);border-radius:23px;padding:24px;box-shadow:0 20px 70px #20263818}
-.auth-brand{display:flex;justify-content:center;align-items:center;gap:8px;font-size:20px;font-weight:900}
-.auth-brand span{background:linear-gradient(90deg,#17191e,#159c68,#e54855);background-clip:text;-webkit-background-clip:text;color:transparent}
-.auth-tabs{display:flex;background:#f0f1f6;padding:4px;border-radius:12px;margin:18px 0}
-.auth-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;color:#777;font-weight:900;font-size:12px}
-.auth-tabs button.active{background:white;color:var(--purple);box-shadow:0 2px 8px #0000000c}
-.toast{position:fixed;z-index:10001;bottom:95px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#202631;color:white;padding:11px 16px;border-radius:12px;font-size:11px;transition:.25s;max-width:90%;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:850px){
- body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
- .app{padding:0 13px}
- .layout{display:block;margin-top:5px}
- .sidebar{display:none}
- .mobile-nav{display:flex;position:fixed;z-index:1000;bottom:0;left:0;right:0;min-height:65px;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around;align-items:center;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
- .mobile-nav button{flex:1;min-width:0;border:0;background:transparent;color:#818795;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:800;padding:3px 0}
- .mobile-nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9}
- .mobile-nav button.active{color:var(--purple)}
-}
-@media(max-width:560px){
- header{height:66px}
- .brand{font-size:17px;gap:6px}
- .logo{width:38px;height:38px}
- .header-name{display:none}
- .hero{border-radius:18px;padding:20px 17px}
- .hero h1{font-size:23px;line-height:1.6}
- .hero p{font-size:11px;line-height:2}
- .btn{font-size:11px;padding:11px 13px}
- .actions{display:grid;grid-template-columns:1fr 1fr}
- .actions .btn{width:100%;padding:11px 7px}
- .section-head{margin:19px 0 11px}
- .section-head h2{font-size:14px}
- .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .platform{padding:11px 8px;gap:8px;border-radius:14px}
- .platform-icon{width:37px;height:37px;border-radius:11px}
- .platform-icon svg{width:22px;height:22px}
- .platform strong{font-size:10px}
- .platform small{font-size:8px}
- .platform-arrow svg{width:14px}
- .stats{gap:7px;margin:12px 0}
- .stat{padding:12px 9px;border-radius:14px}
- .stat small{font-size:9px}
- .stat strong{font-size:14px}
- .card{padding:14px;border-radius:15px}
- .card h3{font-size:13px}
- .support-grid{grid-template-columns:1fr}
- .contact-card{display:grid;grid-template-columns:42px 1fr auto;align-items:center;text-align:right;gap:8px;padding:11px}
- .contact-icon{margin:0}
- .contact-card small{grid-column:2;grid-row:1}
- .contact-card strong{grid-column:2;grid-row:2;margin:0;font-size:11px}
- .contact-card .btn{grid-column:3;grid-row:1/3}
- .bank-card{padding:16px;min-height:175px}
- .bank-number{font-size:clamp(16px,5vw,21px);letter-spacing:.5px;margin:21px 0 17px}
- .bank-title strong{font-size:12px}
- .bank-title small{font-size:8px}
- .bank-bottom strong{font-size:11px}
- .balance{padding:18px}
- .balance strong{font-size:24px}
-}
-@media(max-width:360px){
- .app{padding:0 9px}
- .brand{font-size:15px}
- .logo{width:34px;height:34px}
- .platform{gap:6px;padding:10px 6px}
- .platform-icon{width:33px;height:33px}
- .platform strong{font-size:9px}
- .platform small{font-size:7px}
- .actions{grid-template-columns:1fr}
- .mobile-nav button{font-size:8px}
- .mobile-nav button svg{width:20px;height:20px}
-}
+:root{--bg:#f4f5f9;--white:#fff;--ink:#191c24;--muted:#777f8e;--green:#119b65;--red:#e54855;--purple:#685ed1;--line:#e6e8ef;--shadow:0 9px 28px #2026380d}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;padding-bottom:90px}button,input,textarea,select{font:inherit}button{cursor:pointer}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;flex-shrink:0}.app{max-width:1180px;margin:auto;padding:0 18px}header{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900}.logo{width:43px;height:43px}.brand-name,.auth-brand span{background:linear-gradient(90deg,#181b23,#139c66,#e54855);background-clip:text;-webkit-background-clip:text;color:transparent}.header-user{display:flex;align-items:center;gap:9px;cursor:pointer}.avatar{width:39px;height:39px;border-radius:13px;background:#eceaff;color:var(--purple);display:grid;place-items:center;font-weight:900;overflow:hidden}.avatar img,.profile-photo img{width:100%;height:100%;object-fit:cover}.header-name{font-size:12px;font-weight:800;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;margin-top:8px;align-items:start}.sidebar{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;position:sticky;top:12px;box-shadow:var(--shadow)}.nav-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:right;background:transparent;border:0;border-radius:13px;padding:12px 10px;margin:3px 0;color:#626a78;font-size:12px;font-weight:800}.nav-btn.active,.nav-btn:hover{background:#f0efff;color:var(--purple)}main{min-width:0}.page{display:none;animation:appear .2s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 16px;font-size:12px;font-weight:900;transition:.2s;max-width:100%}.btn:hover{transform:translateY(-2px)}.btn-primary{color:#fff;background:linear-gradient(110deg,#655bd0,#8872df);box-shadow:0 7px 17px #756bd52b}.btn-soft{background:#fff;color:#313744;border:1px solid var(--line)}.btn-green{background:#e8f8f0;color:#078653;border:1px solid #bcebd5}.btn-red{background:#fff0f1;color:#d83d4c;border:1px solid #ffd1d5}.hero{background:linear-gradient(120deg,#fff 5%,#f0efff 65%,#eafff3);border:1px solid #e6e2ff;border-radius:23px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}.eyebrow{font-size:10px;font-weight:900;color:var(--purple)}.hero h1{font-size:clamp(22px,3.5vw,34px);line-height:1.6;margin:9px 0}.hero p{font-size:13px;color:#666e7b;line-height:2.1;margin:0 0 18px;max-width:650px}.actions{display:flex;flex-wrap:wrap;gap:10px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 13px}.section-head h2{font-size:16px;margin:0;font-weight:900}.section-head small{font-size:10px;color:var(--muted)}.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.platform{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px 12px;box-shadow:var(--shadow);cursor:pointer;min-width:0}.platform-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}.platform-info{min-width:0}.platform strong{display:block;font-size:12px;font-weight:900}.platform small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.platform-arrow{margin-right:auto;color:#9298a5}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0;position:relative}.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font-size:clamp(15px,2vw,21px);margin-top:7px}.card{margin-bottom:14px}.card h3{font-size:15px;margin:0 0 13px;font-weight:900}.muted{font-size:11px;color:var(--muted);line-height:2}.field{margin:13px 0}.field label{display:block;font-size:11px;font-weight:900;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #e3e5ed;background:#fafbfe;padding:12px 13px;border-radius:12px;outline:none;color:var(--ink);font-size:13px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#887de0;box-shadow:0 0 0 3px #887de01b}.field textarea{min-height:90px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:0}.balance{border-radius:18px;padding:21px;background:linear-gradient(120deg,#202a3a,#3a4058);color:white;margin-bottom:14px}.balance small{color:#cbd0dc;font-size:11px}.balance strong{display:block;font-size:27px;margin:8px 0 13px}.notice{padding:12px;border-radius:12px;background:#fff6e6;color:#805d1d;font-size:11px;line-height:2;margin:12px 0}.bank-card{border-radius:19px;padding:20px;color:#fff;background:linear-gradient(125deg,#075b3b,#078451 52%,#0b6445);min-height:185px}.bank-head,.bank-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.bank-brand{display:flex;align-items:center;gap:10px}.bank-logo{width:43px;height:43px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#08794d}.bank-title strong,.bank-title small,.bank-bottom small{display:block}.bank-title small,.bank-bottom small{font-size:9px;color:#c9ead8}.bank-number{direction:ltr;text-align:center;font-size:clamp(17px,4vw,24px);font-weight:900;letter-spacing:1px;margin:23px 0}.bank-bottom strong{font-size:12px}.amount-box{margin-top:13px;padding:15px;background:#f0efff;border:1px solid #dcd8ff;border-radius:15px}.amount-box strong{display:block;font-size:22px;color:#5148bb;margin:6px 0 10px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.item:last-child{border:0}.status{background:#fff3dc;color:#a46b0b;border-radius:30px;padding:5px 9px;font-size:10px;white-space:nowrap}.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:12px}.profile-top{display:flex;align-items:center;gap:13px;margin-bottom:15px}.profile-photo{width:70px;height:70px;border-radius:20px;background:#eeedff;color:var(--purple);display:grid;place-items:center;font-size:25px;font-weight:900;overflow:hidden}.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.contact-card{text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 8px;box-shadow:var(--shadow)}.contact-card strong{display:block;direction:ltr;font-size:12px;margin:8px 0 10px}.mobile-nav{display:none}footer{text-align:center;color:#9298a5;font-size:10px;padding:22px 0}.auth-screen{position:fixed;inset:0;z-index:9999;background:#f4f5f9;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}.auth-screen.show{display:flex}.auth-box{width:100%;max-width:410px;background:white;border:1px solid var(--line);border-radius:23px;padding:24px;box-shadow:0 20px 70px #20263818}.auth-brand{display:flex;justify-content:center;align-items:center;gap:8px;font-size:20px;font-weight:900}.auth-tabs{display:flex;background:#f0f1f6;padding:4px;border-radius:12px;margin:18px 0}.auth-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;color:#777;font-weight:900;font-size:12px}.auth-tabs button.active{background:white;color:var(--purple)}.toast{position:fixed;z-index:10001;bottom:95px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#202631;color:white;padding:11px 16px;border-radius:12px;font-size:11px;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.shop-back{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--purple);font-size:12px;font-weight:900;background:none;border:0;padding:5px 0}.shop-crumb{font-size:11px;color:var(--muted);margin:0 0 12px}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.category-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;text-align:right}.category-card b{font-size:12px}.category-card small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.product-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 11px;box-shadow:var(--shadow)}.product-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.product-name{font-size:13px;font-weight:900}.product-price{font-size:13px;color:#078653;font-weight:900;white-space:nowrap}.product-meta{font-size:10px;color:var(--muted);margin:6px 0 12px}.product-card .field{margin:9px 0}.product-card .field input{padding:10px}.product-total{font-size:11px;color:#5148bb;font-weight:900;margin:9px 0}.product-card .btn{width:100%}.hidden{display:none!important}.demo-tag{display:inline-block;background:#fff4d9;color:#946411;border-radius:20px;padding:5px 9px;font-size:9px;margin-bottom:10px}
+@media(max-width:850px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.app{padding:0 13px}.layout{display:block;margin-top:5px}.sidebar{display:none}.mobile-nav{display:flex;position:fixed;z-index:1000;bottom:0;left:0;right:0;min-height:65px;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around;align-items:center;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{flex:1;min-width:0;border:0;background:transparent;color:#818795;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:800;padding:3px 0}.mobile-nav button.active{color:var(--purple)}}
+@media(max-width:560px){header{height:66px}.brand{font-size:17px;gap:6px}.logo{width:38px;height:38px}.header-name{display:none}.hero{border-radius:18px;padding:20px 17px}.hero h1{font-size:23px}.hero p{font-size:11px}.btn{font-size:11px;padding:11px 13px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .btn{width:100%;padding:11px 7px}.section-head{margin:19px 0 11px}.section-head h2{font-size:14px}.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform{padding:11px 8px;gap:8px;border-radius:14px}.platform-icon{width:37px;height:37px;border-radius:11px}.platform strong{font-size:10px}.platform small{font-size:8px}.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:14px}.card{padding:14px}.support-grid{grid-template-columns:1fr}.contact-card{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;padding:11px}.contact-card strong{margin:0}.bank-card{padding:16px}.bank-number{font-size:clamp(16px,5vw,21px)}.category-grid{grid-template-columns:1fr}.product-top{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
-<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
-<symbol id="shop" viewBox="0 0 24 24"><path d="M3 9h18l-1.5-6h-15zM5 9v12h14V9M9 21v-7h6v7"/></symbol>
-<symbol id="wallet" viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M2 7h17a2 2 0 0 1 2 2v2h-6a3 3 0 0 0 0 6h6v2M16 14h.01"/></symbol>
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-<symbol id="orders" viewBox="0 0 24 24"><path d="M7 3h10l3 3v15H4V3zM8 10h8M8 14h8M8 18h5"/></symbol>
-<symbol id="support" viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 13v5h4v-7H3M21 13v5h-4v-7h4M17 21h-5"/></symbol>
-<symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></symbol>
-<symbol id="rules" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-<symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
-<symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
-<symbol id="telegram" viewBox="0 0 24 24"><path d="m22 3-7 18-4-8-8-4zM22 3 11 13"/></symbol>
-<symbol id="rubika" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></symbol>
-<symbol id="tiktok" viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c1 4 3 5 6 5"/></symbol>
-<symbol id="youtube" viewBox="0 0 24 24"><path d="M22 12s0-5-1.5-6.5S12 4 12 4s-7 0-8.5 1.5S2 12 2 12s0 5 1.5 6.5S12 20 12 20s7 0 8.5-1.5S22 12 22 12zM10 9l5 3-5 3z"/></symbol>
-<symbol id="aparat" viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8zM10 9l6 3-6 3z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol><symbol id="shop" viewBox="0 0 24 24"><path d="M3 9h18l-1.5-6h-15zM5 9v12h14V9M9 21v-7h6v7"/></symbol><symbol id="wallet" viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M2 7h17a2 2 0 0 1 2 2v2h-6a3 3 0 0 0 0 6h6v2M16 14h.01"/></symbol><symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="orders" viewBox="0 0 24 24"><path d="M7 3h10l3 3v15H4V3zM8 10h8M8 14h8M8 18h5"/></symbol><symbol id="support" viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 13v5h4v-7H3M21 13v5h-4v-7h4M17 21h-5"/></symbol><symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></symbol><symbol id="rules" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="telegram" viewBox="0 0 24 24"><path d="m22 3-7 18-4-8-8-4zM22 3 11 13"/></symbol><symbol id="rubika" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></symbol><symbol id="tiktok" viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c1 4 3 5 6 5"/></symbol><symbol id="youtube" viewBox="0 0 24 24"><path d="M22 12s0-5-1.5-6.5S12 4 12 4s-7 0-8.5 1.5S2 12 2 12s0 5 1.5 6.5S12 20 12 20s7 0 8.5-1.5S22 12 22 12zM10 9l5 3-5 3z"/></symbol><symbol id="aparat" viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8zM10 9l6 3-6 3z"/></symbol>
 </svg>
-
-<div class="auth-screen" id="authScreen">
- <div class="auth-box">
-  <div class="auth-brand">
-   <svg class="logo" viewBox="0 0 100 100" fill="none"><path d="M50 7 61 29 85 15 76 41 96 50 76 60 85 85 60 75 50 96 40 75 15 85 24 60 4 50 24 40 15 15 40 29Z" stroke="#6c63d9" stroke-width="4"/><circle cx="50" cy="50" r="15" stroke="#12a76b" stroke-width="5"/><path d="m43 51 5 5 10-13" stroke="#e54855" stroke-width="4" stroke-linecap="round"/></svg>
-   <span>رونیک فالوور</span>
-  </div>
-  <p class="muted" style="text-align:center">برای ورود به فروشگاه وارد حساب خود شوید.</p>
-  <div class="auth-tabs"><button id="loginTab" class="active" onclick="setMode('login')">ورود</button><button id="registerTab" onclick="setMode('register')">ثبت‌نام</button></div>
-  <div class="field hidden" id="nameField"><label>نام نمایشی</label><input id="nameInput" placeholder="نام شما"></div>
-  <div class="field"><label>شماره موبایل</label><input id="phoneInput" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div>
-  <div class="field"><label>رمز عبور</label><input id="passwordInput" type="password" placeholder="رمز عبور"></div>
-  <button class="btn btn-primary ring" style="width:100%" id="authSubmit" onclick="authenticate()">ورود به حساب</button>
-  <p class="muted" style="text-align:center;font-size:9px;margin-top:14px">نسخه آزمایشی رونیک فالوور</p>
- </div>
-</div>
-
+<div class="auth-screen" id="authScreen"><div class="auth-box">
+<div class="auth-brand"><span>✦ رونیک فالوور</span></div><p class="muted" style="text-align:center">برای ورود به فروشگاه وارد حساب خود شوید.</p>
+<div class="auth-tabs"><button id="loginTab" class="active" onclick="setMode('login')">ورود</button><button id="registerTab" onclick="setMode('register')">ثبت‌نام</button></div>
+<div class="field hidden" id="nameField"><label>نام نمایشی</label><input id="nameInput" placeholder="نام شما"></div><div class="field"><label>شماره موبایل</label><input id="phoneInput" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div><div class="field"><label>رمز عبور</label><input id="passwordInput" type="password" placeholder="رمز عبور"></div><button class="btn btn-primary" style="width:100%" id="authSubmit" onclick="authenticate()">ورود به حساب</button><p class="muted" style="text-align:center;font-size:9px">نسخه آزمایشی؛ اطلاعات فقط در همین مرورگر ذخیره می‌شود.</p>
+</div></div>
 <div class="app">
-<header>
- <div class="brand">
-  <svg class="logo" viewBox="0 0 100 100" fill="none"><path d="M50 7 61 29 85 15 76 41 96 50 76 60 85 85 60 75 50 96 40 75 15 85 24 60 4 50 24 40 15 15 40 29Z" stroke="#6c63d9" stroke-width="4"/><circle cx="50" cy="50" r="15" stroke="#12a76b" stroke-width="5"/><path d="m43 51 5 5 10-13" stroke="#e54855" stroke-width="4" stroke-linecap="round"/></svg>
-  <span class="brand-name">رونیک فالوور</span>
- </div>
- <div class="header-user" onclick="showPage('profile')"><div class="avatar" id="headerAvatar">ر</div><span class="header-name" id="headerName">حساب من</span></div>
-</header>
-
-<div class="layout">
-<aside class="sidebar">
- <button class="nav-btn active" data-page="home" onclick="showPage('home')"><svg><use href="#home"/></svg>صفحه اصلی</button>
- <button class="nav-btn" data-page="shop" onclick="showPage('shop')"><svg><use href="#shop"/></svg>فروشگاه</button>
- <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><svg><use href="#user"/></svg>پروفایل من</button>
- <button class="nav-btn" data-page="wallet" onclick="showPage('wallet')"><svg><use href="#wallet"/></svg>کیف پول</button>
- <button class="nav-btn" data-page="orders" onclick="showPage('orders')"><svg><use href="#orders"/></svg>سفارش‌ها</button>
- <button class="nav-btn" data-page="transactions" onclick="showPage('transactions')"><svg><use href="#history"/></svg>تراکنش‌ها</button>
- <button class="nav-btn" data-page="rules" onclick="showPage('rules')"><svg><use href="#rules"/></svg>قوانین</button>
- <button class="nav-btn" data-page="support" onclick="showPage('support')"><svg><use href="#support"/></svg>پشتیبانی</button>
-</aside>
-
-<main>
-<section class="page active" id="page-home">
- <div class="hero">
-  <div class="eyebrow">RONIK FOLLOWER</div>
-  <h1>به رونیک فالوور خوش آمدید</h1>
-  <p>خدمات شبکه‌های اجتماعی را در یک محیط حرفه‌ای و منظم دنبال کنید. حساب کاربری، کیف پول و درخواست‌های خود را از همین‌جا مدیریت کنید.</p>
-  <div class="actions">
-   <button class="btn btn-primary ring" onclick="showPage('shop')"><svg><use href="#shop"/></svg>ورود به فروشگاه</button>
-   <button class="btn btn-soft ring" onclick="showPage('support')"><svg><use href="#support"/></svg>ورود به پشتیبانی</button>
-  </div>
- </div>
- <div class="stats">
-  <div class="stat"><small>موجودی کیف پول</small><strong id="homeBalance">۰ تومان</strong></div>
-  <div class="stat"><small>سفارش‌های من</small><strong id="homeOrders">۰</strong></div>
-  <div class="stat"><small>وضعیت حساب</small><strong style="color:#119b65;font-size:15px">فعال</strong></div>
- </div>
- <div class="section-head"><h2>شبکه‌های اجتماعی</h2><small>انتخاب سرویس</small></div>
- <div class="platform-grid" id="homePlatforms"></div>
-</section>
-
-<section class="page" id="page-shop">
- <div class="section-head"><h2>فروشگاه</h2><small>شبکه‌های اجتماعی</small></div>
- <div class="platform-grid" id="shopPlatforms"></div>
- <div id="platformDetail" class="card" style="margin-top:15px;display:none"></div>
-</section>
-
-<section class="page" id="page-wallet">
- <div class="section-head"><h2>کیف پول</h2><small>موجودی و شارژ حساب</small></div>
- <div class="balance"><small>موجودی فعلی شما</small><strong id="walletBalance">۰ تومان</strong><button class="btn btn-green" onclick="document.getElementById('chargeForm').scrollIntoView({behavior:'smooth'})">شارژ کیف پول</button></div>
- <div class="card" id="chargeForm">
-  <h3>شارژ کارت‌به‌کارت</h3>
-  <p class="muted">مبلغ پایه را وارد کنید تا مبلغ اختصاصی پرداخت برای شما ساخته شود.</p>
-  <div class="field"><label>مبلغ پایه (تومان)</label><input id="chargeAmount" type="number" min="1000" step="10" placeholder="مثلاً 7000"></div>
-  <button class="btn btn-primary ring" onclick="createCharge()">محاسبه مبلغ پرداخت</button>
- </div>
- <div class="card hidden" id="paymentBox">
-  <h3>اطلاعات کارت مقصد</h3>
-  <div class="bank-card">
-   <div class="bank-head">
-    <div class="bank-brand">
-     <div class="bank-logo">
-      <svg viewBox="0 0 100 100" fill="none">
-       <path d="M12 24 50 5 88 24 50 43 12 24Z" fill="#08794d"/>
-       <path d="M12 36 50 55 88 36 88 51 50 70 12 51V36Z" fill="#159b62"/>
-       <path d="M12 63 50 82 88 63V77L50 96 12 77V63Z" fill="#08794d"/>
-      </svg>
-     </div>
-     <div class="bank-title"><strong>پست بانک ایران</strong><small>POST BANK OF IRAN</small></div>
-    </div>
-    <div class="bank-chip"></div>
-   </div>
-   <div class="bank-number">6277 6014 2099 9847</div>
-   <div class="bank-bottom">
-    <div><small>به نام</small><strong>حاج مراد امیدی</strong></div>
-    <div><small>کارت بانکی</small><strong>POST BANK</strong></div>
-   </div>
-  </div>
-  <div class="copy-row" style="margin-top:12px"><button class="btn btn-soft ring" onclick="copyText('6277601420999847')"><svg><use href="#copy"/></svg>کپی شماره کارت</button></div>
-  <div class="amount-box">
-   <small>مبلغ دقیق اختصاصی شما</small>
-   <strong id="assignedAmount">۰ تومان</strong>
-   <button class="btn btn-primary" onclick="copyText(window.currentChargeAmount+'')"><svg><use href="#copy"/></svg>کپی مبلغ دقیق</button>
-  </div>
-  <div class="notice">مبلغ را کپی کنید و دقیقاً همان عدد را کارت‌به‌کارت کنید. رقم یکان برای تشخیص پرداخت شما اختصاصی است؛ مبلغ را تغییر ندهید.</div>
-  <button class="btn btn-green ring" style="width:100%" onclick="markPaid()">پرداخت کردم</button>
-  <p class="muted">بعد از ثبت اعلام پرداخت، درخواست شما برای بررسی مدیر ثبت می‌شود. شارژ پس از تأیید مدیر انجام خواهد شد.</p>
- </div>
- <div class="card"><h3>درخواست‌های شارژ من</h3><div id="chargeHistory"><div class="empty">درخواستی ثبت نشده است.</div></div></div>
-</section>
-
-<section class="page" id="page-profile">
- <div class="section-head"><h2>پروفایل من</h2></div>
- <div class="card">
-  <div class="profile-top"><div class="profile-photo" id="profileAvatar">ر</div><div><strong id="profileDisplayName">کاربر رونیک</strong><div class="muted" id="profilePhone"></div></div></div>
-  <div class="field"><label>تصویر پروفایل</label><input type="file" id="avatarFile" accept="image/*" onchange="changeAvatar(event)"></div>
-  <div class="field"><label>نام نمایشی</label><input id="displayNameInput" placeholder="نام شما"></div>
-  <button class="btn btn-primary ring" onclick="saveProfile()">ذخیره پروفایل</button>
- </div>
- <div class="card"><h3>اطلاعات حساب</h3>
-  <div class="item"><span>شماره موبایل</span><strong id="accountPhone">—</strong></div>
-  <div class="item"><span>موجودی کیف پول</span><strong id="accountBalance">۰ تومان</strong></div>
-  <div class="item"><span>تعداد سفارش‌ها</span><strong id="accountOrders">۰</strong></div>
-  <button class="btn btn-red" style="margin-top:14px" onclick="logout()">خروج از حساب</button>
- </div>
-</section>
-
-<section class="page" id="page-orders">
- <div class="section-head"><h2>سفارش‌های من</h2></div>
- <div class="card" id="ordersList"><div class="empty">سفارشی ثبت نشده است.</div></div>
-</section>
-
-<section class="page" id="page-transactions">
- <div class="section-head"><h2>تراکنش‌های من</h2></div>
- <div class="card" id="transactionsList"><div class="empty">تراکنشی ثبت نشده است.</div></div>
-</section>
-
-<section class="page" id="page-rules">
- <div class="section-head"><h2>قوانین</h2></div>
- <div class="card">
-  <div class="item"><strong>پرداخت</strong><span class="muted">مبلغ دقیق اختصاصی را واریز کنید.</span></div>
-  <div class="item"><strong>تأیید پرداخت</strong><span class="muted">شارژ پس از بررسی مدیر انجام می‌شود.</span></div>
-  <div class="item"><strong>اطلاعات سفارش</strong><span class="muted">اطلاعات سفارش را با دقت وارد کنید.</span></div>
-  <div class="item"><strong>پشتیبانی</strong><span class="muted">برای پیگیری با پشتیبانی تماس بگیرید.</span></div>
- </div>
-</section>
-
-<section class="page" id="page-support">
- <div class="section-head"><h2>پشتیبانی</h2><small>تماس مستقیم</small></div>
- <div class="card">
-  <h3>شماره‌های تماس</h3>
-  <div class="support-grid">
-   <div class="contact-card"><div class="contact-icon"><svg><use href="#phone"/></svg></div><small class="muted">شماره اول</small><strong>09332540425</strong><a class="btn btn-green ring" href="tel:09332540425">تماس</a></div>
-   <div class="contact-card"><div class="contact-icon"><svg><use href="#phone"/></svg></div><small class="muted">شماره دوم</small><strong>09051139357</strong><a class="btn btn-green ring" href="tel:09051139357">تماس</a></div>
-   <div class="contact-card"><div class="contact-icon"><svg><use href="#phone"/></svg></div><small class="muted">شماره سوم</small><strong>09165564936</strong><a class="btn btn-green ring" href="tel:09165564936">تماس</a></div>
-  </div>
- </div>
- <div class="card">
-  <h3>پیام به پشتیبانی</h3>
-  <div class="field"><label>موضوع</label><input id="messageSubject" placeholder="موضوع پیام"></div>
-  <div class="field"><label>متن پیام</label><textarea id="messageText" placeholder="متن پیام شما"></textarea></div>
-  <button class="btn btn-primary ring" onclick="sendMessage()">ثبت پیام</button>
- </div>
-</section>
-</main>
-</div>
-
-<nav class="mobile-nav">
- <button class="active" data-page="home" onclick="showPage('home')"><svg><use href="#home"/></svg>خانه</button>
- <button data-page="shop" onclick="showPage('shop')"><svg><use href="#shop"/></svg>فروشگاه</button>
- <button data-page="wallet" onclick="showPage('wallet')"><svg><use href="#wallet"/></svg>کیف پول</button>
- <button data-page="orders" onclick="showPage('orders')"><svg><use href="#orders"/></svg>سفارش‌ها</button>
- <button data-page="support" onclick="showPage('support')"><svg><use href="#support"/></svg>پشتیبانی</button>
- <button data-page="profile" onclick="showPage('profile')"><svg><use href="#user"/></svg>حساب</button>
-</nav>
-<footer>رونیک فالوور</footer>
-</div>
-<div class="toast" id="toast"></div>
-
+<header><div class="brand"><svg class="logo" viewBox="0 0 100 100" fill="none"><path d="M50 7 61 29 85 15 76 41 96 50 76 60 85 85 60 75 50 96 40 75 15 85 24 60 4 50 24 40 15 15 40 29Z" stroke="#6c63d9" stroke-width="4"/><circle cx="50" cy="50" r="15" stroke="#12a76b" stroke-width="5"/><path d="m43 51 5 5 10-13" stroke="#e54855" stroke-width="4"/></svg><span class="brand-name">رونیک فالوور</span></div><div class="header-user" onclick="showPage('profile')"><div class="avatar" id="headerAvatar">ر</div><span class="header-name" id="headerName">حساب من</span></div></header>
+<div class="layout"><aside class="sidebar">
+<button class="nav-btn active" data-page="home" onclick="showPage('home')"><svg><use href="#home"/></svg>صفحه اصلی</button><button class="nav-btn" data-page="shop" onclick="showPage('shop')"><svg><use href="#shop"/></svg>فروشگاه</button><button class="nav-btn" data-page="profile" onclick="showPage('profile')"><svg><use href="#user"/></svg>پروفایل من</button><button class="nav-btn" data-page="wallet" onclick="showPage('wallet')"><svg><use href="#wallet"/></svg>کیف پول</button><button class="nav-btn" data-page="orders" onclick="showPage('orders')"><svg><use href="#orders"/></svg>سفارش‌ها</button><button class="nav-btn" data-page="transactions" onclick="showPage('transactions')"><svg><use href="#history"/></svg>تراکنش‌ها</button><button class="nav-btn" data-page="rules" onclick="showPage('rules')"><svg><use href="#rules"/></svg>قوانین</button><button class="nav-btn" data-page="support" onclick="showPage('support')"><svg><use href="#support"/></svg>پشتیبانی</button>
+</aside><main>
+<section class="page active" id="page-home"><div class="hero"><div class="eyebrow">RONIK FOLLOWER</div><h1>به رونیک فالوور خوش آمدید</h1><p>خدمات شبکه‌های اجتماعی را در یک محیط حرفه‌ای و منظم دنبال کنید. حساب کاربری، کیف پول و درخواست‌های خود را از همین‌جا مدیریت کنید.</p><div class="actions"><button class="btn btn-primary" onclick="showPage('shop')"><svg><use href="#shop"/></svg>ورود به فروشگاه</button><button class="btn btn-soft" onclick="showPage('support')"><svg><use href="#support"/></svg>ورود به پشتیبانی</button></div></div>
+<div class="stats"><div class="stat"><small>موجودی کیف پول</small><strong id="homeBalance">۰ تومان</strong></div><div class="stat"><small>سفارش‌های من</small><strong id="homeOrders">۰</strong></div><div class="stat"><small>وضعیت حساب</small><strong style="color:#119b65;font-size:15px">فعال</strong></div></div><div class="section-head"><h2>شبکه‌های اجتماعی</h2><small>انتخاب سرویس</small></div><div class="platform-grid" id="homePlatforms"></div></section>
+<section class="page" id="page-shop"><div class="section-head"><h2>فروشگاه</h2><small>تعرفه خدمات</small></div><div id="shopView"></div></section>
+<section class="page" id="page-wallet"><div class="section-head"><h2>کیف پول</h2><small>موجودی و شارژ حساب</small></div><div class="balance"><small>موجودی فعلی شما</small><strong id="walletBalance">۰ تومان</strong><button class="btn btn-green" onclick="document.getElementById('chargeForm').scrollIntoView({behavior:'smooth'})">شارژ کیف پول</button></div><div class="card" id="chargeForm"><h3>شارژ کارت‌به‌کارت</h3><p class="muted">مبلغ پایه را وارد کنید تا مبلغ اختصاصی پرداخت برای شما ساخته شود.</p><div class="field"><label>مبلغ پایه (تومان)</label><input id="chargeAmount" type="number" min="1000" step="10" placeholder="مثلاً 7000"></div><button class="btn btn-primary" onclick="createCharge()">محاسبه مبلغ پرداخت</button></div>
+<div class="card hidden" id="paymentBox"><h3>اطلاعات کارت مقصد</h3><div class="bank-card"><div class="bank-head"><div class="bank-brand"><div class="bank-logo">✦</div><div class="bank-title"><strong>پست بانک ایران</strong><small>POST BANK OF IRAN</small></div></div><span>▰</span></div><div class="bank-number">6277 6014 2099 9847</div><div class="bank-bottom"><div><small>به نام</small><strong>حاج مراد امیدی</strong></div><div><small>کارت بانکی</small><strong>POST BANK</strong></div></div></div><button class="btn btn-soft" style="margin-top:12px" onclick="copyText('6277601420999847')"><svg><use href="#copy"/></svg>کپی شماره کارت</button><div class="amount-box"><small>مبلغ دقیق اختصاصی شما</small><strong id="assignedAmount">۰ تومان</strong><button class="btn btn-primary" onclick="copyText(window.currentChargeAmount+'')"><svg><use href="#copy"/></svg>کپی مبلغ دقیق</button></div><div class="notice">مبلغ را دقیقاً همان‌طور که نمایش داده شده واریز کنید. رقم یکان برای تشخیص پرداخت شما اختصاصی است.</div><button class="btn btn-green" style="width:100%" onclick="markPaid()">پرداخت کردم</button><p class="muted">شارژ پس از بررسی و تأیید مدیر انجام می‌شود.</p></div><div class="card"><h3>درخواست‌های شارژ من</h3><div id="chargeHistory"><div class="empty">درخواستی ثبت نشده است.</div></div></div></section>
+<section class="page" id="page-profile"><div class="section-head"><h2>پروفایل من</h2></div><div class="card"><div class="profile-top"><div class="profile-photo" id="profileAvatar">ر</div><div><strong id="profileDisplayName">کاربر رونیک</strong><div class="muted" id="profilePhone"></div></div></div><div class="field"><label>تصویر پروفایل</label><input type="file" id="avatarFile" accept="image/*" onchange="changeAvatar(event)"></div><div class="field"><label>نام نمایشی</label><input id="displayNameInput" placeholder="نام شما"></div><button class="btn btn-primary" onclick="saveProfile()">ذخیره پروفایل</button></div><div class="card"><h3>اطلاعات حساب</h3><div class="item"><span>شماره موبایل</span><strong id="accountPhone">—</strong></div><div class="item"><span>موجودی کیف پول</span><strong id="accountBalance">۰ تومان</strong></div><div class="item"><span>تعداد سفارش‌ها</span><strong id="accountOrders">۰</strong></div><button class="btn btn-red" style="margin-top:14px" onclick="logout()">خروج از حساب</button></div></section>
+<section class="page" id="page-orders"><div class="section-head"><h2>سفارش‌های من</h2></div><div class="card" id="ordersList"><div class="empty">سفارشی ثبت نشده است.</div></div></section>
+<section class="page" id="page-transactions"><div class="section-head"><h2>تراکنش‌های من</h2></div><div class="card" id="transactionsList"><div class="empty">تراکنشی ثبت نشده است.</div></div></section>
+<section class="page" id="page-rules"><div class="section-head"><h2>قوانین</h2></div><div class="card"><div class="item"><strong>قیمت‌ها</strong><span class="muted">تمام تعرفه‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند.</span></div><div class="item"><strong>پرداخت</strong><span class="muted">مبلغ دقیق اختصاصی را واریز کنید.</span></div><div class="item"><strong>تأیید پرداخت</strong><span class="muted">شارژ پس از بررسی مدیر انجام می‌شود.</span></div><div class="item"><strong>اطلاعات سفارش</strong><span class="muted">لینک یا آیدی هدف را با دقت وارد کنید.</span></div></div></section>
+<section class="page" id="page-support"><div class="section-head"><h2>پشتیبانی</h2><small>تماس مستقیم</small></div><div class="card"><h3>شماره‌های تماس</h3><div class="support-grid"><div class="contact-card"><span>شماره اول</span><strong>09332540425</strong><a class="btn btn-green" href="tel:09332540425">تماس</a></div><div class="contact-card"><span>شماره دوم</span><strong>09051139357</strong><a class="btn btn-green" href="tel:09051139357">تماس</a></div><div class="contact-card"><span>شماره سوم</span><strong>09165564936</strong><a class="btn btn-green" href="tel:09165564936">تماس</a></div></div></div><div class="card"><h3>پیام به پشتیبانی</h3><div class="field"><label>موضوع</label><input id="messageSubject" placeholder="موضوع پیام"></div><div class="field"><label>متن پیام</label><textarea id="messageText" placeholder="متن پیام شما"></textarea></div><button class="btn btn-primary" onclick="sendMessage()">ثبت پیام</button></div></section>
+</main></div>
+<nav class="mobile-nav"><button class="active" data-page="home" onclick="showPage('home')"><svg><use href="#home"/></svg>خانه</button><button data-page="shop" onclick="showPage('shop')"><svg><use href="#shop"/></svg>فروشگاه</button><button data-page="wallet" onclick="showPage('wallet')"><svg><use href="#wallet"/></svg>کیف پول</button><button data-page="orders" onclick="showPage('orders')"><svg><use href="#orders"/></svg>سفارش‌ها</button><button data-page="support" onclick="showPage('support')"><svg><use href="#support"/></svg>پشتیبانی</button><button data-page="profile" onclick="showPage('profile')"><svg><use href="#user"/></svg>حساب</button></nav><footer>رونیک فالوور</footer></div><div class="toast" id="toast"></div>
 <script>
 const KEY='ronik_frontend_v2';
 const platforms=[
@@ -404,129 +49,75 @@ const platforms=[
 {id:'rubika',name:'روبیکا',sub:'Rubika',icon:'rubika',color:'#7959d1',bg:'#f2efff'},
 {id:'tiktok',name:'تیک‌تاک',sub:'TikTok',icon:'tiktok',color:'#242832',bg:'#f0f1f4'},
 {id:'youtube',name:'یوتیوب',sub:'YouTube',icon:'youtube',color:'#e54747',bg:'#fff0f0'},
-{id:'aparat',name:'آپارات',sub:'Aparat',icon:'aparat',color:'#e85b43',bg:'#fff2ed'}
-];
+{id:'aparat',name:'آپارات',sub:'Aparat',icon:'aparat',color:'#e85b43',bg:'#fff2ed'}];
+const catalog={
+telegram:[
+{name:'ویو تلگرام',items:[['ویو تک پست [اقتصادی]',580],['ویو تک پست [اقتصادی ۲]',660],['ویو تک پست [خارجی]',1200],['ویو تک پست [ایرانی]',1360],['شیر پست [+بازدید]',4400],['ویو 5 پست [ایرانی]',6600],['ویو 5 پست [خارجی]',6600],['ویو 10 پست [ایرانی]',13200],['ویو 10 پست [خارجی]',13200],['ویو 15 پست [ایرانی]',19800],['ویو 15 پست [خارجی]',19800],['ویو 20 پست [ایرانی]',26400],['ویو 20 پست [خارجی]',26400],['ویو 30 پست [ایرانی]',39400],['ویو 30 پست [خارجی]',39600],['ویو 50 پست [ایرانی]',65800],['ویو 50 پست [خارجی]',65800],['ویو 100 پست [ایرانی]',131400],['ویو 100 پست [خارجی]',131600],['ویو 200 پست [ایرانی]',262600]]},
+{name:'ممبر کانال تلگرام',items:[['فیک ریزشی [اقتصادی]',13200],['فیک 3+ روز [بدون ریزش]',22000],['فیک ایرانی 3+ روز [بدون ریزش]',22000],['فیک 7+ روز [بدون ریزش]',36000],['فیک ایرانی 7+ روز [بدون ریزش]',36000],['فیک ایرانی 14+ روز [بدون ریزش]',48000],['فیک 14+ روز [بدون ریزش]',51000],['فیک 20+ روز [بدون ریزش]',66000],['فیک ایرانی 20+ روز [بدون ریزش]',66000],['فیک 1+ ماه [بدون ریزش]',72000],['فیک ایرانی 1+ ماه [بدون ریزش]',72000],['فیک ایرانی 2+ ماه [بدون ریزش]',76000],['فیک 3+ ماه [بدون ریزش]',106000],['فیک 3+ ماه [بدون ریزش] مدل ۲',108000],['فیک 3+ ماه [بدون ریزش] مدل ۳',110000],['فیک 6+ ماه [بدون ریزش]',300000],['اپلودر اخلاقی [زیر 100K]',876000],['اپلودر اخلاقی [بالا 100K]',1100000]]},
+{name:'ممبر گروه تلگرام',items:[['ممبر گروه تلگرام [معمولی]',22000],['ممبر گروه تلگرام [ایرانی]',38000],['ممبر گروه تلگرام [خارجی]',42000],['ممبر گروه تلگرام [ریزش اقتصادی]',16000],['ممبر گروه تلگرام [بدون ریزش]',88000],['ممبر گروه تلگرام 3+ روز [بدون ریزش]',55000],['ممبر گروه تلگرام 7+ روز [بدون ریزش]',92000],['ممبر گروه تلگرام 14+ روز [بدون ریزش]',128000],['ممبر گروه تلگرام 20+ روز [بدون ریزش]',152000],['ممبر گروه تلگرام 30+ روز [بدون ریزش]',175000],['ممبر گروه تلگرام 1+ ماه [بدون ریزش]',175000],['ممبر گروه تلگرام 2+ ماه [بدون ریزش]',210000],['ممبر گروه تلگرام 3+ ماه [بدون ریزش]',265000],['ادلیست [معمولی]',350000]]},
+{name:'استارت ربات تلگرام',items:[['استارت خالی ربات [بدون پشتیبانی]',42000],['استارت ربات خالی ایرانی [بدون پشتیبانی]',58000],['استارت خالی ربات [بدون پشتیبانی] مدل ۲',70000],['استارت خالی ربات [بدون پشتیبانی] مدل ۳',70000],['استارت ربات با فعالیت [بدون جوین]',800000],['استارت ربات با فعالیت [1 جوین]',1800000],['استارت ربات با فعالیت [2 جوین]',2400000],['استارت ربات با فعالیت [3 جوین]',3000000],['استارت ربات با فعالیت [4 جوین]',3600000],['استارت ربات با فعالیت [5 جوین]',4000000],['استارت ربات با فعالیت [6 جوین]',4400000],['استارت ربات با فعالیت [7 جوین]',4800000],['استارت ربات با فعالیت [8 جوین]',5200000],['استارت ربات با فعالیت [9 جوین]',5600000],['استارت ربات با فعالیت [10 جوین]',6000000]]},
+{name:'بوست تلگرام',items:[['بوست [1+ روز] مدل 2',3500000],['بوست [1+ روز] مدل 1',4900000],['بوست [7+ روز] مدل 2',9780000],['بوست [7+ روز] مدل 1',11880000],['بوست [15+ روز] مدل 2',23760000],['بوست [14+ روز] مدل 1',24440000],['بوست [30 روز] مدل 2',54600000]]},
+{name:'نظرسنجی تلگرام',items:[['رأی نظرسنجی [+بازدید]',48600]]}],
+instagram:[
+{name:'فالوور اینستاگرام',items:[['فالوور بی‌ریزش [بدون گارانتی]',1500000],['فالوور بی‌ریزش [گارانتی 1 ماه]',1620000],['فالوور بی‌ریزش [گارانتی 1 سال]',1760000]]},
+{name:'لایک اینستاگرام',items:[['لایک بدون ریزش [گارانتی 1 ماه]',82200]]},
+{name:'ویو اینستاگرام',items:[['ویو پست [اولترا سرعتی]',610],['ویو استوری [اولترا سرعتی]',54000]]},
+{name:'ری‌پست اینستاگرام',items:[['ری‌پست',206000],['شیر پست [ایرانی]',70000]]},
+{name:'سیو پست اینستاگرام',items:[['سیو اینستاگرام',69000]]},
+{name:'شیر پست اینستاگرام',items:[['شیر پست',300]]}]
+};
+let data=load(),authMode='login',shopState={platform:null,category:null};window.currentChargeAmount=0;
 function fresh(){return{users:{},session:null,orders:[],transactions:[],messages:[]}}
 function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return fresh()}}
-let data=load(),authMode='login';
-window.currentChargeAmount=0;
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 function current(){return data.session?data.users[data.session]:null}
-function money(n){return Number(n||0).toLocaleString('fa-IR')+' تومان'}
-function toast(s){let e=document.getElementById('toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)}
+function money(n){return Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:2})+' تومان'}
+function toast(s){let e=document.getElementById('toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
 function icon(n){return '<svg><use href="#'+n+'"/></svg>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function platformCard(p){return `<div class="platform" onclick="openPlatform('${p.id}')"><div class="platform-icon" style="color:${p.color};background:${p.bg}">${icon(p.icon)}</div><div class="platform-info"><strong>${p.name}</strong><small>${p.sub}</small></div><span class="platform-arrow">${icon('arrow')}</span></div>`}
-function renderPlatforms(){
- document.getElementById('homePlatforms').innerHTML=platforms.map(platformCard).join('');
- document.getElementById('shopPlatforms').innerHTML=platforms.map(platformCard).join('');
+function renderPlatforms(){document.getElementById('homePlatforms').innerHTML=platforms.map(platformCard).join('')}
+function showPage(name){if(!current()){openAuth();return}document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+name)?.classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='shop'){shopState={platform:null,category:null};renderShop()}render();window.scrollTo({top:0,behavior:'smooth'})}
+function openPlatform(id){showPage('shop');shopState={platform:id,category:null};renderShop()}
+function renderShop(){
+ const root=document.getElementById('shopView');
+ if(!shopState.platform){root.innerHTML='<div class="platform-grid">'+platforms.map(p=>`<div class="platform" onclick="choosePlatform('${p.id}')"><div class="platform-icon" style="color:${p.color};background:${p.bg}">${icon(p.icon)}</div><div class="platform-info"><strong>${p.name}</strong><small>مشاهده خدمات</small></div><span class="platform-arrow">${icon('arrow')}</span></div>`).join('')+'</div>';return}
+ const p=platforms.find(x=>x.id===shopState.platform),groups=catalog[p.id];
+ if(!groups){root.innerHTML=`<button class="shop-back" onclick="backShop()">‹ بازگشت به شبکه‌ها</button><div class="card empty">فعلاً محصولی برای ${esc(p.name)} ثبت نشده است.</div>`;return}
+ if(!shopState.category){root.innerHTML=`<button class="shop-back" onclick="backShop()">‹ بازگشت به شبکه‌ها</button><div class="shop-crumb">${p.name} / دسته‌بندی خدمات</div><div class="category-grid">${groups.map((g,i)=>`<div class="category-card" onclick="chooseCategory(${i})"><div class="platform-icon" style="background:${p.bg};color:${p.color}">${icon(p.icon)}</div><div><b>${esc(g.name)}</b><small>${g.items.length.toLocaleString('fa-IR')} سرویس قابل انتخاب</small></div></div>`).join('')}</div>`;return}
+ const g=groups[shopState.category];
+ root.innerHTML=`<button class="shop-back" onclick="backCategory()">‹ بازگشت به دسته‌بندی‌ها</button><div class="shop-crumb">${p.name} / ${esc(g.name)}</div><div class="notice">قیمت‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند. تعداد و لینک یا آیدی هدف را وارد کنید.</div>${g.items.map((it,i)=>{let id=`q-${shopState.platform}-${shopState.category}-${i}`;return `<div class="product-card"><div class="product-top"><div class="product-name">${esc(it[0])}</div><div class="product-price">${money(it[1])}</div></div><div class="product-meta">قیمت به‌ازای هر ۱۰۰۰ عدد</div><div class="field"><label for="${id}">تعداد</label><input id="${id}" type="number" min="1" step="1" value="1000" oninput="updateTotal('${id}',${it[1]},'total-${id}')"></div><div class="field"><label for="target-${id}">لینک یا آیدی هدف</label><input id="target-${id}" type="text" placeholder="لینک کانال، لینک پست، نام کاربری یا آیدی"></div><div class="product-total" id="total-${id}">مبلغ نهایی: ${money(it[1])}</div><button class="btn btn-primary" onclick="placeOrder('${shopState.platform}',${shopState.category},${i},'${id}')">ثبت سفارش</button></div>`}).join('')}`;
 }
-function showPage(name){
- if(!current()){openAuth();return}
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
- document.getElementById('page-'+name)?.classList.add('active');
- document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));
- render();window.scrollTo({top:0,behavior:'smooth'});
+function choosePlatform(id){shopState={platform:id,category:null};renderShop()}
+function chooseCategory(i){shopState.category=i;renderShop();window.scrollTo({top:0,behavior:'smooth'})}
+function backShop(){shopState={platform:null,category:null};renderShop()}
+function backCategory(){shopState.category=null;renderShop()}
+function updateTotal(inputId,price,outId){let q=Number(document.getElementById(inputId).value);let total=price*q/1000;document.getElementById(outId).textContent='مبلغ نهایی: '+(q>0&&Number.isFinite(total)?money(total):'—')}
+function placeOrder(pid,ci,ii,id){
+ const u=current(),group=catalog[pid][ci],it=group.items[ii],q=Number(document.getElementById(id).value),target=document.getElementById('target-'+id).value.trim(),total=it[1]*q/1000;
+ if(!Number.isSafeInteger(q)||q<1){toast('تعداد معتبر وارد کنید.');return}
+ if(!target){toast('لینک یا آیدی هدف را وارد کنید.');return}
+ if(!Number.isFinite(total)||total<=0){toast('مبلغ سفارش معتبر نیست.');return}
+ if(u.balance<total){toast('موجودی کیف پول کافی نیست؛ ابتدا کیف پول را شارژ کنید.');return}
+ if(!confirm(`سفارش ${it[0]} با تعداد ${q.toLocaleString('fa-IR')} و مبلغ ${money(total)} ثبت شود؟`))return;
+ u.balance-=total;const order={id:Date.now(),phone:u.phone,platform:pid,category:group.name,productId:`${pid}-${ci}-${ii}`,service:it[0],quantity:q,target,total,status:'در انتظار انجام',date:new Date().toLocaleString('fa-IR')};
+ data.orders.unshift(order);data.transactions.unshift({id:Date.now()+1,phone:u.phone,amount:total,status:'پرداخت سفارش',type:'پرداخت سفارش',date:order.date});save();render();toast('سفارش در نسخه آزمایشی ثبت شد.');showPage('orders')
 }
-function openPlatform(id){
- let p=platforms.find(x=>x.id===id);
- let box=document.getElementById('platformDetail');
- box.style.display='block';
- box.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div class="platform-icon" style="background:${p.bg};color:${p.color}">${icon(p.icon)}</div><strong>${p.name}</strong></div>`;
- box.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function setMode(mode){
- authMode=mode;
- document.getElementById('loginTab').classList.toggle('active',mode==='login');
- document.getElementById('registerTab').classList.toggle('active',mode==='register');
- document.getElementById('nameField').classList.toggle('hidden',mode!=='register');
- document.getElementById('authSubmit').textContent=mode==='login'?'ورود به حساب':'ساخت حساب کاربری';
-}
+function setMode(mode){authMode=mode;document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');document.getElementById('nameField').classList.toggle('hidden',mode!=='register');document.getElementById('authSubmit').textContent=mode==='login'?'ورود به حساب':'ساخت حساب کاربری'}
 function openAuth(){document.getElementById('authScreen').classList.add('show')}
 function closeAuth(){document.getElementById('authScreen').classList.remove('show')}
-function authenticate(){
- let phone=document.getElementById('phoneInput').value.trim(),pass=document.getElementById('passwordInput').value,name=document.getElementById('nameInput').value.trim();
- if(!/^09\d{9}$/.test(phone)){toast('شماره موبایل معتبر وارد کنید.');return}
- if(pass.length<4){toast('رمز عبور حداقل ۴ کاراکتر باشد.');return}
- if(authMode==='register'){
-  if(data.users[phone]){toast('این شماره قبلاً ثبت شده است.');return}
-  data.users[phone]={phone,password:pass,name:name||'کاربر رونیک',avatar:'',balance:0};
- }else if(!data.users[phone]||data.users[phone].password!==pass){toast('شماره یا رمز عبور اشتباه است.');return}
- data.session=phone;save();closeAuth();showPage('home');toast('ورود موفقیت‌آمیز بود.');
-}
+function authenticate(){let phone=document.getElementById('phoneInput').value.trim(),pass=document.getElementById('passwordInput').value,name=document.getElementById('nameInput').value.trim();if(!/^09\d{9}$/.test(phone)){toast('شماره موبایل معتبر وارد کنید.');return}if(pass.length<4){toast('رمز عبور حداقل ۴ کاراکتر باشد.');return}if(authMode==='register'){if(data.users[phone]){toast('این شماره قبلاً ثبت شده است.');return}data.users[phone]={phone,password:pass,name:name||'کاربر رونیک',avatar:'',balance:0}}else if(!data.users[phone]||data.users[phone].password!==pass){toast('شماره یا رمز عبور اشتباه است.');return}data.session=phone;save();closeAuth();showPage('home');toast('ورود موفقیت‌آمیز بود.')}
 function logout(){data.session=null;save();openAuth();toast('از حساب خارج شدید.')}
-function setAvatar(id,u){let e=document.getElementById(id);e.innerHTML=u.avatar?'<img src="'+u.avatar+'" alt="پروفایل">':(u.name||'ر').trim().charAt(0)||'ر'}
-function render(){
- let u=current();if(!u)return;
- document.getElementById('headerName').textContent=u.name;
- document.getElementById('profileDisplayName').textContent=u.name;
- document.getElementById('displayNameInput').value=u.name||'';
- document.getElementById('profilePhone').textContent=u.phone;
- document.getElementById('accountPhone').textContent=u.phone;
- document.getElementById('accountBalance').textContent=money(u.balance);
- document.getElementById('walletBalance').textContent=money(u.balance);
- document.getElementById('homeBalance').textContent=money(u.balance);
- let orders=data.orders.filter(x=>x.phone===u.phone);
- document.getElementById('homeOrders').textContent=orders.length.toLocaleString('fa-IR');
- document.getElementById('accountOrders').textContent=orders.length.toLocaleString('fa-IR');
- setAvatar('headerAvatar',u);setAvatar('profileAvatar',u);
- renderHistory();
-}
-function saveProfile(){
- let u=current(),n=document.getElementById('displayNameInput').value.trim();
- if(!n){toast('نام را وارد کنید.');return}
- u.name=n;save();render();toast('پروفایل ذخیره شد.');
-}
-function changeAvatar(e){
- let f=e.target.files[0];if(!f)return;
- if(f.size>1500000||!f.type.startsWith('image/')){toast('تصویر باید معتبر و کمتر از ۱.۵ مگابایت باشد.');return}
- let r=new FileReader();r.onload=()=>{
-  let im=new Image();im.onload=()=>{
-   let c=document.createElement('canvas'),s=Math.min(1,300/Math.max(im.width,im.height));
-   c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-   current().avatar=c.toDataURL('image/jpeg',.78);save();render();toast('عکس پروفایل ذخیره شد.');
-  };im.src=r.result;
- };r.readAsDataURL(f);
-}
-function copyText(t){
- if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast('کپی شد.'));
- else{let x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();toast('کپی شد.')}
-}
-function createCharge(){
- let n=Number(document.getElementById('chargeAmount').value);
- if(!Number.isFinite(n)||n<1000||n%10!==0){toast('مبلغ را به‌صورت مضرب ۱۰ و حداقل ۱۰۰۰ وارد کنید.');return}
- let used=data.transactions.filter(t=>t.status==='در انتظار پرداخت'||t.status==='در انتظار بررسی').map(t=>t.amount);
- let digits=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);
- let digit=digits.find(x=>!used.includes(n+x));
- if(!digit){toast('برای این مبلغ رقم اختصاصی آزاد نیست؛ مبلغ دیگری وارد کنید.');return}
- let amount=n+digit;
- data.transactions.unshift({id:Date.now(),phone:current().phone,amount,base:n,status:'در انتظار پرداخت',type:'شارژ کیف پول',date:new Date().toLocaleString('fa-IR')});
- save();window.currentChargeAmount=amount;
- document.getElementById('assignedAmount').textContent=money(amount);
- document.getElementById('paymentBox').classList.remove('hidden');
- document.getElementById('paymentBox').scrollIntoView({behavior:'smooth'});renderHistory();
-}
-function markPaid(){
- let tx=data.transactions.find(t=>t.phone===current().phone&&t.amount===window.currentChargeAmount&&t.status==='در انتظار پرداخت');
- if(!tx){toast('درخواست فعالی پیدا نشد.');return}
- tx.status='در انتظار بررسی';tx.date=new Date().toLocaleString('fa-IR');save();renderHistory();toast('اعلام پرداخت ثبت شد.');
-}
-function renderHistory(){
- let u=current();if(!u)return;
- let tx=data.transactions.filter(t=>t.phone===u.phone);
- let html=tx.length?tx.map(t=>`<div class="item"><div><strong>${money(t.amount)}</strong><div class="muted">${t.date||''}</div></div><span class="status">${t.status}</span></div>`).join(''):'<div class="empty">درخواستی ثبت نشده است.</div>';
- document.getElementById('chargeHistory').innerHTML=html;
- document.getElementById('transactionsList').innerHTML=tx.length?tx.map(t=>`<div class="item"><div><strong>${t.type}</strong><div class="muted">${t.date||''}</div></div><div><strong>${money(t.amount)}</strong><div class="status">${t.status}</div></div></div>`).join(''):'<div class="empty">تراکنشی ثبت نشده است.</div>';
- let orders=data.orders.filter(x=>x.phone===u.phone);
- document.getElementById('ordersList').innerHTML=orders.length?orders.map(o=>`<div class="item"><strong>${o.service}</strong><span class="status">${o.status}</span></div>`).join(''):'<div class="empty">سفارشی ثبت نشده است.</div>';
-}
-function sendMessage(){
- let s=document.getElementById('messageSubject').value.trim(),m=document.getElementById('messageText').value.trim();
- if(!s||!m){toast('موضوع و متن پیام را وارد کنید.');return}
- data.messages.unshift({phone:current().phone,subject:s,message:m,date:new Date().toLocaleString('fa-IR')});
- save();document.getElementById('messageSubject').value='';document.getElementById('messageText').value='';toast('پیام در مرورگر ثبت شد.');
-}
-renderPlatforms();
-if(current()){closeAuth();render()}else{openAuth()}
+function setAvatar(id,u){let e=document.getElementById(id);e.innerHTML=u.avatar?'<img src="'+u.avatar+'" alt="پروفایل">':esc((u.name||'ر').trim().charAt(0)||'ر')}
+function render(){let u=current();if(!u)return;document.getElementById('headerName').textContent=u.name;document.getElementById('profileDisplayName').textContent=u.name;document.getElementById('displayNameInput').value=u.name||'';document.getElementById('profilePhone').textContent=u.phone;document.getElementById('accountPhone').textContent=u.phone;document.getElementById('accountBalance').textContent=money(u.balance);document.getElementById('walletBalance').textContent=money(u.balance);document.getElementById('homeBalance').textContent=money(u.balance);let orders=data.orders.filter(x=>x.phone===u.phone);document.getElementById('homeOrders').textContent=orders.length.toLocaleString('fa-IR');document.getElementById('accountOrders').textContent=orders.length.toLocaleString('fa-IR');setAvatar('headerAvatar',u);setAvatar('profileAvatar',u);renderHistory()}
+function saveProfile(){let u=current(),n=document.getElementById('displayNameInput').value.trim();if(!n){toast('نام را وارد کنید.');return}u.name=n;save();render();toast('پروفایل ذخیره شد.')}
+function changeAvatar(e){let f=e.target.files[0];if(!f)return;if(f.size>1500000||!f.type.startsWith('image/')){toast('تصویر باید معتبر و کمتر از ۱.۵ مگابایت باشد.');return}let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,300/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);current().avatar=c.toDataURL('image/jpeg',.78);save();render();toast('عکس پروفایل ذخیره شد.');};im.src=r.result;};r.readAsDataURL(f)}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(String(t)).then(()=>toast('کپی شد.')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}
+function fallbackCopy(t){let x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();toast('کپی شد.')}
+function createCharge(){let n=Number(document.getElementById('chargeAmount').value);if(!Number.isSafeInteger(n)||n<1000||n%10!==0){toast('مبلغ را به‌صورت مضرب ۱۰ و حداقل ۱۰۰۰ وارد کنید.');return}let used=data.transactions.filter(t=>t.phone===current().phone&&(t.status==='در انتظار پرداخت'||t.status==='در انتظار بررسی')).map(t=>t.amount);let digit;do{digit=1+Math.floor(Math.random()*9)}while(used.includes(n+digit));let amount=n+digit;data.transactions.unshift({id:Date.now(),phone:current().phone,amount,base:n,status:'در انتظار پرداخت',type:'شارژ کیف پول',date:new Date().toLocaleString('fa-IR')});save();window.currentChargeAmount=amount;document.getElementById('assignedAmount').textContent=money(amount);document.getElementById('paymentBox').classList.remove('hidden');document.getElementById('paymentBox').scrollIntoView({behavior:'smooth'});renderHistory()}
+function markPaid(){let tx=data.transactions.find(t=>t.phone===current().phone&&t.amount===window.currentChargeAmount&&t.status==='در انتظار پرداخت');if(!tx){toast('درخواست فعالی پیدا نشد.');return}tx.status='در انتظار بررسی';tx.date=new Date().toLocaleString('fa-IR');save();renderHistory();toast('اعلام پرداخت ثبت شد.')}
+function renderHistory(){let u=current();if(!u)return;let tx=data.transactions.filter(t=>t.phone===u.phone);document.getElementById('chargeHistory').innerHTML=tx.filter(t=>t.type==='شارژ کیف پول').length?tx.filter(t=>t.type==='شارژ کیف پول').map(t=>`<div class="item"><div><strong>${money(t.amount)}</strong><div class="muted">${esc(t.date||'')}</div></div><span class="status">${esc(t.status)}</span></div>`).join(''):'<div class="empty">درخواستی ثبت نشده است.</div>';document.getElementById('transactionsList').innerHTML=tx.length?tx.map(t=>`<div class="item"><div><strong>${esc(t.type)}</strong><div class="muted">${esc(t.date||'')}</div></div><div><strong>${money(t.amount)}</strong><div class="status">${esc(t.status)}</div></div></div>`).join(''):'<div class="empty">تراکنشی ثبت نشده است.</div>';let orders=data.orders.filter(x=>x.phone===u.phone);document.getElementById('ordersList').innerHTML=orders.length?orders.map(o=>`<div class="item" style="align-items:flex-start"><div><strong>${esc(o.service)}</strong><div class="muted">تعداد: ${Number(o.quantity).toLocaleString('fa-IR')}<br>هدف: ${esc(o.target)}<br>مبلغ: ${money(o.total)}<br>${esc(o.date||'')}</div></div><span class="status">${esc(o.status)}</span></div>`).join(''):'<div class="empty">سفارشی ثبت نشده است.</div>'}
+function sendMessage(){let s=document.getElementById('messageSubject').value.trim(),m=document.getElementById('messageText').value.trim();if(!s||!m){toast('موضوع و متن پیام را وارد کنید.');return}data.messages.unshift({phone:current().phone,subject:s,message:m,date:new Date().toLocaleString('fa-IR')});save();document.getElementById('messageSubject').value='';document.getElementById('messageText').value='';toast('پیام در مرورگر ثبت شد.')}
+renderPlatforms();if(current()){closeAuth();render()}else openAuth();
 </script>
-</body>
-</html>
+</body></html>
