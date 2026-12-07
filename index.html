@@ -40,6 +40,53 @@
 .product-order-form .field{margin:10px 0}
 .product-order-form .product-total{margin:10px 0}
 
+
+/* تجربه‌های پیشرفته برای بخش‌های داخلی؛ خانه و چیدمان اصلی فروشگاه حفظ شده‌اند */
+.page:not(#page-home):not(#page-shop){animation:pageDream .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageDream{0%{opacity:0;transform:translateY(18px) scale(.985);filter:blur(7px)}100%{opacity:1;transform:none;filter:blur(0)}}
+#page-support{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:clamp(12px,2vw,22px);background:radial-gradient(ellipse at 12% 8%,#173d30 0,transparent 38%),radial-gradient(ellipse at 92% 78%,#461c26 0,transparent 36%),linear-gradient(145deg,#090d11,#10171a 55%,#090c10);color:#f5fff9;min-height:570px}
+#page-support:before,#page-support:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+#page-support:before{width:280px;height:280px;top:-150px;right:-80px;border:1px solid #23db8b66;box-shadow:0 0 70px #10bd7050,inset 0 0 55px #10bd7022;animation:orbitGlow 9s linear infinite}
+#page-support:after{width:230px;height:230px;bottom:-130px;left:-60px;border:1px solid #ff465766;box-shadow:0 0 75px #ff334450,inset 0 0 50px #ff334422;animation:orbitGlow 12s linear infinite reverse}
+@keyframes orbitGlow{to{transform:rotate(360deg) scale(1.08)}}
+#page-support .section-head{position:relative;z-index:1;margin:4px 0 18px}#page-support .section-head h2{font-size:clamp(21px,4vw,30px);color:#fff;text-shadow:0 0 22px #20d98a55}#page-support .section-head small{color:#a7c7b7}
+.support-intro{position:relative;overflow:hidden;border:1px solid #48e6a14d;border-radius:24px;padding:clamp(22px,5vw,38px);background:linear-gradient(120deg,#10251fdd,#11151ceF 60%,#29151bdd);box-shadow:0 20px 60px #0008,inset 0 1px #ffffff18;margin-bottom:16px}
+.support-orb{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 20%,#42ffad,#08764a 55%,#092a20);box-shadow:0 0 0 8px #21d98a12,0 0 45px #13d17a55;margin-bottom:18px;animation:floatOrb 4s ease-in-out infinite}
+@keyframes floatOrb{50%{transform:translateY(-9px) rotate(5deg);box-shadow:0 0 0 13px #21d98a0c,0 0 60px #13d17a77}}
+.support-intro h3{font-size:clamp(19px,4vw,27px);margin:0 0 8px;color:#fff}.support-intro p{font-size:12px;line-height:2.2;color:#b9c9c1;max-width:620px;margin:0}.support-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.support-pills span{font-size:10px;padding:7px 11px;border:1px solid #ffffff20;border-radius:30px;background:#ffffff09;color:#d9f9e8}
+#page-support .card{background:linear-gradient(145deg,#151d20,#101418);border:1px solid #ffffff18;color:#f5fff9;box-shadow:0 16px 40px #0005,inset 0 1px #ffffff0b;border-radius:21px}
+#page-support .card h3{color:#fff}#page-support .muted{color:#a9b8b0}
+#page-support .contact-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#172820,#14191b);border:1px solid #1bd17b55;color:#effff5;border-radius:18px;transition:.35s;box-shadow:0 10px 30px #0005}
+#page-support .contact-card:after{content:"";position:absolute;inset:-70% auto auto -30%;width:90px;height:250%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,#ffffff16,transparent);transition:.65s}
+#page-support .contact-card:hover{transform:translateY(-7px);border-color:#35ee9b;box-shadow:0 18px 35px #0bd77b20}
+#page-support .contact-card:hover:after{left:130%}#page-support .contact-card strong{color:#fff;font-size:13px}
+#page-support .contact-card .btn{background:linear-gradient(110deg,#0d754b,#16bd75);color:white;border:1px solid #4bffad55;box-shadow:0 0 22px #0cbd7040}
+#page-support .field input,#page-support .field textarea{background:#0b1112;color:#fff;border-color:#ffffff20}#page-support .field input:focus,#page-support .field textarea:focus{border-color:#20d98a;box-shadow:0 0 0 3px #20d98a20}
+#page-support .btn-primary{background:linear-gradient(110deg,#b92d40,#ed4657 48%,#0d995d);box-shadow:0 8px 26px #e5485540;color:#fff}
+#page-wallet .balance{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 10%,#1bd17b55,transparent 35%),linear-gradient(125deg,#101b19,#172a25 55%,#21151b);border:1px solid #20d98a44;box-shadow:0 18px 45px #09291c24;padding:26px;border-radius:23px}
+#page-wallet .balance:after{content:"✦";position:absolute;left:25px;top:18px;font-size:65px;color:#ffffff12;animation:floatOrb 5s ease-in-out infinite}
+#page-wallet .balance strong{font-size:clamp(25px,5vw,36px);color:#eafff3;text-shadow:0 0 25px #20d98a55}
+#page-wallet .card,#page-profile .card,#page-orders .card,#page-transactions .card,#page-rules .card{border-radius:20px;box-shadow:0 12px 35px #1c26300d;transition:transform .3s,box-shadow .3s}
+#page-wallet .card:hover,#page-profile .card:hover,#page-orders .card:hover,#page-transactions .card:hover,#page-rules .card:hover{transform:translateY(-3px);box-shadow:0 18px 38px #1c263018}
+#page-profile .profile-photo{box-shadow:0 0 0 5px #685ed112,0 12px 25px #685ed122}
+#page-orders .item,#page-transactions .item,#page-wallet .item{padding:15px 10px;border-radius:13px;transition:background .2s}#page-orders .item:hover,#page-transactions .item:hover,#page-wallet .item:hover{background:#f7f8fc}
+.category-card,.product-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:cardRise .55s both}
+.category-card:nth-child(2n),.product-card:nth-child(2n){animation-delay:.045s}.category-card:nth-child(3n),.product-card:nth-child(3n){animation-delay:.09s}
+@keyframes cardRise{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:none}}
+.category-card:hover,.product-card:hover{transform:translateY(-5px) scale(1.008);box-shadow:0 18px 38px #1c263018,0 0 0 1px #19b97920}
+.product-card .product-price{background:linear-gradient(90deg,#078653,#13b875);background-clip:text;-webkit-background-clip:text;color:transparent}
+.product-card .btn-primary{background:linear-gradient(105deg,#6158c9,#8a6ee2,#119b65);background-size:200% 100%;transition:background-position .45s,transform .25s;box-shadow:0 7px 20px #655bd02b}
+.product-card .btn-primary:hover{background-position:100% 0}
+/* پنجره سفارش مستقل و تمام‌صفحه */
+.order-stage{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;background:radial-gradient(ellipse at 12% 15%,#0e633e88,transparent 38%),radial-gradient(ellipse at 90% 85%,#8d1d2c66,transparent 36%),linear-gradient(145deg,#050708,#0b1110 52%,#09090d);color:#f6fff9}
+.order-stage.open{display:flex;animation:stageIn .45s ease both}@keyframes stageIn{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(12px)}}
+.order-stage:before,.order-stage:after{content:"";position:fixed;width:52vw;height:52vw;max-width:520px;max-height:520px;border:1px solid #20d98a35;border-radius:50%;pointer-events:none;animation:orbitGlow 18s linear infinite}.order-stage:before{top:-30vw;right:-12vw;box-shadow:0 0 100px #11bd6b22,inset 0 0 90px #11bd6b16}.order-stage:after{bottom:-34vw;left:-12vw;border-color:#ed405044;animation-direction:reverse;box-shadow:0 0 100px #ed405022,inset 0 0 90px #ed405016}
+.order-panel{position:relative;width:min(100%,560px);border:1px solid #ffffff24;border-radius:27px;padding:clamp(20px,4vw,32px);background:linear-gradient(145deg,#141c1aee,#101317f5 65%,#1b1115ee);box-shadow:0 30px 100px #000b,inset 0 1px #ffffff18;animation:panelFloat .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelFloat{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:none}}
+.order-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.order-brand{display:flex;align-items:center;gap:10px}.order-symbol{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#0b7549,#1bd17b);box-shadow:0 0 28px #18d17a44;font-size:22px}.order-brand strong{display:block;font-size:14px}.order-brand small{color:#9eafa6;font-size:10px}.order-close{width:39px;height:39px;border:1px solid #ffffff22;border-radius:13px;background:#ffffff0b;color:#fff;font-size:22px}
+.order-title{font-size:clamp(19px,4vw,25px);font-weight:900;margin:0 0 7px}.order-subtitle{font-size:11px;color:#aab8b0;line-height:2;margin:0 0 17px}.order-product{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px solid #20d98a35;border-radius:16px;background:linear-gradient(100deg,#0c3525aa,#ffffff05);margin-bottom:16px}.order-product b{font-size:12px}.order-product strong{font-size:13px;color:#54f0a6;white-space:nowrap}.order-panel .field label{color:#e8f7ef}.order-panel .field input{background:#080d0c;color:#fff;border-color:#ffffff25;border-radius:14px;padding:14px}.order-panel .field input:focus{border-color:#20d98a;box-shadow:0 0 0 3px #20d98a22}.order-panel .field input::placeholder{color:#718078}.order-total{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:15px;border-radius:15px;background:linear-gradient(100deg,#0b754933,#d6324522);border:1px solid #ffffff1b;margin:14px 0}.order-total span{font-size:11px;color:#c4d2ca}.order-total strong{font-size:18px;color:#69f2ad}.order-hint{font-size:10px;line-height:1.9;color:#9eada5;margin:8px 0 15px}.order-submit{width:100%;padding:14px;border-radius:14px;color:#fff;background:linear-gradient(100deg,#0c985d,#12bd73 48%,#d83d50);background-size:200% 100%;border:1px solid #ffffff20;box-shadow:0 10px 30px #0bb76b30;font-weight:900;transition:.35s}.order-submit:hover{background-position:100% 0;transform:translateY(-2px)}
+@media(max-width:560px){#page-support{padding:12px;border-radius:20px}.support-intro{padding:22px 18px}.support-grid{grid-template-columns:1fr}.order-stage{padding:10px}.order-panel{border-radius:22px;padding:19px 16px}.order-stage:before,.order-stage:after{width:85vw;height:85vw}}
+
 </style>
 </head>
 <body>
@@ -65,9 +112,9 @@
 <section class="page" id="page-orders"><div class="section-head"><h2>سفارش‌های من</h2></div><div class="card" id="ordersList"><div class="empty">سفارشی ثبت نشده است.</div></div></section>
 <section class="page" id="page-transactions"><div class="section-head"><h2>تراکنش‌های من</h2></div><div class="card" id="transactionsList"><div class="empty">تراکنشی ثبت نشده است.</div></div></section>
 <section class="page" id="page-rules"><div class="section-head"><h2>قوانین</h2></div><div class="card"><div class="item"><strong>قیمت‌ها</strong><span class="muted">تمام تعرفه‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند.</span></div><div class="item"><strong>پرداخت</strong><span class="muted">مبلغ دقیق اختصاصی را واریز کنید.</span></div><div class="item"><strong>تأیید پرداخت</strong><span class="muted">شارژ پس از بررسی مدیر انجام می‌شود.</span></div><div class="item"><strong>اطلاعات سفارش</strong><span class="muted">لینک یا آیدی هدف را با دقت وارد کنید.</span></div></div></section>
-<section class="page" id="page-support"><div class="section-head"><h2>پشتیبانی</h2><small>تماس مستقیم</small></div><div class="card"><h3>شماره‌های تماس</h3><div class="support-grid"><div class="contact-card"><span>شماره اول</span><strong>09332540425</strong><a class="btn btn-green" href="tel:09332540425">تماس</a></div><div class="contact-card"><span>شماره دوم</span><strong>09051139357</strong><a class="btn btn-green" href="tel:09051139357">تماس</a></div><div class="contact-card"><span>شماره سوم</span><strong>09165564936</strong><a class="btn btn-green" href="tel:09165564936">تماس</a></div></div></div><div class="card"><h3>پیام به پشتیبانی</h3><div class="field"><label>موضوع</label><input id="messageSubject" placeholder="موضوع پیام"></div><div class="field"><label>متن پیام</label><textarea id="messageText" placeholder="متن پیام شما"></textarea></div><button class="btn btn-primary" onclick="sendMessage()">ثبت پیام</button></div></section>
+<section class="page" id="page-support"><div class="section-head"><h2>پشتیبانی رونیک</h2><small>همراه شما در تمام مسیر</small></div><div class="support-intro"><div class="support-orb">✦</div><h3>اینجا صدای شما شنیده می‌شود</h3><p>برای راهنمایی درباره سفارش‌ها، پرداخت‌ها یا هر سؤال دیگری، از راه‌های ارتباطی زیر استفاده کنید. تیم پشتیبانی برای همراهی و پیگیری درخواست شما آماده است.</p><div class="support-pills"><span>پاسخ‌گویی مستقیم</span><span>پیگیری سفارش</span><span>راهنمای پرداخت</span></div></div><div class="card"><h3>ارتباط مستقیم با پشتیبانی</h3><div class="support-grid"><div class="contact-card"><span>پشتیبانی اول</span><strong>09332540425</strong><a class="btn btn-green" href="tel:09332540425">تماس با پشتیبانی</a></div><div class="contact-card"><span>پشتیبانی دوم</span><strong>09051139357</strong><a class="btn btn-green" href="tel:09051139357">تماس با پشتیبانی</a></div><div class="contact-card"><span>پشتیبانی سوم</span><strong>09165564936</strong><a class="btn btn-green" href="tel:09165564936">تماس با پشتیبانی</a></div></div></div><div class="card"><h3>ارسال درخواست پشتیبانی</h3><p class="muted">موضوع و توضیحات درخواستت را بنویس تا در پنل همین مرورگر ثبت شود.</p><div class="field"><label>موضوع درخواست</label><input id="messageSubject" placeholder="مثلاً پیگیری سفارش"></div><div class="field"><label>توضیحات</label><textarea id="messageText" placeholder="پیامت را اینجا بنویس..."></textarea></div><button class="btn btn-primary" onclick="sendMessage()">ثبت درخواست</button></div></section>
 </main></div>
-<nav class="mobile-nav"><button class="active" data-page="home" onclick="showPage('home')"><svg><use href="#home"/></svg>خانه</button><button data-page="shop" onclick="showPage('shop')"><svg><use href="#shop"/></svg>فروشگاه</button><button data-page="wallet" onclick="showPage('wallet')"><svg><use href="#wallet"/></svg>کیف پول</button><button data-page="orders" onclick="showPage('orders')"><svg><use href="#orders"/></svg>سفارش‌ها</button><button data-page="support" onclick="showPage('support')"><svg><use href="#support"/></svg>پشتیبانی</button><button data-page="profile" onclick="showPage('profile')"><svg><use href="#user"/></svg>حساب</button></nav><footer>رونیک فالوور</footer></div><div class="toast" id="toast"></div>
+<nav class="mobile-nav"><button class="active" data-page="home" onclick="showPage('home')"><svg><use href="#home"/></svg>خانه</button><button data-page="shop" onclick="showPage('shop')"><svg><use href="#shop"/></svg>فروشگاه</button><button data-page="wallet" onclick="showPage('wallet')"><svg><use href="#wallet"/></svg>کیف پول</button><button data-page="orders" onclick="showPage('orders')"><svg><use href="#orders"/></svg>سفارش‌ها</button><button data-page="support" onclick="showPage('support')"><svg><use href="#support"/></svg>پشتیبانی</button><button data-page="profile" onclick="showPage('profile')"><svg><use href="#user"/></svg>حساب</button></nav><footer>رونیک فالوور</footer></div><div class="order-stage" id="orderStage" aria-hidden="true"><div class="order-panel"><div class="order-top"><div class="order-brand"><div class="order-symbol">✦</div><div><strong>RONIK FOLLOWER</strong><small>ثبت سفارش هوشمند</small></div></div><button class="order-close" type="button" onclick="closeOrderStage()" aria-label="بستن">×</button></div><h2 class="order-title">جزئیات سفارش</h2><p class="order-subtitle">اطلاعات مقصد را دقیق وارد کن تا درخواستت بدون خطا ثبت شود.</p><div class="order-product"><b id="orderProductName">نام سرویس</b><strong id="orderProductPrice">۰ تومان</strong></div><div class="field"><label for="orderQuantity">تعداد موردنیاز</label><input id="orderQuantity" type="number" min="1" step="1" value="1000" inputmode="numeric" oninput="updateOrderStageTotal()"></div><div class="field"><label id="orderTargetLabel" for="orderTarget">اطلاعات مقصد</label><input id="orderTarget" type="text" autocomplete="off" placeholder=""></div><div class="order-total"><span>مبلغ نهایی سفارش</span><strong id="orderTotal">۰ تومان</strong></div><p class="order-hint" id="orderTargetHint">اطلاعات مقصد فقط برای همین نوع سرویس پذیرفته می‌شود.</p><button class="order-submit" type="button" onclick="submitOrderStage()">تأیید و ثبت سفارش</button></div></div><div class="toast" id="toast"></div>
 <script>
 const KEY='ronik_frontend_v2';
 const platforms=[
@@ -105,28 +152,69 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function platformCard(p){return `<div class="platform" onclick="openPlatform('${p.id}')"><div class="platform-icon" style="color:${p.color};background:${p.bg}">${icon(p.icon)}</div><div class="platform-info"><strong>${p.name}</strong><small>${p.sub}</small></div><span class="platform-arrow">${icon('arrow')}</span></div>`}
 function renderPlatforms(){document.getElementById('homePlatforms').innerHTML=platforms.map(platformCard).join('')}
 function showPage(name){if(!current()){openAuth();return}document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+name)?.classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='shop'){shopState={platform:null,category:null};renderShop()}render();window.scrollTo({top:0,behavior:'smooth'})}
-function openPlatform(id){showPage('shop');shopState={platform:id,category:null};renderShop()}
+function openPlatform(id){if(!current()){openAuth();return}document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-shop').classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='shop'));shopState={platform:id,category:null};renderShop();render();window.scrollTo({top:0,behavior:'smooth'})}
 function renderShop(){
  const root=document.getElementById('shopView');
  if(!shopState.platform){root.innerHTML='<div class="platform-grid">'+platforms.map(p=>`<div class="platform" onclick="choosePlatform('${p.id}')"><div class="platform-icon" style="color:${p.color};background:${p.bg}">${icon(p.icon)}</div><div class="platform-info"><strong>${p.name}</strong><small>مشاهده خدمات</small></div><span class="platform-arrow">${icon('arrow')}</span></div>`).join('')+'</div>';return}
- const p=platforms.find(x=>x.id===shopState.platform),groups=catalog[p.id];
+ const p=platforms.find(x=>x.id===shopState.platform);
+ if(!p){shopState={platform:null,category:null};renderShop();return}
+ const groups=catalog[p.id];
  if(!groups){root.innerHTML=`<button class="shop-back" onclick="backShop()">‹ بازگشت به شبکه‌ها</button><div class="card empty">فعلاً محصولی برای ${esc(p.name)} ثبت نشده است.</div>`;return}
  if(!shopState.category){root.innerHTML=`<button class="shop-back" onclick="backShop()">‹ بازگشت به شبکه‌ها</button><div class="shop-crumb">${p.name} / دسته‌بندی خدمات</div><div class="category-grid">${groups.map((g,i)=>`<div class="category-card" onclick="chooseCategory(${i})"><div class="platform-icon" style="background:${p.bg};color:${p.color}">${icon(p.icon)}</div><div><b>${esc(g.name)}</b><small>${g.items.length.toLocaleString('fa-IR')} سرویس قابل انتخاب</small></div></div>`).join('')}</div>`;return}
  const g=groups[shopState.category];
- root.innerHTML=`<button class="shop-back" onclick="backCategory()">‹ بازگشت به دسته‌بندی‌ها</button><div class="shop-crumb">${p.name} / ${esc(g.name)}</div><div class="notice">قیمت‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند.</div>${g.items.map((it,i)=>{let id=`q-${shopState.platform}-${shopState.category}-${i}`;return `<div class="product-card"><div class="product-top"><div class="product-name">${esc(it[0])}</div><div class="product-price">${money(it[1])}</div></div><div class="product-meta">به‌ازای هر ۱۰۰۰ عدد</div><button class="btn btn-primary" type="button" onclick="toggleOrderForm('${id}')">سفارش این محصول</button><div class="product-order-form hidden" id="form-${id}"><div class="field"><label for="${id}">تعداد موردنیاز</label><input id="${id}" type="number" min="1" step="1" value="1000" oninput="updateTotal('${id}',${it[1]},'total-${id}')"></div><div class="field"><label for="target-${id}">لینک یا آیدی هدف</label><input id="target-${id}" type="text" placeholder="لینک کانال، لینک پست، نام کاربری یا آیدی پیج"></div><div class="product-total" id="total-${id}">مبلغ نهایی: ${money(it[1])}</div><button class="btn btn-green" type="button" onclick="placeOrder('${shopState.platform}',${shopState.category},${i},'${id}')">تأیید و ثبت سفارش</button></div></div>`}).join('')}`;
+ if(!g){shopState.category=null;renderShop();return}
+ root.innerHTML=`<button class="shop-back" onclick="backCategory()">‹ بازگشت به دسته‌بندی‌ها</button><div class="shop-crumb">${p.name} / ${esc(g.name)}</div><div class="notice">قیمت‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند.</div>${g.items.map((it,i)=>{return `<div class="product-card"><div class="product-top"><div class="product-name">${esc(it[0])}</div><div class="product-price">${money(it[1])}</div></div><div class="product-meta">به‌ازای هر ۱۰۰۰ عدد</div><button class="btn btn-primary" type="button" onclick="openOrderStage('${shopState.platform}',${shopState.category},${i})">سفارش این محصول</button></div>`}).join('')}`;
 }
-function choosePlatform(id){shopState={platform:id,category:null};renderShop()}
+function choosePlatform(id){if(!catalog[id]){shopState={platform:id,category:null};renderShop();return}shopState={platform:id,category:null};renderShop()}
 function chooseCategory(i){shopState.category=i;renderShop();window.scrollTo({top:0,behavior:'smooth'})}
 function backShop(){shopState={platform:null,category:null};renderShop()}
 function backCategory(){shopState.category=null;renderShop()}
-function toggleOrderForm(id){
- const form=document.getElementById('form-'+id);
- if(!form)return;
- form.classList.toggle('hidden');
- if(!form.classList.contains('hidden')){
-  const target=document.getElementById('target-'+id);
-  if(target)target.focus({preventScroll:true});
+let activeOrder=null;
+function getTargetRule(pid,ci,ii){
+ const g=catalog[pid]?.[ci],name=(g?.name||'')+' '+(g?.items?.[ii]?.[0]||'');
+ if(pid==='instagram'){
+  if(/فالوور|لایک/.test(name))return{label:'آیدی پیج اینستاگرام',placeholder:'مثلاً @username یا username',hint:'فقط نام کاربری پیج؛ لینک پست یا استوری پذیرفته نمی‌شود.',kind:'username'};
+  if(/استوری/.test(name))return{label:'لینک مستقیم استوری',placeholder:'https://www.instagram.com/stories/...',hint:'لینک خود استوری را وارد کن؛ آیدی پیج به‌تنهایی پذیرفته نمی‌شود.',kind:'igstory'};
+  return{label:'لینک پست یا ریلز اینستاگرام',placeholder:'https://www.instagram.com/p/... یا /reel/...',hint:'فقط لینک مستقیم پست یا ریلز قابل قبول است.',kind:'igpost'};
  }
+ if(pid==='telegram'){
+  if(/ویو|نظرسنجی|شیر پست/.test(name))return{label:'لینک مستقیم پست تلگرام',placeholder:'https://t.me/channel/123',hint:'لینک پست باید شامل نام کانال و شماره پست باشد.',kind:'tgpost'};
+  if(/ممبر کانال|ممبر گروه/.test(name))return{label:'نام کاربری یا لینک کانال/گروه',placeholder:'@channel یا https://t.me/channel',hint:'نام کاربری با @ یا لینک دعوت/کانال را وارد کن.',kind:'channel'};
+  if(/استارت ربات/.test(name))return{label:'نام کاربری یا لینک ربات',placeholder:'@BotName یا https://t.me/BotName',hint:'فقط آیدی یا لینک همان ربات پذیرفته می‌شود.',kind:'bot'};
+  if(/بوست/.test(name))return{label:'لینک کانال یا گروه',placeholder:'https://t.me/channel',hint:'لینک کانال یا گروه مقصد را وارد کن.',kind:'channel'};
+ }
+ return{label:'آیدی یا لینک اختصاصی سرویس',placeholder:'اطلاعات مقصد را وارد کنید',hint:'اطلاعات مقصد باید با نوع سرویس مطابقت داشته باشد.',kind:'generic'};
+}
+function validTarget(value,rule){
+ const v=value.trim();
+ if(rule.kind==='username')return /^@?[A-Za-z0-9._]{2,30}$/.test(v);
+ if(rule.kind==='igpost')return /^https?:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?([?].*)?$/i.test(v);
+ if(rule.kind==='igstory')return /^https?:\/\/(www\.)?instagram\.com\/stories\/[A-Za-z0-9._]+\/\d+\/?([?].*)?$/i.test(v);
+ if(rule.kind==='tgpost')return /^(https?:\/\/)?(www\.)?t\.me\/[A-Za-z0-9_]+\/\d+([?].*)?$/i.test(v);
+ if(rule.kind==='channel')return /^@?[A-Za-z0-9_]{4,32}$/.test(v)||/^(https?:\/\/)?(www\.)?t\.me\/[A-Za-z0-9_+/-]+\/?([?].*)?$/i.test(v);
+ if(rule.kind==='bot')return /^@?[A-Za-z0-9_]{5,32}bot$/i.test(v)||/^(https?:\/\/)?(www\.)?t\.me\/[A-Za-z0-9_]{5,32}bot\/?([?].*)?$/i.test(v);
+ return v.length>=3&&v.length<=250;
+}
+function openOrderStage(pid,ci,ii){
+ const item=catalog[pid]?.[ci]?.items?.[ii];if(!item){toast('این محصول در دسترس نیست.');return}
+ activeOrder={pid,ci,ii,price:item[1],name:item[0],rule:getTargetRule(pid,ci,ii)};
+ document.getElementById('orderProductName').textContent=item[0];document.getElementById('orderProductPrice').textContent=money(item[1])+' / ۱۰۰۰ عدد';
+ const qty=document.getElementById('orderQuantity');qty.value='1000';
+ const target=document.getElementById('orderTarget');target.value='';target.placeholder=activeOrder.rule.placeholder;
+ document.getElementById('orderTargetLabel').textContent=activeOrder.rule.label;document.getElementById('orderTargetHint').textContent=activeOrder.rule.hint;
+ updateOrderStageTotal();const stage=document.getElementById('orderStage');stage.classList.add('open');stage.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>target.focus({preventScroll:true}),300);
+}
+function closeOrderStage(){document.getElementById('orderStage').classList.remove('open');document.getElementById('orderStage').setAttribute('aria-hidden','true');document.body.style.overflow='';activeOrder=null}
+function updateOrderStageTotal(){if(!activeOrder)return;const q=Number(document.getElementById('orderQuantity').value),total=activeOrder.price*q/1000;document.getElementById('orderTotal').textContent=Number.isSafeInteger(q)&&q>0&&Number.isFinite(total)?money(total):'—'}
+function submitOrderStage(){
+ if(!activeOrder)return;const {pid,ci,ii,price,name,rule}=activeOrder,q=Number(document.getElementById('orderQuantity').value),target=document.getElementById('orderTarget').value.trim(),total=price*q/1000;
+ if(!Number.isSafeInteger(q)||q<1){toast('تعداد معتبر وارد کنید.');return}
+ if(!validTarget(target,rule)){toast('فرمت مقصد با این سرویس مطابقت ندارد. راهنمای زیر کادر را بررسی کنید.');return}
+ if(!Number.isFinite(total)||total<=0){toast('مبلغ سفارش معتبر نیست.');return}
+ const u=current();if(!u){closeOrderStage();openAuth();return}if(u.balance<total){toast('موجودی کیف پول کافی نیست؛ ابتدا کیف پول را شارژ کنید.');return}
+ if(!confirm(`سفارش ${name} با تعداد ${q.toLocaleString('fa-IR')} و مبلغ ${money(total)} ثبت شود؟`))return;
+ u.balance-=total;const order={id:Date.now(),phone:u.phone,platform:pid,category:catalog[pid][ci].name,productId:`${pid}-${ci}-${ii}`,service:name,quantity:q,target,total,status:'در انتظار انجام',date:new Date().toLocaleString('fa-IR')};
+ data.orders.unshift(order);data.transactions.unshift({id:Date.now()+1,phone:u.phone,amount:total,status:'پرداخت سفارش',type:'پرداخت سفارش',date:order.date});save();closeOrderStage();render();toast('سفارش در نسخه آزمایشی ثبت شد.');showPage('orders')
 }
 function updateTotal(inputId,price,outId){let q=Number(document.getElementById(inputId).value);let total=price*q/1000;document.getElementById(outId).textContent='مبلغ نهایی: '+(q>0&&Number.isFinite(total)?money(total):'—')}
 function placeOrder(pid,ci,ii,id){
@@ -154,6 +242,7 @@ function createCharge(){let n=Number(document.getElementById('chargeAmount').val
 function markPaid(){let tx=data.transactions.find(t=>t.phone===current().phone&&t.amount===window.currentChargeAmount&&t.status==='در انتظار پرداخت');if(!tx){toast('درخواست فعالی پیدا نشد.');return}tx.status='در انتظار بررسی';tx.date=new Date().toLocaleString('fa-IR');save();renderHistory();toast('اعلام پرداخت ثبت شد.')}
 function renderHistory(){let u=current();if(!u)return;let tx=data.transactions.filter(t=>t.phone===u.phone);document.getElementById('chargeHistory').innerHTML=tx.filter(t=>t.type==='شارژ کیف پول').length?tx.filter(t=>t.type==='شارژ کیف پول').map(t=>`<div class="item"><div><strong>${money(t.amount)}</strong><div class="muted">${esc(t.date||'')}</div></div><span class="status">${esc(t.status)}</span></div>`).join(''):'<div class="empty">درخواستی ثبت نشده است.</div>';document.getElementById('transactionsList').innerHTML=tx.length?tx.map(t=>`<div class="item"><div><strong>${esc(t.type)}</strong><div class="muted">${esc(t.date||'')}</div></div><div><strong>${money(t.amount)}</strong><div class="status">${esc(t.status)}</div></div></div>`).join(''):'<div class="empty">تراکنشی ثبت نشده است.</div>';let orders=data.orders.filter(x=>x.phone===u.phone);document.getElementById('ordersList').innerHTML=orders.length?orders.map(o=>`<div class="item" style="align-items:flex-start"><div><strong>${esc(o.service)}</strong><div class="muted">تعداد: ${Number(o.quantity).toLocaleString('fa-IR')}<br>هدف: ${esc(o.target)}<br>مبلغ: ${money(o.total)}<br>${esc(o.date||'')}</div></div><span class="status">${esc(o.status)}</span></div>`).join(''):'<div class="empty">سفارشی ثبت نشده است.</div>'}
 function sendMessage(){let s=document.getElementById('messageSubject').value.trim(),m=document.getElementById('messageText').value.trim();if(!s||!m){toast('موضوع و متن پیام را وارد کنید.');return}data.messages.unshift({phone:current().phone,subject:s,message:m,date:new Date().toLocaleString('fa-IR')});save();document.getElementById('messageSubject').value='';document.getElementById('messageText').value='';toast('پیام در مرورگر ثبت شد.')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('orderStage').classList.contains('open'))closeOrderStage()});
 renderPlatforms();if(current()){closeAuth();render()}else openAuth();
 </script>
 </body></html>
