@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<title>پنل مدیریت | رونیک فالوور</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#17202c;--muted:#7b8797;--line:#e8edf3;--green:#16a765;--green2:#0b8450;--red:#e34b55;--dark:#151d27;--shadow:0 12px 35px rgba(27,39,55,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 20%,rgba(22,167,101,.13),transparent 30%),radial-gradient(circle at 85% 80%,rgba(227,75,85,.09),transparent 28%),var(--bg)}
+.login-card{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden}.login-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--red),#202833,var(--green))}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#17212c,#273847);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 8px 18px #17212c30}.brand strong{font-size:18px}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.login-card h1{font-size:23px;margin:30px 0 7px}.sub{color:var(--muted);font-size:13px;line-height:2;margin:0 0 22px}.field{display:grid;gap:8px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe5ec;background:#fbfcfe;border-radius:13px;padding:13px 14px;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #16a76518}.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;transition:.2s}.btn-primary{background:linear-gradient(110deg,var(--green),var(--green2));color:#fff;box-shadow:0 8px 18px #16a7652b}.btn-primary:hover{transform:translateY(-2px)}.btn-soft{background:#edf8f2;color:var(--green2)}.btn-dark{background:var(--dark);color:white}.btn-danger{background:#fff0f1;color:#c73742}.btn-block{width:100%;margin-top:8px}.hint{font-size:11px;color:var(--muted);line-height:1.9;margin-top:16px}.login-msg{font-size:12px;color:#b43b45;margin-top:12px;min-height:20px}
+.layout{display:grid;grid-template-columns:258px 1fr;min-height:100vh}.sidebar{background:#151d27;color:#fff;padding:22px 15px;position:sticky;top:0;height:100vh;overflow:auto}.side-brand{padding:5px 10px 24px;border-bottom:1px solid #ffffff16}.side-brand .brand-mark{background:linear-gradient(145deg,#17a968,#086a43);color:#fff}.side-brand small{color:#aab6c3}.nav-title{font-size:10px;color:#82909e;padding:22px 12px 8px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#bac5d0;padding:12px;border-radius:12px;text-align:right;font-size:13px;width:100%;transition:.2s}.nav button:hover,.nav button.active{background:#ffffff12;color:#fff}.nav button.active{box-shadow:inset -3px 0 var(--green)}.nav .ico{width:22px;text-align:center;font-size:16px}.side-foot{margin-top:28px;padding:14px;border:1px solid #ffffff18;border-radius:15px;color:#aab6c3;font-size:11px;line-height:1.9}
+.main{min-width:0}.topbar{height:76px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.topbar h2{font-size:17px;margin:0}.top-actions{display:flex;align-items:center;gap:10px}.admin-chip{display:flex;align-items:center;gap:9px;background:#f4f7fa;border:1px solid var(--line);padding:7px 12px;border-radius:13px;font-size:12px}.avatar{width:31px;height:31px;border-radius:10px;background:#dff5e9;color:#087847;display:grid;place-items:center;font-weight:900}.content{padding:27px 30px 45px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.page-head h1{font-size:23px;margin:0 0 6px}.page-head p{margin:0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #18283a08;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:85px;height:85px;border-radius:50%;background:#16a7650d;left:-25px;top:-25px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#eaf8f0;color:var(--green);font-size:17px}.stat strong{display:block;font-size:24px;margin-top:13px}.stat small{color:var(--muted);font-size:11px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 5px 18px #18283a08;margin-top:17px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{margin:0;font-size:15px}.panel-head small{color:var(--muted);font-size:11px}.notice{padding:13px 15px;border-radius:13px;background:#fff8e9;border:1px solid #f4e3bc;color:#8a641c;font-size:12px;line-height:1.9;margin-bottom:17px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick button{background:#fbfcfe;border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:right;color:var(--ink)}.quick button span{display:block;font-size:20px;margin-bottom:8px}.quick button b{font-size:12px}.quick button:hover{border-color:#9bd8b8;background:#f5fcf8}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #eef1f5;font-size:12px}th{color:var(--muted);font-weight:600;background:#fbfcfd}td{color:#344052}.empty{text-align:center;color:var(--muted);padding:34px 12px}.empty span{display:block;font-size:27px;margin-bottom:8px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;min-width:170px;outline:none}.pill{display:inline-flex;padding:5px 9px;border-radius:20px;background:#f1f4f7;color:#697586;font-size:10px}.pill.green{background:#e8f8ef;color:#0b8750}.pill.red{background:#fff0f1;color:#c63d47}.mobile-menu{display:none;background:none;border:0;font-size:23px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;right:0;top:0;width:270px;transform:translateX(105%);transition:.25s;box-shadow:-15px 0 40px #0002}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{padding:0 15px;height:65px}.content{padding:20px 14px 35px}.page-head h1{font-size:19px}.grid{gap:10px}.stat{padding:14px}.stat strong{font-size:20px}.admin-chip .admin-name{display:none}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.stat-top{font-size:10px}.quick{grid-template-columns:1fr 1fr}.login-card{padding:23px}}
+</style>
+</head>
+<body>
+<section class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <div class="brand"><div class="brand-mark">R</div><div><strong>رونیک فالوور</strong><small>مرکز مدیریت فروشگاه</small></div></div>
+    <h1>ورود مدیر</h1>
+    <p class="sub">برای دسترسی به بخش مدیریت، اطلاعات حساب مدیر اصلی را وارد کنید.</p>
+    <form id="loginForm">
+      <div class="field"><label for="username">نام کاربری</label><input id="username" autocomplete="username" value="mahan0916" required></div>
+      <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز عبور مدیر" required></div>
+      <button class="btn btn-primary btn-block" type="submit">ورود به پنل مدیریت</button>
+    </form>
+    <div class="login-msg" id="loginMsg"></div>
+    <p class="hint">ورود واقعی پس از راه‌اندازی Cloudflare Worker فعال می‌شود. در حال حاضر هیچ رمز عبوری در این فایل ذخیره نشده است.</p>
+  </div>
+</section>
+<div class="layout hidden" id="adminApp">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><div class="brand"><div class="brand-mark">R</div><div><strong>رونیک فالوور</strong><small>پنل مدیریت پیشرفته</small></div></div></div>
+    <div class="nav-title">مدیریت اصلی</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span>داشبورد</button>
+      <button data-page="orders"><span class="ico">▤</span>مدیریت سفارش‌ها</button>
+      <button data-page="users"><span class="ico">♙</span>مدیریت کاربران</button>
+      <button data-page="wallet"><span class="ico">▣</span>کیف پول و شارژها</button>
+      <button data-page="transactions"><span class="ico">⇄</span>تراکنش‌ها</button>
+    </nav>
+    <div class="nav-title">مدیریت فروشگاه</div>
+    <nav class="nav">
+      <button data-page="products"><span class="ico">◈</span>محصولات</button>
+      <button data-page="categories"><span class="ico">▧</span>دسته‌بندی‌ها</button>
+      <button data-page="announcements"><span class="ico">▱</span>اطلاعیه‌ها</button>
+      <button data-page="settings"><span class="ico">⚙</span>تنظیمات فروشگاه</button>
+      <button data-page="logs"><span class="ico">≡</span>گزارش فعالیت مدیر</button>
+    </nav>
+    <div class="side-foot">مدیر اصلی: <b>mahan0916</b><br>اتصال امن سرور در مرحله بعد فعال می‌شود.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn">☰</button><h2 id="topTitle">داشبورد مدیریت</h2></div><div class="top-actions"><span class="pill red">اتصال سرور برقرار نشده</span><div class="admin-chip"><span class="avatar">M</span><span class="admin-name">مدیر اصلی · mahan0916</span></div></div></header>
+    <div class="content" id="pageContent">
+      <div class="notice">این نسخه، رابط کاربری اولیه پنل است. هنوز به Firebase و Worker متصل نشده؛ بنابراین آمار و عملیات واقعی در آن فعال نیستند. مرحله بعد اتصال امن و فعال‌سازی قابلیت‌هاست.</div>
+      <div class="page-head"><div><h1>نمای کلی فروشگاه</h1><p>خلاصه وضعیت رونیک فالوور در یک نگاه</p></div><span class="pill">پیش‌نمایش پنل</span></div>
+      <div class="grid">
+        <div class="stat"><div class="stat-top"><span>کل کاربران</span><span class="stat-icon">♙</span></div><strong>—</strong><small>پس از اتصال سرور نمایش داده می‌شود</small></div>
+        <div class="stat"><div class="stat-top"><span>سفارش‌های امروز</span><span class="stat-icon">▤</span></div><strong>—</strong><small>اطلاعات زنده در دسترس نیست</small></div>
+        <div class="stat"><div class="stat-top"><span>درخواست‌های شارژ</span><span class="stat-icon">▣</span></div><strong>—</strong><small>منتظر اتصال Worker</small></div>
+        <div class="stat"><div class="stat-top"><span>مجموع فروش</span><span class="stat-icon">↗</span></div><strong>—</strong><small>پس از اتصال محاسبه می‌شود</small></div>
+      </div>
+      <div class="panel"><div class="panel-head"><h3>دسترسی سریع</h3><small>انتخاب بخش موردنظر</small></div><div class="quick">
+        <button data-go="orders"><span>▤</span><b>بررسی سفارش‌ها</b></button>
+        <button data-go="users"><span>♙</span><b>مدیریت کاربران</b></button>
+        <button data-go="wallet"><span>▣</span><b>درخواست‌های شارژ</b></button>
+        <button data-go="products"><span>◈</span><b>مدیریت محصولات</b></button>
+      </div></div>
+      <div class="panel"><div class="panel-head"><h3>آخرین سفارش‌ها</h3><small>بعد از اتصال داده‌ها نمایش داده می‌شود</small></div><div class="empty"><span>▤</span>هنوز اطلاعاتی از سرور دریافت نشده است.</div></div>
+    </div>
+  </main>
+</div>
+<script>
+const titles={dashboard:"داشبورد مدیریت",orders:"مدیریت سفارش‌ها",users:"مدیریت کاربران",wallet:"کیف پول و درخواست‌های شارژ",transactions:"تراکنش‌ها",products:"مدیریت محصولات",categories:"مدیریت دسته‌بندی‌ها",announcements:"اطلاعیه‌ها",settings:"تنظیمات فروشگاه",logs:"گزارش فعالیت مدیر"};
+const descriptions={orders:"جست‌وجو، بررسی و تغییر وضعیت سفارش‌های مشتریان",users:"مشاهده حساب‌ها و مدیریت وضعیت کاربران",wallet:"بررسی درخواست‌های شارژ و مدیریت موجودی کاربران",transactions:"تاریخچه تغییرات مالی و تراکنش‌ها",products:"افزودن، ویرایش، توقف و تغییر قیمت محصولات",categories:"ساخت و مدیریت دسته‌بندی‌ها و زیر‌دسته‌ها",announcements:"ارسال اطلاعیه سراسری برای کاربران فروشگاه",settings:"تنظیمات عمومی و اطلاعات فروشگاه",logs:"ثبت رویدادهای مدیریتی برای پیگیری و امنیت"};
+function showPage(page){document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("topTitle").textContent=titles[page]||"مدیریت";const c=document.getElementById("pageContent");if(page==="dashboard"){location.hash="dashboard";c.innerHTML='<div class="notice">این نسخه هنوز به سرور متصل نیست. هیچ عملیات مالی یا مدیریتی واقعی انجام نمی‌شود.</div><div class="page-head"><div><h1>نمای کلی فروشگاه</h1><p>خلاصه وضعیت رونیک فالوور در یک نگاه</p></div><span class="pill">پیش‌نمایش پنل</span></div><div class="grid"><div class="stat"><div class="stat-top">کل کاربران <span class="stat-icon">♙</span></div><strong>—</strong><small>پس از اتصال سرور</small></div><div class="stat"><div class="stat-top">سفارش‌های امروز <span class="stat-icon">▤</span></div><strong>—</strong><small>پس از اتصال سرور</small></div><div class="stat"><div class="stat-top">درخواست‌های شارژ <span class="stat-icon">▣</span></div><strong>—</strong><small>پس از اتصال سرور</small></div><div class="stat"><div class="stat-top">مجموع فروش <span class="stat-icon">↗</span></div><strong>—</strong><small>پس از اتصال سرور</small></div></div><div class="panel"><div class="panel-head"><h3>آخرین سفارش‌ها</h3><small>اطلاعات واقعی هنوز متصل نیست</small></div><div class="empty"><span>▤</span>پس از اتصال Worker، سفارش‌ها اینجا نمایش داده می‌شوند.</div></div>';return;}
+location.hash=page;c.innerHTML='<div class="notice">این بخش در رابط کاربری آماده شده، اما تا اتصال Cloudflare Worker و Firebase، داده واقعی و عملیات آن فعال نیست.</div><div class="page-head"><div><h1>'+titles[page]+'</h1><p>'+descriptions[page]+'</p></div><span class="pill">در انتظار اتصال</span></div><div class="panel"><div class="panel-head"><h3>'+titles[page]+'</h3><small>اتصال سرور لازم است</small></div><div class="empty"><span>◈</span>اطلاعات این بخش پس از راه‌اندازی بک‌اند مشترک پنل و ربات نمایش داده می‌شود.</div></div>';document.getElementById("sidebar").classList.remove("open");}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("loginMsg").textContent="ورود هنوز فعال نیست؛ ابتدا باید Worker امن ساخته و به این پنل متصل شود.";});
+document.getElementById("previewBtn")?.addEventListener("click",()=>{});
+</script>
+</body>
+      </html>
