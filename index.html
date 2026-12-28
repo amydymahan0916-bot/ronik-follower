@@ -124,7 +124,7 @@
 <section class="page" id="page-orders"><div class="section-head"><h2>سفارش‌های من</h2></div><div class="card" id="ordersList"><div class="empty">سفارشی ثبت نشده است.</div></div></section>
 <section class="page" id="page-transactions"><div class="section-head"><h2>تراکنش‌های من</h2></div><div class="card" id="transactionsList"><div class="empty">تراکنشی ثبت نشده است.</div></div></section>
 <section class="page" id="page-rules"><div class="section-head"><h2>قوانین</h2></div><div class="card"><div class="item"><strong>قیمت‌ها</strong><span class="muted">تمام تعرفه‌ها به تومان و به‌ازای هر ۱۰۰۰ عدد هستند.</span></div><div class="item"><strong>پرداخت</strong><span class="muted">مبلغ دقیق اختصاصی را واریز کنید.</span></div><div class="item"><strong>تأیید پرداخت</strong><span class="muted">شارژ پس از بررسی مدیر انجام می‌شود.</span></div><div class="item"><strong>اطلاعات سفارش</strong><span class="muted">لینک یا آیدی هدف را با دقت وارد کنید.</span></div></div></section>
-<section class="page" id="page-support"><div class="section-head"><h2>پشتیبانی رونیک</h2><small>همراه شما در تمام مسیر</small></div><div class="support-intro"><div class="support-orb">✦</div><h3>اینجا صدای شما شنیده می‌شود</h3><p>برای راهنمایی درباره سفارش‌ها، پرداخت‌ها یا هر سؤال دیگری، از راه‌های ارتباطی زیر استفاده کنید. تیم پشتیبانی برای همراهی و پیگیری درخواست شما آماده است.</p><div class="support-pills"><span>پاسخ‌گویی مستقیم</span><span>پیگیری سفارش</span><span>راهنمای پرداخت</span></div></div><div class="card"><h3>ارتباط مستقیم با پشتیبانی</h3><div class="support-grid"><div class="contact-card"><span>پشتیبانی اول</span><strong>09332540425</strong><a class="btn btn-green" href="tel:09332540425">تماس با پشتیبانی</a></div><div class="contact-card"><span>پشتیبانی دوم</span><strong>09051139357</strong><a class="btn btn-green" href="tel:09051139357">تماس با پشتیبانی</a></div><div class="contact-card"><span>پشتیبانی سوم</span><strong>09165564936</strong><a class="btn btn-green" href="tel:09165564936">تماس با پشتیبانی</a></div></div></div><div class="card"><h3>ارسال درخواست پشتیبانی</h3><p class="muted">موضوع و توضیحات درخواستت را بنویس تا در پنل همین مرورگر ثبت شود.</p><div class="field"><label>موضوع درخواست</label><input id="messageSubject" placeholder="مثلاً پیگیری سفارش"></div><div class="field"><label>توضیحات</label><textarea id="messageText" placeholder="پیامت را اینجا بنویس..."></textarea></div><button class="btn btn-primary" onclick="sendMessage()">ثبت درخواست</button></div></section>
+<section class="page" id="page-support"><div class="section-head"><h2>پشتیبانی رونیک</h2><small>همراه شما در تمام مسیر</small></div><div class="support-intro"><div class="support-orb">✦</div><h3>اینجا صدای شما شنیده می‌شود</h3><p>برای راهنمایی درباره سفارش‌ها، پرداخت‌ها یا هر سؤال دیگری، از راه‌های ارتباطی زیر استفاده کنید. تیم پشتیبانی برای همراهی و پیگیری درخواست شما آماده است.</p><div class="support-pills"><span>پاسخ‌گویی مستقیم</span><span>پیگیری سفارش</span><span>راهنمای پرداخت</span></div></div><div class="card"><h3>ارتباط با پشتیبانی رونیک</h3><p class="muted">برای پیگیری سفارش، مشکلات پرداخت و دریافت راهنمایی وارد گروه پشتیبانی شوید.</p><a class="btn btn-green" href="https://rubika.ir/joing/BCCGDBGEI0ENBJWYFQBMDSIAWNJESVTN" target="_blank" rel="noopener">ورود به گروه پشتیبانی روبیکا</a></div><div class="card"><h3>ارسال درخواست پشتیبانی</h3><p class="muted">موضوع و توضیحات درخواستت را بنویس تا در پنل همین مرورگر ثبت شود.</p><div class="field"><label>موضوع درخواست</label><input id="messageSubject" placeholder="مثلاً پیگیری سفارش"></div><div class="field"><label>توضیحات</label><textarea id="messageText" placeholder="پیامت را اینجا بنویس..."></textarea></div><button class="btn btn-primary" onclick="sendMessage()">ثبت درخواست</button></div></section>
 </main></div>
 <nav class="mobile-nav"><button class="active" data-page="home" onclick="showPage('home')"><svg><use href="#home"/></svg>خانه</button><button data-page="shop" onclick="showPage('shop')"><svg><use href="#shop"/></svg>فروشگاه</button><button data-page="wallet" onclick="showPage('wallet')"><svg><use href="#wallet"/></svg>کیف پول</button><button data-page="orders" onclick="showPage('orders')"><svg><use href="#orders"/></svg>سفارش‌ها</button><button data-page="support" onclick="showPage('support')"><svg><use href="#support"/></svg>پشتیبانی</button><button data-page="profile" onclick="showPage('profile')"><svg><use href="#user"/></svg>حساب</button></nav><footer>رونیک فالوور</footer></div><div class="order-stage" id="orderStage" aria-hidden="true"><div class="order-panel"><div class="order-top"><div class="order-brand"><div class="order-symbol">✦</div><div><strong>RONIK FOLLOWER</strong><small>ثبت سفارش هوشمند</small></div></div><button class="order-close" type="button" onclick="closeOrderStage()" aria-label="بستن">×</button></div><h2 class="order-title">جزئیات سفارش</h2><p class="order-subtitle">اطلاعات مقصد را دقیق وارد کن تا درخواستت بدون خطا ثبت شود.</p><div class="order-product"><b id="orderProductName">نام سرویس</b><strong id="orderProductPrice">۰ تومان</strong></div><div class="field"><label for="orderQuantity">تعداد موردنیاز</label><input id="orderQuantity" type="number" min="100" step="1" value="" placeholder="تعداد را وارد کنید" inputmode="numeric" oninput="updateOrderStageTotal()"><p class="order-hint" id="orderQuantityHint">حداقل سفارش: ۱۰۰ عدد</p></div><div class="field"><label id="orderTargetLabel" for="orderTarget">اطلاعات مقصد</label><input id="orderTarget" type="text" autocomplete="off" placeholder=""></div><div class="field coupon-field"><label for="orderCoupon">کد تخفیف (اختیاری)</label><div class="coupon-entry"><input id="orderCoupon" type="text" placeholder="مثلاً mahan0916" autocomplete="off"><button type="button" class="coupon-apply" onclick="applyOrderCoupon()">اعمال کد</button></div><p class="coupon-message" id="couponMessage"></p></div><div class="price-breakdown"><div><span>مبلغ قبل از تخفیف</span><b id="orderSubtotal">—</b></div><div><span>تخفیف</span><b id="orderDiscount">—</b></div></div><div class="order-total"><span>مبلغ نهایی سفارش</span><strong id="orderTotal">۰ تومان</strong></div><p class="order-hint" id="orderTargetHint">اطلاعات مقصد فقط برای همین نوع سرویس پذیرفته می‌شود.</p><button class="order-submit" type="button" onclick="submitOrderStage()">تأیید و ثبت سفارش</button></div></div><div class="toast" id="toast"></div>
 <script>
@@ -312,10 +312,85 @@ renderPlatforms();if(apiToken){refreshRemote().then(()=>{closeAuth();render()}).
 #referralModal{position:fixed;inset:0;background:#10182899;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}#referralModal.show{display:flex}#referralModal .ref-card{background:#fff;color:#202938;border-radius:20px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0003}#referralModal .ref-head{display:flex;justify-content:space-between;align-items:center;gap:12px}#referralModal .ref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}#referralModal .ref-stat{background:#f3f7f5;border-radius:14px;padding:14px}#referralModal .ref-stat b{display:block;font-size:20px;color:#119b65;margin-top:5px}#referralModal .ref-link{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#referralModal input{min-width:0;flex:1;padding:12px;border:1px solid #dce4e0;border-radius:10px;direction:ltr}#referralModal button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:#119b65;color:white}#referralModal .ref-close{background:#edf1ef;color:#26332c}#referralModal table{width:100%;border-collapse:collapse;margin-top:12px}#referralModal td,#referralModal th{padding:9px;border-bottom:1px solid #edf0ee;text-align:right;font-size:13px}@media(max-width:520px){#referralModal .ref-grid{grid-template-columns:1fr 1fr}}
 </style>
 <div id="referralModal" aria-hidden="true"><div class="ref-card"><div class="ref-head"><div><h2 style="margin:0">کسب درآمد با دعوت دوستان</h2><p style="margin:6px 0;color:#69756f">دوستت ثبت‌نام کند و اولین سفارش پرداخت‌شده‌اش تکمیل شود؛ پاداش به کیف پولت اضافه می‌شود.</p></div><button class="ref-close" onclick="closeReferralDashboard()">بستن</button></div><div id="referralContent">در حال دریافت اطلاعات...</div></div></div>
+
+<style id="earn-dashboard-style">
+#referralModal .ref-card{background:#101010;color:#f8f2e5;border:1px solid #80652b;border-radius:22px;box-shadow:0 20px 70px #000b}
+#referralModal .ref-head{border-bottom:1px solid #80652b;padding-bottom:15px}
+#referralModal .ref-head h2{color:#e9c66e}
+#referralModal .ref-head p{color:#c3b99f!important}
+#referralModal .ref-close{background:#302717;color:#f5d47c;border:1px solid #80652b;border-radius:10px;padding:9px 14px}
+#referralModal .earn-hero{position:relative;overflow:hidden;margin:18px 0;padding:24px;border:1px solid #8a6c2b;border-radius:18px;background:linear-gradient(125deg,#282012,#111 65%,#30240d)}
+#referralModal .earn-kicker{color:#d8b65b;font-size:11px;letter-spacing:3px}
+#referralModal .earn-caption{margin-top:20px;color:#c9bd9e}
+#referralModal .earn-total{font-size:clamp(28px,7vw,42px);font-weight:900;color:#f3d37d;margin-top:5px}
+#referralModal .earn-total small{font-size:13px}
+#referralModal .earn-glow{position:absolute;width:130px;height:130px;border-radius:50%;background:#c99b3030;filter:blur(35px);right:5%;top:5%;pointer-events:none}
+#referralModal .earn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#referralModal .earn-card{padding:16px 13px;border:1px solid #514326;border-radius:14px;background:linear-gradient(145deg,#211e17,#151515);min-width:0}
+#referralModal .earn-card span{display:block;color:#bdb29a;font-size:12px}
+#referralModal .earn-card b{display:block;color:#f0d17b;font-size:19px;margin-top:9px;overflow-wrap:anywhere}
+#referralModal .earn-link-card,#referralModal .earn-history{padding:17px;margin:14px 0;border:1px solid #403725;border-radius:15px;background:#171613}
+#referralModal .earn-section-title{font-weight:800;color:#e8c66d;margin-bottom:12px}
+#referralModal .earn-link-card p{color:#bcb39f;font-size:12px}
+#referralModal .ref-link{display:flex;gap:7px;flex-wrap:wrap}
+#referralModal .ref-link input{flex:1;min-width:130px;background:#0d0d0d;color:#f1d27b;border:1px solid #514326;border-radius:9px;padding:10px}
+#referralModal .ref-link button{background:linear-gradient(135deg,#d9b45c,#92702b);color:#17120a;border:0;border-radius:9px;padding:9px 12px;font-weight:800}
+#referralModal .earn-table-wrap{overflow-x:auto}
+#referralModal table{width:100%;border-collapse:collapse;min-width:300px}
+#referralModal th,#referralModal td{padding:11px 8px;text-align:right;border-bottom:1px solid #393329;color:#e7dfce;font-size:12px}
+#referralModal th{color:#d7b85f}
+#referralModal .earn-status{padding:4px 8px;border-radius:20px;font-size:11px}
+#referralModal .earn-status.paid{background:#24432c;color:#a6e5ad}
+#referralModal .earn-status.waiting{background:#493b1e;color:#f0d17b}
+#referralModal .earn-leader{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #393329;color:#e8dfcd;font-size:12px}
+#referralModal .earn-leader b{color:#e4c36e}
+#referralModal .earn-empty,#referralModal .earn-foot{color:#bdb29a;font-size:12px;padding:10px 0}
+#referralModal .earn-loading{padding:25px;text-align:center;color:#e4c36e}
+@media(max-width:420px){#referralModal .earn-card{padding:13px 10px}#referralModal .earn-card b{font-size:16px}}
+</style>
+
 <script>
 async function openReferralDashboard(){
- const modal=document.getElementById('referralModal');if(!current()){openAuth();return}modal.classList.add('show');modal.setAttribute('aria-hidden','false');const box=document.getElementById('referralContent');box.textContent='در حال دریافت اطلاعات...';
- try{const r=await api('/api/referral');box.innerHTML=`<div class="ref-grid"><div class="ref-stat">دعوت‌شده‌ها<b>${Number(r.invitedCount||0).toLocaleString('fa-IR')}</b></div><div class="ref-stat">دعوت موفق<b>${Number(r.successfulCount||0).toLocaleString('fa-IR')}</b></div><div class="ref-stat">درآمد شما<b>${Number(r.earned||0).toLocaleString('fa-IR')} تومان</b></div><div class="ref-stat">در انتظار تکمیل شرط<b>${Number(r.pendingCount||0).toLocaleString('fa-IR')}</b></div><div class="ref-stat">پاداش هر دعوت<b>${Number(r.reward||0).toLocaleString('fa-IR')} تومان</b></div><div class="ref-stat">وضعیت سیستم<b>${r.enabled?'فعال':'غیرفعال'}</b></div></div><h3>لینک اختصاصی دعوت شما</h3><div class="ref-link"><input id="myReferralLink" readonly value="${esc(r.link||'')}"><button onclick="copyText(document.getElementById('myReferralLink').value)">کپی لینک</button><button onclick="shareReferralLink()">اشتراک‌گذاری</button></div><h3>تاریخچه پاداش‌ها</h3><table><thead><tr><th>کاربر دعوت‌شده</th><th>مبلغ</th><th>وضعیت</th></tr></thead><tbody>${(r.rewards||[]).map(x=>`<tr><td>${esc(x.invitedPhone||'—')}</td><td>${Number(x.amount||0).toLocaleString('fa-IR')} تومان</td><td>${x.status==='paid'?'واریز شد':'در انتظار'}</td></tr>`).join('')||'<tr><td colspan="3">هنوز پاداشی ثبت نشده است.</td></tr>'}</tbody></table><h3>کاربران برتر</h3><table><thead><tr><th>نام</th><th>دعوت موفق</th></tr></thead><tbody>${(r.leaderboard||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${Number(x.count||0).toLocaleString('fa-IR')}</td></tr>`).join('')||'<tr><td colspan="2">هنوز اطلاعاتی وجود ندارد.</td></tr>'}</tbody></table>`;
+ const modal=document.getElementById('referralModal');
+ if(!current()){openAuth();return}
+ modal.classList.add('show');modal.setAttribute('aria-hidden','false');
+ const box=document.getElementById('referralContent');
+ box.innerHTML='<div class="ref-loading">در حال آماده‌سازی داشبورد درآمد...</div>';
+ try{
+  const r=await api('/api/referral');
+  const num=n=>Number(n||0).toLocaleString('fa-IR');
+  const rewards=Array.isArray(r.rewards)?r.rewards:[];
+  const paid=rewards.filter(x=>x.status==='paid').reduce((a,x)=>a+Number(x.amount||0),0);
+  const pending=rewards.filter(x=>x.status!=='paid').reduce((a,x)=>a+Number(x.amount||0),0);
+  box.innerHTML=`
+  <div class="earn-hero">
+   <div class="earn-kicker">RONIK REWARD CLUB</div>
+   <div class="earn-caption">مجموع درآمد دریافت‌شده</div>
+   <div class="earn-total">${num(r.earned)} <small>تومان</small></div>
+   <div class="earn-glow"></div>
+  </div>
+  <div class="earn-grid">
+   <div class="earn-card"><span>👥 دعوت‌شده‌ها</span><b>${num(r.invitedCount)}</b></div>
+   <div class="earn-card"><span>🏆 دعوت موفق</span><b>${num(r.successfulCount)}</b></div>
+   <div class="earn-card"><span>⏳ پاداش در انتظار</span><b>${num(pending)} تومان</b></div>
+   <div class="earn-card"><span>💰 پاداش هر دعوت</span><b>${num(r.reward)} تومان</b></div>
+  </div>
+  <div class="earn-link-card">
+   <div class="earn-section-title">لینک اختصاصی دعوت شما</div>
+   <p>دوستانت را دعوت کن و با تکمیل اولین سفارش آن‌ها پاداش بگیر.</p>
+   <div class="ref-link"><input id="myReferralLink" readonly value="${esc(r.link||'')}"><button onclick="copyText(document.getElementById('myReferralLink').value)">کپی لینک</button><button onclick="shareReferralLink()">اشتراک</button></div>
+  </div>
+  <div class="earn-history">
+   <div class="earn-section-title">تاریخچه پاداش‌ها</div>
+   <div class="earn-table-wrap"><table><thead><tr><th>کاربر دعوت‌شده</th><th>مبلغ پاداش</th><th>وضعیت</th></tr></thead><tbody>
+   ${rewards.map(x=>`<tr><td>${esc(x.invitedPhone||'—')}</td><td>${num(x.amount)} تومان</td><td><span class="earn-status ${x.status==='paid'?'paid':'waiting'}">${x.status==='paid'?'واریز شده':'در انتظار'}</span></td></tr>`).join('')||'<tr><td colspan="3">هنوز پاداشی ثبت نشده است.</td></tr>'}
+   </tbody></table></div>
+  </div>
+  <div class="earn-history">
+   <div class="earn-section-title">دعوت‌کنندگان برتر</div>
+   <div class="earn-leaders">${(r.leaderboard||[]).map((x,i)=>`<div class="earn-leader"><span>${i+1}. ${esc(x.name||'کاربر')}</span><b>${num(x.count)} دعوت موفق</b></div>`).join('')||'<div class="earn-empty">هنوز اطلاعاتی وجود ندارد.</div>'}</div>
+  </div>
+  <div class="earn-foot">وضعیت سیستم دعوت: <b>${r.enabled?'فعال':'غیرفعال'}</b></div>`;
  }catch(e){box.textContent=e.message||'دریافت اطلاعات ناموفق بود.'}
 }
 function closeReferralDashboard(){const m=document.getElementById('referralModal');m.classList.remove('show');m.setAttribute('aria-hidden','true')}
